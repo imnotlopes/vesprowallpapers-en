@@ -10,7 +10,9 @@ const COUNTRY_CURRENCY = Object.assign(
     CH: 'CHF', LI: 'CHF', SE: 'SEK', NO: 'NOK', DK: 'DKK', FO: 'DKK', GL: 'DKK', PL: 'PLN',
     CZ: 'CZK', HU: 'HUF', RO: 'RON', TR: 'TRY', BR: 'BRL', MX: 'MXN', CO: 'COP', CL: 'CLP',
     PE: 'PEN', IN: 'INR', JP: 'JPY', KR: 'KRW', SG: 'SGD', HK: 'HKD', PH: 'PHP', MY: 'MYR',
-    TH: 'THB', ID: 'IDR', AE: 'AED', SA: 'SAR', IL: 'ILS', ZA: 'ZAR'
+    TH: 'THB', ID: 'IDR', AE: 'AED', SA: 'SAR', IL: 'ILS', ZA: 'ZAR',
+    // América Latina (Equador, El Salvador e Panamá usam dólar e ficam em USD)
+    AR: 'ARS', UY: 'UYU', PY: 'PYG', BO: 'BOB', CR: 'CRC', GT: 'GTQ', DO: 'DOP', HN: 'HNL', NI: 'NIO'
   }
 );
 const SUPPORTED = Array.from(new Set(['USD'].concat(Object.values(COUNTRY_CURRENCY))));
