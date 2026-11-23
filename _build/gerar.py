@@ -147,24 +147,34 @@ t('Os arquivos ficam separados por formato para não virar aquela bagunça de pa
 troca('Comunidade <span class="font-serif italic font-normal">Vespro</span>', 'The Vespro <span class="font-serif italic font-normal">community</span>')
 troca('Gente que já trocou as telas e manda foto do resultado.<br>Mandou a sua, ela entra aqui no mural.', 'People who have already upgraded their screens and sent us a photo.<br>Send yours and it goes up on the wall.')
 t('Foto de cliente', 'Customer photo')
-# mural, 2ª fileira: em vez de tirar as conversas em português (como na za), usa as versões traduzidas
-# da landing inglesa antiga (assets/depoimentos/chat-*.webp, com o aviso "Translated from Portuguese" na imagem)
-CHATS = {  # depoimento BR -> (arquivo EN, largura, altura, texto alternativo)
-    '1': ('chat-1', 1141, 1240, 'WhatsApp conversation: a customer shares a photo of their laptop with the wallpaper and says they love it'),
-    '2': ('chat-2', 1197, 1160, 'WhatsApp conversation: a customer says their PC looks much better and praises the wallpapers'),
-    '4': ('chat-3', 952, 1213, 'Instagram conversation: a customer shares a video of their new wallpaper and says it looks amazing'),
-    '6': ('chat-4', 949, 1658, 'Instagram conversation: a customer shares their setup and calls it the best wallpaper ever'),
-    '5': ('chat-5', 955, 1647, 'Instagram conversation: a customer asks how the wallpapers are delivered and shares their laptop lock screen'),
+# mural, 2ª fileira (conversas): a fileira é remontada com as conversas em inglês da lista abaixo.
+# Cada item: (arquivo em assets/depoimentos, largura, altura, texto alternativo). O carrossel repete a lista 4 vezes
+# (a 1ª com texto alternativo, as outras escondidas do leitor de tela) para o movimento não ter emenda.
+# ig-*: conversas do Instagram mandadas pelo dono em 22/11/2026 (fotos de perfil borradas).
+def mural_conversas(lista):
+    global html
+    item = '<div class="cm-item"%s><div class="cm-card cm-chat" style="--r: %.4f;"><img data-src="assets/depoimentos/%s.webp?v=en1" alt=""%s width="%d" height="%d" loading="lazy" decoding="async" draggable="false"></div></div>'
+    itens = ''.join(item % ('' if r == 0 else ' aria-hidden="true"', w / h, arq, (' data-alt="%s"' % alt) if r == 0 else '', w, h)
+                    for r in range(4) for (arq, w, h, alt) in lista)
+    html, n = re.subn(r'(<div class="overflow-hidden cm-row2"[^>]*><div class="cm-track[^"]*">)(?:<div class="cm-item"(?: aria-hidden="true")?><div class="cm-card cm-chat"[^>]*><img [^>]*></div></div>)+(</div></div>)',
+                      lambda m: m.group(1) + itens + m.group(2), html, flags=re.S)
+    if n != 1: erros.append('mural: fileira de conversas (%d)' % n)
+IG = {
+    'ig-1': ('ig-1', 540, 960, 'Instagram conversation: a customer bought all the collections and shows a slideshow that switches every 30 minutes'),
+    'ig-2': ('ig-2', 540, 960, 'Instagram conversation: a customer asks how the wallpapers are delivered and shares the result'),
+    'ig-3': ('ig-3', 540, 960, 'Instagram conversation: a customer shares a multi-monitor setup and says the result is insane'),
+    'ig-4': ('ig-4', 540, 960, 'Instagram conversation: a customer bought today and shares the wallpaper on a laptop'),
+    'ig-5': ('ig-5', 540, 960, 'Instagram conversation: a customer shares their setup and calls it the best wallpaper ever'),
 }
-def _chat(m):
-    arq, w, h, alt = CHATS[m.group(2)]
-    da = ' data-alt="%s"' % alt if m.group(3) else ''
-    return '%s%.4f;"><img data-src="assets/depoimentos/%s.webp?v=en1" alt=""%s width="%d" height="%d"' % (m.group(1), w / h, arq, da, w, h)
-# fora: depoimento-5 (diz que a entrega é por e-mail; aqui a entrega é pela área de membros)
-html, n_fora = re.subn(r'<div class="cm-item"(?: aria-hidden="true")?><div class="cm-card cm-chat" style="--r: [\d.]+;"><img data-src="assets/depoimentos/depoimento-5\.webp[^>]*></div></div>', '', html)
-if n_fora < 1: erros.append('mural: tirar conversa 5 (%d)' % n_fora)
-html, n_chat = re.subn(r'(<div class="cm-card cm-chat" style="--r: )[\d.]+;"><img data-src="assets/depoimentos/depoimento-(\d)\.webp\?v=wm1" alt=""( data-alt="[^"]*")? width="\d+" height="\d+"', _chat, html)
-if n_chat < 5: erros.append('mural: conversas (%d)' % n_chat)
+# conversas antigas traduzidas do português (WhatsApp/Instagram), com o aviso "Translated from Portuguese" na imagem
+CHAT = {
+    'chat-1': ('chat-1', 1141, 1240, 'WhatsApp conversation: a customer shares a photo of their laptop with the wallpaper and says they love it'),
+    'chat-2': ('chat-2', 1197, 1160, 'WhatsApp conversation: a customer says their PC looks much better and praises the wallpapers'),
+    'chat-3': ('chat-3', 952, 1213, 'Instagram conversation: a customer shares a video of their new wallpaper and says it looks amazing'),
+    'chat-4': ('chat-4', 949, 1658, 'Instagram conversation: a customer shares their setup and calls it the best wallpaper ever'),
+}
+# fora: chat-5 e ig-2 (dizem que a entrega é por e-mail; aqui a entrega é pela área de membros); ig-5 é a mesma conversa da chat-4
+mural_conversas([CHAT['chat-1'], IG['ig-1'], CHAT['chat-3'], IG['ig-3'], CHAT['chat-2'], IG['ig-4'], CHAT['chat-4']])
 troca('Tirou foto da sua tela? Manda no WhatsApp que a gente coloca no mural.<br><span class="text-xs text-muted-foreground/70">Conversas e fotos reais de clientes (dados pessoais ocultados).</span>',
       'Took a photo of your screen? Send it to us on WhatsApp and we will add it to the wall.<br><span class="text-xs text-muted-foreground/70">Real customer photos and conversations (personal details hidden; chats translated from Portuguese).</span>')
 t('QUERO A MINHA', 'I WANT MINE')
