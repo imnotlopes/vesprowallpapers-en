@@ -13,6 +13,7 @@ RAIZ = os.path.dirname(AQUI)
 BR = os.path.join(RAIZ, '..', 'landing Impasto', 'index.html')
 
 CONFIG = {
+    'site': 'https://us.vesprowallpapers.com',  # endereço oficial desta landing (canonical, og:url, imagem de compartilhamento)
     'metaPixelId': '1665089428567245',   # pixel do Meta desta página (vazio = sem pixel)
     'clarityId': 'yyby7xt2qu',           # Microsoft Clarity desta página (vazio = sem Clarity)
     # checkout Stripe: as funções desta pasta (api/checkout.js) criam a compra na Stripe
@@ -47,7 +48,17 @@ def t(pt, en):
 troca('<html lang="pt-BR">', '<html lang="en">')
 troca('<!doctype html>\n', '<!doctype html>\n<!-- GERADO por _build/gerar.py a partir da landing BR. Não edite aqui: mude o gerador e rode "python _build/gerar.py". -->\n')
 troca(r'<meta name="description" content="[^"]*" />', '<meta name="description" content="Exclusive wallpapers painted in impasto oil for your laptop and phone. 4K, instant download, one-time payment." />', regex=True)
-troca('<title>VESPRO | 75 Wallpapers em Pintura a Óleo</title>', '<title>VESPRO | 75 Oil Painting Wallpapers</title>')
+troca('<title>VESPRO | 75 Wallpapers em Pintura a Óleo</title>', '''<title>VESPRO | 75 Oil Painting Wallpapers</title>
+<link rel="canonical" href="%(site)s/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VESPRO" />
+<meta property="og:url" content="%(site)s/" />
+<meta property="og:title" content="Turn your screen into a painting | VESPRO" />
+<meta property="og:description" content="75 wallpapers painted in impasto oil for your laptop and phone. 4K, instant download, one-time payment." />
+<meta property="og:image" content="%(site)s/assets/og/vespro-en-1200x630.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />''' % CONFIG)
 troca(r'window\.VESPRO_CONFIG = \{.*?\n\};', '''window.VESPRO_CONFIG = {
   metaPixelId: "%s",
   clarityId: "%s",
