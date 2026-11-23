@@ -32,8 +32,9 @@ const PLANOS = {
 // "produto" = nome que a área de membros reconhece. O nome do produto na Stripe precisa conter "Shadows" / "Sporting".
 const BUMPS = [
   { chave: "shadows", price: "", produto: "Shadows Collection", nome: "VESPRO™ Shadows Collection", preco: 299 },
-  { chave: "sporting", price: "", produto: "Sporting Collection", nome: "VESPRO™ Sporting Collection", preco: 249 }
-  // VESPRO™ Movies fica de fora de propósito: a capa e as artes têm personagens (regra: personagens não aparecem no site).
+  { chave: "sporting", price: "", produto: "Sporting Collection", nome: "VESPRO™ Sporting Collection", preco: 249 },
+  { chave: "movies", price: "", produto: "Movies", nome: "VESPRO™ Movies", preco: 299 }
+  // Personagens podem aparecer na landing e nos checkouts (regra do dono, 22/11/2026); só o site da marca não mostra.
 ];
 
 // UPSELL de 1 clique na página de obrigado (cobra o mesmo cartão, sem digitar de novo).

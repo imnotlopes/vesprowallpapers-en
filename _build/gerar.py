@@ -160,9 +160,9 @@ def _chat(m):
     arq, w, h, alt = CHATS[m.group(2)]
     da = ' data-alt="%s"' % alt if m.group(3) else ''
     return '%s%.4f;"><img data-src="assets/depoimentos/%s.webp?v=en1" alt=""%s width="%d" height="%d"' % (m.group(1), w / h, arq, da, w, h)
-# fora: depoimento-4 (vídeo com rosto que parece personagem) e depoimento-5 (diz que a entrega é por e-mail; aqui é pela área de membros)
-html, n_fora = re.subn(r'<div class="cm-item"(?: aria-hidden="true")?><div class="cm-card cm-chat" style="--r: [\d.]+;"><img data-src="assets/depoimentos/depoimento-[45]\.webp[^>]*></div></div>', '', html)
-if n_fora < 2: erros.append('mural: tirar conversas 4 e 5 (%d)' % n_fora)
+# fora: depoimento-5 (diz que a entrega é por e-mail; aqui a entrega é pela área de membros)
+html, n_fora = re.subn(r'<div class="cm-item"(?: aria-hidden="true")?><div class="cm-card cm-chat" style="--r: [\d.]+;"><img data-src="assets/depoimentos/depoimento-5\.webp[^>]*></div></div>', '', html)
+if n_fora < 1: erros.append('mural: tirar conversa 5 (%d)' % n_fora)
 html, n_chat = re.subn(r'(<div class="cm-card cm-chat" style="--r: )[\d.]+;"><img data-src="assets/depoimentos/depoimento-(\d)\.webp\?v=wm1" alt=""( data-alt="[^"]*")? width="\d+" height="\d+"', _chat, html)
 if n_chat < 5: erros.append('mural: conversas (%d)' % n_chat)
 troca('Tirou foto da sua tela? Manda no WhatsApp que a gente coloca no mural.<br><span class="text-xs text-muted-foreground/70">Conversas e fotos reais de clientes (dados pessoais ocultados).</span>',
@@ -259,20 +259,9 @@ ALTS = {
 for pt, en in ALTS.items():
     troca('"%s"' % pt, '"%s"' % en)
 
-# ---------- artes sem pessoas famosas nem personagens (regra da marca para o site) ----------
-# A página BR usa algumas; aqui elas são trocadas por outras do mesmo banco (mesmos tamanhos e nomes de arquivo).
-TROCA_ARTES = {
-    ('desktop', '02'): '16',  # ator famoso (Scarface) -> snowboarder nas montanhas
-    ('desktop', '12'): '03',  # nota de 100 dólares com Benjamin Franklin -> lancha na Riviera
-    ('desktop', '50'): '43',  # dois atores no navio (cena de filme) -> jet ski
-    ('desktop', '54'): '09',  # "Money talks" com o rosto do Franklin -> carro e cavalo
-    ('celular', '02'): '15',  # ator famoso (versão de celular) -> snowboarder
-    ('celular', '11'): '08',  # Franklin (versão de celular) -> almoço na Riviera
-}
-# foto de cliente com o mesmo ator na tela: sai do mural (as cópias de repetição do carrossel também)
-troca(r'<div class="cm-item"(?: aria-hidden="true")?><div class="cm-card cm-photo" style="--r: [\d.]+;"><img data-src="assets/comunidade/cliente-notebook-56\.webp[^>]*>(?:(?!<div class="cm-item").)*?Customer photo</span></div></div></div>', '', regex=True)
-for (pasta, de), para in TROCA_ARTES.items():
-    troca(r'(assets/%s/(?:[a-z0-9]+/)?)%s(\.webp)' % (pasta, de), r'\g<1>%s\2' % para, regex=True)
+# ---------- artes ----------
+# Pessoas famosas e personagens PODEM aparecer nesta landing e nos checkouts (regra do dono, 22/11/2026);
+# a proibição vale só para o site da marca (www.vesprowallpapers.com). Por isso as artes são as mesmas da BR.
 
 # ---------- moeda local (aproximação) ----------
 # Os preços ficam em dólar; embaixo dos principais aparece "≈ valor" na moeda do visitante (país pelo /api/geo da Vercel).
