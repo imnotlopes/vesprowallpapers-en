@@ -66,4 +66,7 @@ function siteDe(req) {
 // Sem chave e fora da produção (teste local ou prévia): modo demonstração, nada é cobrado.
 const modoDemo = () => !process.env.STRIPE_SECRET_KEY && process.env.VERCEL_ENV !== "production";
 
-module.exports = { stripe, toForm, verifyWebhook, readRaw, siteDe, modoDemo, StripeError };
+// Capa do produto no checkout: a Stripe busca a imagem pela internet, então só vai com endereço público (https).
+const imagens = (site, caminho) => (caminho && /^https:\/\//.test(site) ? [site + caminho] : undefined);
+
+module.exports = { imagens, stripe, toForm, verifyWebhook, readRaw, siteDe, modoDemo, StripeError };

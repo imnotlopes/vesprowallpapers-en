@@ -7,18 +7,21 @@ const MOEDA = "usd";
 // "Essential" libera a Essencial (75), "Complete Collection" libera a Completa (150), "Complete Archive" libera o Acervo.
 const PLANOS = {
   essential: {
+    imagem: "/assets/checkout/essential.jpg",   // capa que aparece no checkout da Stripe
     nome: "VESPRO™ Essential Collection",
     produto: "Essential Collection",
     preco: 690,
     desc: "75 impasto oil painting wallpapers in 4K, with laptop and phone versions. One-time payment, lifetime access."
   },
   complete: {
+    imagem: "/assets/checkout/complete.jpg",   // capa que aparece no checkout da Stripe
     nome: "VESPRO™ Complete Collection",
     produto: "Complete Collection",
     preco: 990,
     desc: "150 impasto oil painting wallpapers in 4K: laptop, phone, lock screen, ultrawide and iPad. One-time payment, lifetime access."
   },
   "complete-offer": {
+    imagem: "/assets/checkout/complete.jpg",   // capa que aparece no checkout da Stripe
     nome: "VESPRO™ Complete Collection (Special Offer)",
     produto: "Complete Collection",
     preco: 790,
@@ -41,6 +44,7 @@ const BUMPS = [
 // UPSELL de 1 clique na página de obrigado (cobra o mesmo cartão, sem digitar de novo).
 const UPSELL = {
   chave: "archive",
+  imagem: "/assets/checkout/archive.jpg",
   nome: "VESPRO™ Complete Archive · VIP Access",
   produto: "Complete Archive",
   preco: 999,

@@ -2,7 +2,7 @@
 // Cobra o MESMO cartão da compra (salvo pela Stripe com setup_future_usage), sem o cliente digitar nada.
 // Se o banco pedir confirmação (3D Secure) ou recusar, devolve { redirect } para um checkout normal da Stripe
 // já com o cliente preenchido (aí ele confirma lá). Nunca cobra duas vezes a mesma compra (chave de idempotência).
-const { stripe, readRaw, siteDe, modoDemo } = require("./_stripe");
+const { stripe, readRaw, siteDe, modoDemo, imagens } = require("./_stripe");
 const { MOEDA, UPSELL, ORIGEM } = require("./_ofertas");
 
 const ID_OK = /^cs_(test|live)_[A-Za-z0-9]+$/;
@@ -20,7 +20,7 @@ async function checkoutReserva(site, s) {
     locale: "auto",
     customer: s.customer || undefined,
     customer_email: s.customer ? undefined : (s.customer_details && s.customer_details.email) || undefined,
-    line_items: [{ quantity: 1, price_data: { currency: MOEDA, unit_amount: UPSELL.preco, product_data: { name: UPSELL.nome, description: UPSELL.desc } } }],
+    line_items: [{ quantity: 1, price_data: { currency: MOEDA, unit_amount: UPSELL.preco, product_data: { name: UPSELL.nome, description: UPSELL.desc, images: imagens(site, UPSELL.imagem) } } }],
     payment_intent_data: { description: UPSELL.nome, metadata: { origem: ORIGEM, tipo: "upsell-checkout", upsell_de: s.id } },
     success_url: `${site}/thank-you/?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${site}/thank-you/?session_id=${s.id}`,
