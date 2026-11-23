@@ -176,7 +176,7 @@ CHAT = {
 # fora: chat-5 e ig-2 (dizem que a entrega é por e-mail; aqui a entrega é pela área de membros); ig-5 é a mesma conversa da chat-4
 mural_conversas([CHAT['chat-1'], IG['ig-1'], CHAT['chat-3'], IG['ig-3'], CHAT['chat-2'], IG['ig-4'], CHAT['chat-4']])
 troca('Tirou foto da sua tela? Manda no WhatsApp que a gente coloca no mural.<br><span class="text-xs text-muted-foreground/70">Conversas e fotos reais de clientes (dados pessoais ocultados).</span>',
-      'Took a photo of your screen? Send it to us on WhatsApp and we will add it to the wall.<br><span class="text-xs text-muted-foreground/70">Real customer photos and conversations (personal details hidden; chats translated from Portuguese).</span>')
+      'Took a photo of your screen? Send it to us on WhatsApp and we will add it to the wall.')  # sem a linha pequena de aviso (pedido do dono, 22/11/2026)
 t('QUERO A MINHA', 'I WANT MINE')
 
 # ---------- 7. oferta ----------
