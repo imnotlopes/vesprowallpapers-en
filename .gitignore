@@ -16,3 +16,6 @@ ebook/
 
 # resposta de teste do /api/geo para o servidor local (na Vercel quem responde é api/geo.js)
 api/geo
+
+# prints de conferência (só local)
+_prints/
