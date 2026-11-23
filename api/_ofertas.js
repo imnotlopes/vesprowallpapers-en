@@ -29,11 +29,12 @@ const PLANOS = {
 // ORDER BUMPS (aparecem DENTRO do checkout da Stripe como "adicionar"): a Stripe só aceita preço já criado no painel.
 // Para ligar: criar o produto e o preço no painel da Stripe (Catálogo de produtos) e colar o ID do preço (price_...) em "price".
 // Sem ID, o bump fica desligado e o checkout funciona normal.
-// "produto" = nome que a área de membros reconhece. O nome do produto na Stripe precisa conter "Shadows" / "Sporting".
+// Criados em 22/11/2026 na conta Vespro Wallpapers (pagamento único, USD).
+// "produto" = nome que a área de membros reconhece. O nome do produto na Stripe precisa conter "Shadows" / "Sporting" / "Movies".
 const BUMPS = [
-  { chave: "shadows", price: "", produto: "Shadows Collection", nome: "VESPRO™ Shadows Collection", preco: 299 },
-  { chave: "sporting", price: "", produto: "Sporting Collection", nome: "VESPRO™ Sporting Collection", preco: 249 },
-  { chave: "movies", price: "", produto: "Movies", nome: "VESPRO™ Movies", preco: 299 }
+  { chave: "shadows", price: "price_1Uemzj1dGq8JPwqxCsdSvavZ", produto: "Shadows Collection", nome: "VESPRO™ Shadows Collection", preco: 299 },
+  { chave: "sporting", price: "price_1Uen0O1dGq8JPwqx5hD3AQrj", produto: "Sporting Collection", nome: "VESPRO™ Sporting Collection", preco: 249 },
+  { chave: "movies", price: "price_1Uen0k1dGq8JPwqxboAoEALa", produto: "Movies", nome: "VESPRO™ Movies", preco: 299 }
   // Personagens podem aparecer na landing e nos checkouts (regra do dono, 22/11/2026); só o site da marca não mostra.
 ];
 
