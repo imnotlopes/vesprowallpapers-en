@@ -274,31 +274,9 @@ for pt, en in ALTS.items():
 # Pessoas famosas e personagens PODEM aparecer nesta landing e nos checkouts (regra do dono, 22/11/2026);
 # a proibição vale só para o site da marca (www.vesprowallpapers.com). Por isso as artes são as mesmas da BR.
 
-# ---------- moeda local (aproximação) ----------
-# Os preços ficam em dólar; embaixo dos principais aparece "≈ valor" na moeda do visitante (país pelo /api/geo da Vercel).
-# Na Stripe, a cobrança pode sair na moeda local se o "Adaptive Pricing" estiver ligado no painel.
-troca('</body>', '''<script>
-/* Moeda local: só uma aproximação embaixo dos preços em dólar. Sem cotação, nada muda. ?c=gb força o país. */
-(function(){
-  try{
-    var c=new URLSearchParams(location.search).get('c')||'';
-    fetch('/api/geo'+(/^[a-z]{2}$/i.test(c)?'?c='+c.toLowerCase():'')).then(function(r){return r.ok?r.json():null;}).then(function(d){
-      if(!d||!d.currency||d.currency==='USD'||!d.rates||!d.rates[d.currency]) return;
-      var rate=d.rates[d.currency], fmt;
-      try{ fmt=new Intl.NumberFormat(navigator.language||'en',{style:'currency',currency:d.currency,maximumFractionDigits:rate>=50?0:2}); }catch(e){ return; }
-      document.querySelectorAll('#oferta p, #upsell p').forEach(function(p){
-        if(p.children.length||p.getAttribute('data-cur')) return;
-        var m=p.textContent.trim().match(/^(?:Today, )?\\$(\\d+\\.\\d\\d)$/); if(!m) return;
-        p.setAttribute('data-cur','1');
-        var s=document.createElement('span'); s.className='block text-sm text-muted-foreground font-normal tracking-normal mt-1';
-        s.textContent='\\u2248 '+fmt.format(parseFloat(m[1])*rate); p.appendChild(s);
-      });
-      if(window.clarity) clarity('set','moeda',d.currency);
-    }).catch(function(){});
-  }catch(e){}
-})();
-</script>
-</body>''')
+# ---------- moeda local ----------
+# Tirada em 25/11/2026 a pedido do dono: a página mostra só o preço em dólar, sem o "≈ valor" na moeda do visitante.
+
 
 if erros:
     print('NÃO ENCONTRADO na página BR (o gerador parou, nada foi gravado):')
