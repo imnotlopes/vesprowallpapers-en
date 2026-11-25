@@ -16,14 +16,14 @@ CONFIG = {
     'site': 'https://us.vesprowallpapers.com',  # endereço oficial desta landing (canonical, og:url, imagem de compartilhamento)
     'metaPixelId': '1665089428567245',   # pixel do Meta desta página (vazio = sem pixel)
     'clarityId': 'yyby7xt2qu',           # Microsoft Clarity desta página (vazio = sem Clarity)
-    # checkout Stripe: as funções desta pasta (api/checkout.js) criam a compra na Stripe
-    'completa': '/api/checkout?plan=complete',             # VESPRO™ Complete Collection · $9.90 (botão do card)
-    'completaUpsell': '/api/checkout?plan=complete-offer',  # VESPRO™ Complete Collection (Special Offer) · $7.90 (pop-up)
-    'essencial': '/api/checkout?plan=essential',            # VESPRO™ Essential Collection · $6.90 (pop-up, "no thanks")
-    # preços que APARECEM na página (texto); os cobrados ficam em api/_ofertas.js
-    'pEssencial': '$6.90', 'pCompleta': '$9.90', 'pOferta': '$7.90', 'pDiferenca': '$1',
-    'vEssencial': '6.90', 'vCompleta': '9.90', 'vOferta': '7.90',
-    'porWallpaper': 'That is less than 7 cents per wallpaper.',
+    # checkout KashPay (Stripe PJ por baixo), desde 24/11/2026. Produtos, bumps e upsells ficam na KashPay.
+    'completa': 'https://checkout.kashpay.com/checkout/checkout-1795570288307',        # VESPRO™ Complete Collection · $19.90 (botão do card)
+    'completaUpsell': 'https://checkout.kashpay.com/checkout/checkout-1795570323983',  # VESPRO™ Complete Collection (Special Offer) · $14.90 (pop-up)
+    'essencial': 'https://checkout.kashpay.com/checkout/checkout-1795570185385',       # VESPRO™ Essential Collection · $9.90 (pop-up, "no thanks")
+    # preços que APARECEM na página (texto); os cobrados ficam na KashPay: mude nos dois lugares
+    'pEssencial': '$9.90', 'pCompleta': '$19.90', 'pOferta': '$14.90', 'pDiferenca': '$5',
+    'vEssencial': '9.90', 'vCompleta': '19.90', 'vOferta': '14.90',
+    'porWallpaper': 'That is less than 14 cents per wallpaper.',
 }
 
 html = io.open(BR, encoding='utf8').read()
@@ -63,9 +63,9 @@ troca(r'window\.VESPRO_CONFIG = \{.*?\n\};', '''window.VESPRO_CONFIG = {
   metaPixelId: "%s",
   clarityId: "%s",
   checkout: {
-    completa: "%s",         // VESPRO™ Complete Collection · $9.90 (card button)
-    completaUpsell: "%s",   // VESPRO™ Complete Collection (Special Offer) · $7.90 (pop-up)
-    essencial: "%s"         // VESPRO™ Essential Collection · $6.90 (pop-up, "no thanks")
+    completa: "%s",         // VESPRO™ Complete Collection · $19.90 (card button, KashPay)
+    completaUpsell: "%s",   // VESPRO™ Complete Collection (Special Offer) · $14.90 (pop-up, KashPay)
+    essencial: "%s"         // VESPRO™ Essential Collection · $9.90 (pop-up, "no thanks", KashPay)
   }
 };''' % (CONFIG['metaPixelId'], CONFIG['clarityId'], CONFIG['completa'], CONFIG['completaUpsell'], CONFIG['essencial']), regex=True)
 troca("content_name: 'Coleção de wallpapers', content_type: 'product', currency: 'BRL', value: 12.90", "content_name: 'VESPRO Essential Collection', content_type: 'product', currency: 'USD', value: %s" % CONFIG['vEssencial'])
@@ -73,9 +73,10 @@ troca("currency:'BRL'", "currency:'USD'")
 troca("clarity('set', k, v); });", "clarity('set', k, v); }); clarity('set', 'funil', 'en');")
 # checkout pelas funções daqui (link relativo /api/...): repassa as UTMs também nele
 troca("if(!/^https?:/i.test(a.getAttribute('href')||'')) return;", "if(!/^(https?:|\\/api\\/)/i.test(a.getAttribute('href')||'')) return;")
-# a Stripe não roda o pixel do Meta: o InitiateCheckout sai daqui, no clique (a compra sai na página de obrigado)
-troca("// O checkout da Wiapy já dispara o InitiateCheckout oficial (mesmo pixel); aqui só um evento próprio do clique, para não duplicar\n      if(window.fbq) fbq('trackCustom','CliqueCheckout',",
-      "// A Stripe não roda o pixel do Meta: o InitiateCheckout sai daqui; o Purchase sai na página de obrigado\n      if(window.fbq) fbq('track','InitiateCheckout',{value:parseFloat(a.dataset.value),currency:'USD',content_name:a.dataset.name});\n      if(window.fbq) fbq('trackCustom','CliqueCheckout',")
+# a KashPay dispara o InitiateCheckout e o Purchase oficiais (pixel cadastrado em cada produto, aba Pixels):
+# aqui fica só o evento próprio do clique, como na landing BR, para não duplicar
+troca("// O checkout da Wiapy já dispara o InitiateCheckout oficial (mesmo pixel); aqui só um evento próprio do clique, para não duplicar",
+      "// O checkout da KashPay já dispara o InitiateCheckout oficial (mesmo pixel); aqui só um evento próprio do clique, para não duplicar")
 
 # ---------- 1. topo (headline: a mesma, só traduzida) ----------
 t('Transforme sua tela em uma ', 'Turn your screen into a ')
