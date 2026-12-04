@@ -14,7 +14,9 @@ BR = os.path.join(RAIZ, '..', 'landing Impasto', 'index.html')
 
 CONFIG = {
     'site': 'https://us.vesprowallpapers.com',  # endereço oficial desta landing (canonical, og:url, imagem de compartilhamento)
-    'metaPixelId': '1665089428567245',   # pixel do Meta desta página (vazio = sem pixel)
+    # pixels do Meta desta página, separados por vírgula (vazio = sem pixel). Desde 04/12/2026 dispara também o VESPRO Brasil
+    # (1781303226340709), que é o pixel das campanhas us e dos checkouts da KashPay: sem ele o Meta não contava a visualização da página.
+    'metaPixelId': '1781303226340709,1665089428567245',
     'clarityId': 'yyby7xt2qu',           # Microsoft Clarity desta página (vazio = sem Clarity)
     # checkout KashPay (Stripe PJ por baixo), desde 24/11/2026. Produtos, bumps e upsells ficam na KashPay.
     'completa': 'https://checkout.kashpay.com/checkout/checkout-1795570288307',        # VESPRO™ Complete Collection · $19.90 (botão do card)
@@ -70,6 +72,8 @@ troca(r'window\.VESPRO_CONFIG = \{.*?\n\};', '''window.VESPRO_CONFIG = {
 };''' % (CONFIG['metaPixelId'], CONFIG['clarityId'], CONFIG['completa'], CONFIG['completaUpsell'], CONFIG['essencial']), regex=True)
 troca("content_name: 'Coleção de wallpapers', content_type: 'product', currency: 'BRL', value: 12.90", "content_name: 'VESPRO Essential Collection', content_type: 'product', currency: 'USD', value: %s" % CONFIG['vEssencial'])
 troca("currency:'BRL'", "currency:'USD'")
+# mais de um pixel: inicia cada um (o fbq('track') seguinte vai para todos)
+troca("  fbq('init', id);", "  id.split(',').forEach(function(x){ x = x.trim(); if (x) fbq('init', x); });")
 troca("clarity('set', k, v); });", "clarity('set', k, v); }); clarity('set', 'funil', 'en');")
 # checkout pelas funções daqui (link relativo /api/...): repassa as UTMs também nele
 troca("if(!/^https?:/i.test(a.getAttribute('href')||'')) return;", "if(!/^(https?:|\\/api\\/)/i.test(a.getAttribute('href')||'')) return;")
