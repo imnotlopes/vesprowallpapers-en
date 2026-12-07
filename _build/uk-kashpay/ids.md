@@ -32,3 +32,4 @@ Essential 26124efa-b29d-476e-8d9e-3118f6fd340e; Complete f3c894ea-2399-458c-acd5
 Bumps: Essential/Complete/Special Offer = Shadows, Sporting, Movies (£4.90, riscado 9.90) + combo dos 3 (£12.90, riscado 29.70). Os 3 de Movies = Shadows, Sporting + Shadows + Sporting Bundle (£7.90, riscado 9.80).
 Pixel: VESPRO Brasil (1781303226340709) nos 12 produtos; o Access Token (CAPI) o dono cola.
 Entrega: webhook dos membros e o e-mail de acesso estão em "Todos os produtos", então os produtos UK já entregam.
+Funis de e-mail UK (ativos, 07/12/2026): "VESPRO UK: checkout abandonado" d3bf352b-882f-49bc-98b0-8e50f7c5c44f (12 e-mails, 30 min e 1 dia); "VESPRO UK: pagamento recusado" 149bd756-e801-4fe6-8daf-d686e59ae796 (6 e-mails, 10 min). HTMLs: _build/emails-kashpay/uk/ (gerar_emails_uk.py).
