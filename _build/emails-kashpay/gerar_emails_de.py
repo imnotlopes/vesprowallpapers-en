@@ -1,5 +1,5 @@
 """Gera os e-mails da KashPay da ALEMANHA (euro, alemão com "du") a partir do modelo do Reino Unido (gerar_emails_uk.py).
-Saída em de/. Só abandono e recusa: o e-mail de acesso é o mesmo para todos os produtos."""
+Saída em de/. Acesso (funil "VESPRO DE: acesso", um passo por produto DE), abandono e recusa."""
 import io, os
 
 AQUI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "de")
@@ -97,6 +97,26 @@ def email(topo, rotulo, h1, intro, corpo, pre):
 
 
 saida = {}
+
+# 1. acesso (cada produto · DE; o funil de acesso em inglês não inclui os produtos DE)
+saida["acesso"] = email(
+    "Bestellung bestätigt", "Bestellung bestätigt", "Hallo, {{nomeCliente}}!",
+    "Danke für deine Bestellung. Deine VESPRO™ Wallpapers sind in deinem Mitgliederbereich bereit, in voller Auflösung für Laptop und Handy.",
+    '<tr><td style="padding:18px 32px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0d131c;border-radius:12px;"><tr>'
+    '<td style="padding:16px 20px;"><p style="margin:0 0 4px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8a8f96;">Deine Bestellung</p>'
+    '<p style="margin:0;font-size:15px;line-height:1.4;color:#ffffff;font-weight:600;">{{produto}}</p></td></tr></table></td></tr>'
+    + botao("Mitgliederbereich öffnen", MEMBROS)
+    + confianca("Sofortiger Zugang · Volle Auflösung · Gehört für immer dir")
+    + DIV + secao("So kommst du rein")
+    + linhas(['<b style="color:#fff;">1.</b> Geh auf <a href="' + MEMBROS + '" style="color:#d9b878;">members.vesprowallpapers.com</a>',
+              '<b style="color:#fff;">2.</b> Gib die E-Mail ein, mit der du gekauft hast: <b style="color:#fff;">{{emailCliente}}</b>',
+              '<b style="color:#fff;">3.</b> Tippe auf "Sign in". Kein Passwort, kein Code. Der Mitgliederbereich ist auf Englisch.'])
+    + DIV + secao("In 30 Sekunden eingerichtet")
+    + linhas(['<b style="color:#fff;">Mac:</b> Systemeinstellungen, Hintergrundbild, Foto hinzufügen, dann das Gemälde auswählen.',
+              '<b style="color:#fff;">Windows:</b> Rechtsklick auf die Datei und "Als Desktophintergrund festlegen" wählen.',
+              '<b style="color:#fff;">iPhone:</b> Bild in Fotos sichern, dann Teilen, "Als Hintergrundbild verwenden".'])
+    + caixa("Bewahre diese E-Mail auf, damit du jederzeit zurückkommen kannst: Alles, was du gekauft hast, bleibt in deinem Mitgliederbereich. Brauchst du etwas? Antworte einfach, und ein echter Mensch hilft dir."),
+    "Deine Gemälde sind bereit. Öffne deinen Mitgliederbereich mit der E-Mail, mit der du gekauft hast.")
 
 # 2 a 7. checkout abandonado
 for chave, rot in [("essential", "Essential"), ("complete", "Complete"), ("offer", "Special Offer"), ("movies", "Movies"), ("msig", "Movies + Signature"), ("moffer", "Movies Special Offer")]:

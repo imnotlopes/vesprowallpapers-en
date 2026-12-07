@@ -52,3 +52,10 @@ Gerador: `_build/emails-kashpay/gerar_emails_de.py` -> 18 HTMLs em `_build/email
 - Todos: "Não enviar se Compra aprovada", produto " · DE" (oferta única), remetente VESPRO™, resposta support@vesprowallpapers.com, Global #e9e6e0.
 - Conferido no editor dos 18: checkout DE certo e preço em € (Special Offers com 14,90 € e 19,90 € riscado).
 - Logo dos e-mails ainda em us.vesprowallpapers.com (de sem DNS em 07/12).
+
+## E-mail de acesso (07/12/2026, copy aprovada)
+
+O funil antigo "VESPRO US: acesso na área de membros" (d5a11160, "Todos os produtos") foi DESLIGADO (não apagado) e trocado por dois:
+- "VESPRO US/UK: acesso na área de membros" c12e1deb-63ff-4d94-9e2b-ae7cd8d4e5cb: 26 passos, um por produto dos EUA e do Reino Unido, mesmo e-mail em inglês ("Your VESPRO™ wallpapers are ready", Compra aprovada, imediato).
+- "VESPRO DE: acesso na área de membros" 7eee29ac-11ed-4325-8134-221358cea56a: 14 passos, um por produto · DE, e-mail em alemão ("Deine VESPRO™ Wallpapers sind bereit"), HTML `acesso` de `gerar_emails_de.py`.
+ATENÇÃO: produto novo na KashPay precisa de um passo no funil de acesso certo, senão o cliente não recebe o e-mail de acesso.
