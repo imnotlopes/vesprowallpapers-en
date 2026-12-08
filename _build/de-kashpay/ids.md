@@ -59,3 +59,8 @@ O funil antigo "VESPRO US: acesso na área de membros" (d5a11160, "Todos os prod
 - "VESPRO US/UK: acesso na área de membros" c12e1deb-63ff-4d94-9e2b-ae7cd8d4e5cb: 26 passos, um por produto dos EUA e do Reino Unido, mesmo e-mail em inglês ("Your VESPRO™ wallpapers are ready", Compra aprovada, imediato).
 - "VESPRO DE: acesso na área de membros" 7eee29ac-11ed-4325-8134-221358cea56a: 14 passos, um por produto · DE, e-mail em alemão ("Deine VESPRO™ Wallpapers sind bereit"), HTML `acesso` de `gerar_emails_de.py`.
 ATENÇÃO: produto novo na KashPay precisa de um passo no funil de acesso certo, senão o cliente não recebe o e-mail de acesso.
+
+## Pixel e Vercel (07/12/2026)
+
+Pixel: VESPRO Brasil (1781303226340709), InitiateCheckout + Purchase, nos 12 produtos DE da tabela acima (conferido). O Access Token (CAPI) o dono cola em cada produto.
+Vercel: projeto vesprowallpapers-de (repo imnotlopes/vesprowallpapers-en), ramo de produção ingles-stripe, build copia `de/` + `assets` + `favicon.ico` para `_de_public`. Domínio de.vesprowallpapers.com adicionado; CNAME `de` -> 395b1705acf04c5e.vercel-dns-017.com. (Hostinger, o dono cria).
