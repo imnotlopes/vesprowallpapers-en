@@ -63,4 +63,4 @@ ATENÇÃO: produto novo na KashPay precisa de um passo no funil de acesso certo,
 ## Pixel e Vercel (07/12/2026)
 
 Pixel: VESPRO Brasil (1781303226340709), InitiateCheckout + Purchase, nos 12 produtos DE da tabela acima (conferido). O Access Token (CAPI) o dono cola em cada produto.
-Vercel: projeto vesprowallpapers-de (repo imnotlopes/vesprowallpapers-en), ramo de produção ingles-stripe, build copia `de/` + `assets` + `favicon.ico` para `_de_public`. Domínio de.vesprowallpapers.com adicionado; CNAME `de` -> 395b1705acf04c5e.vercel-dns-017.com. (Hostinger, o dono cria).
+Vercel: projeto vesprowallpapers-de (repo imnotlopes/vesprowallpapers-en), ramo de produção ingles-stripe, build copia `de/` + `assets` + `favicon.ico` para `_de_public`. Domínio de.vesprowallpapers.com adicionado; CNAME `de` -> 395b1705acf04c5e.vercel-dns-017.com. criado na Hostinger em 07/12/2026; domínio no ar com HTTPS.
