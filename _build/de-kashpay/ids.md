@@ -14,7 +14,7 @@
 | VESPRO™ Movies + Signature Collection (Special Offer) | 9e93a016-9b10-4e82-b39e-4fc9fdc611cb | 2a2480ac-ca64-4205-a986-a290ee73936c | checkout-1796661858219 | 14,90 € |
 | Shadows + Sporting Bundle (bump) | fa13b026-1b64-4169-a7a9-8123afd70d3a | 691b2245-f6b9-4c6e-bda8-a9c5bb551e66 | checkout-1796661876636 | 7,90 € |
 
-Duplicados criados por engano (sem uso; pedir ao dono para apagar): Complete Collection · DE a3634882-22a7-4069-ba5a-acbcc49f5df3 e Complete Collection (Special Offer) · DE a86e569b-f6e5-42df-916e-62cfd395edec.
+Duplicados criados por engano (a3634882 e a86e569b): APAGADOS em 07/12/2026 com ok do dono. Apagar produto desliga o funil de e-mail que o usa; os 2 passos deles saíram do funil "VESPRO DE: acesso" e o funil foi religado (12 passos).
 
 Ofertas do Archive DE (4a5ab55d): 34,90 dbdd83af (principal), 29,90 af3e6e3b-38f2-4833-8fe0-fb052c9b52f9, 25,90 8822e537-9943-48fa-baaa-fbf0873c5658
 Downsell "VESPRO™ Collections + 200 Exclusives" (dentro do Archive DE): 19,90 2274f0d0-858a-4b7b-9fe8-143fffce9390, 16,90 39f9fbf4-b21b-4538-82af-56918779b2c9, 14,90 51802cfc-35f2-4b1a-9120-2c990a71255d
@@ -57,7 +57,7 @@ Gerador: `_build/emails-kashpay/gerar_emails_de.py` -> 18 HTMLs em `_build/email
 
 O funil antigo "VESPRO US: acesso na área de membros" (d5a11160, "Todos os produtos") foi DESLIGADO (não apagado) e trocado por dois:
 - "VESPRO US/UK: acesso na área de membros" c12e1deb-63ff-4d94-9e2b-ae7cd8d4e5cb: 26 passos, um por produto dos EUA e do Reino Unido, mesmo e-mail em inglês ("Your VESPRO™ wallpapers are ready", Compra aprovada, imediato).
-- "VESPRO DE: acesso na área de membros" 7eee29ac-11ed-4325-8134-221358cea56a: 14 passos, um por produto · DE, e-mail em alemão ("Deine VESPRO™ Wallpapers sind bereit"), HTML `acesso` de `gerar_emails_de.py`.
+- "VESPRO DE: acesso na área de membros" 7eee29ac-11ed-4325-8134-221358cea56a: 12 passos, um por produto · DE, e-mail em alemão ("Deine VESPRO™ Wallpapers sind bereit"), HTML `acesso` de `gerar_emails_de.py`.
 ATENÇÃO: produto novo na KashPay precisa de um passo no funil de acesso certo, senão o cliente não recebe o e-mail de acesso.
 
 ## Pixel e Vercel (07/12/2026)
