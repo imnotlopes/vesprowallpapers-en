@@ -260,6 +260,11 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
 .cr-total{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font-weight:800;font-size:18px;color:var(--gold)}
 .c-cred{text-align:center;font-size:14px;color:#cfd3d8;margin:0 0 8px}
 .c-cred .menos{color:#9fe7bf}
+.c-cred s,.cr-cheio s{color:#c97070}
+.convite{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(217,184,120,.45);border-radius:999px;padding:5px 12px;margin:0 0 10px}
+.cr-cheio{color:#cfd3d8}
+.cr-nota{font-size:13px;line-height:1.5;color:#9fe7bf;margin:10px 0 0}
+.cr-nota i{font-style:normal;margin-right:4px}
 .btn-topo{text-align:center;margin:14px 0 4px}
 .modo-credito .btn-topo.so-credito{display:block}
 .c-ancora{text-align:center;font-size:14px;line-height:1.5;color:#cfd3d8;margin:0 0 14px;padding:10px 12px;border-radius:12px;background:rgba(217,184,120,.08)}
@@ -279,33 +284,26 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
 </head>
 <body>
 
-<div class="topbar">Hold on, your wallpapers are already on their way. Read this page, because it self-destructs once you <span style="white-space:nowrap">leave <span class="seta" aria-hidden="true">↓</span></span></div>
+<div class="topbar">✓ Payment approved. Your <span data-cr="comprou">collection</span> has already been sent to your email.</div>
 
 <main class="wrap">
   <section class="hero topo">
     <img class="logo" src="../assets/logo/vespro-logo-240.webp" alt="VESPRO" width="240" height="212">
-    <h1>Thank you for <span class="serif">trusting</span> us</h1>
-    <p class="lead">If you bought, it is because you trusted VESPRO™ and loved the art. That means a lot to us.</p>
+    <h1>Your purchase is <span class="serif">confirmed</span> ✓</h1>
+    <p class="lead">You do not need to do anything else: your collection is already on its way to your email. If you bought, it is because you trusted VESPRO™ and loved the art. That means a lot to us.</p>
     <p class="comunidade"><b>500+ customers</b> have already bought from us, and now you are part of this community. Welcome!</p>
   </section>
 
   <section class="intro">
     <img class="capa" src="../assets/acervo/capa-en-720.webp" alt="VESPRO Complete Archive" width="720" height="720">
     <div class="intro-txt">
-      <h2 class="gancho so-normal">Wait, there is <span class="serif">one more thing</span></h2>
-      <h2 class="gancho so-credito">Your collection from today <span class="serif">becomes free</span></h2>
-      <p class="lead so-credito">With the Complete Archive you get <b>every VESPRO™ collection</b>, the exclusives nobody else has and <b>VIP access to every collection still to come</b>. And what you paid today for the <b data-cr="comprou">Complete Collection</b> becomes a discount.</p>
-      <div class="credito so-credito" aria-label="How the discount works">
-        <div class="cr-barra">
-          <div class="cr-pago" data-cr-flex="pagou"><small>Already paid</small><b>$<span data-cr="pagou">19.90</span></b></div>
-          <div class="cr-falta" data-cr-flex="preco"><small>Left to pay</small><b>$<span data-cr="preco">25.90</span></b></div>
-        </div>
-        <p class="cr-barra-leg">Full Complete Archive: $<span data-cr="total">45.80</span></p>
-        <div class="cr-recibo">
-          <div class="cr-linha"><span>Complete Archive</span><span>$<span data-cr="total">45.80</span></span></div>
-          <div class="cr-linha cr-desc"><span><i aria-hidden="true">✓</i> You already paid<small data-cr="comprou">Complete Collection</small></span><span>- $<span data-cr="pagou">19.90</span></span></div>
-          <div class="cr-linha cr-total"><span>You pay now</span><span>$<span data-cr="preco">25.90</span></span></div>
-        </div>
+      <p class="convite">An invitation for customers only · optional</p>
+      <h2 class="gancho">Want <span class="serif">every</span> VESPRO™ collection?</h2>
+      <p class="lead so-credito">With the Complete Archive you get <b>every VESPRO™ collection</b>, the exclusives nobody else has and <b>VIP access to every collection still to come</b>. Since you just bought, you get the customer price.</p>
+      <div class="credito so-credito" aria-label="Customer price">
+        <div class="cr-linha cr-cheio"><span>Complete Archive</span><span><s>$<span data-cr="total">45.80</span></s></span></div>
+        <div class="cr-linha cr-total"><span>Customer price</span><span>$<span data-cr="preco">25.90</span></span></div>
+        <p class="cr-nota"><i aria-hidden="true">✓</i> One-time, separate payment. Your <b data-cr="comprou">Complete Collection</b> is already paid for and yours, whether you accept or not.</p>
       </div>
       <p class="lead so-normal">You got one collection. For <b>$<span data-preco>34.90</span></b>, you get <b>all of them</b>: the ones already out, the next ones and the art that never even shows up on the site.</p>
       <div class="vip">
@@ -316,7 +314,7 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
           <li><b>Every upcoming collection</b> lands in your members area when it comes out, at no extra cost. You get it before anyone else.</li>
         </ul>
       </div>
-      <a class="btn btn-topo so-credito" href="#oferta">I WANT IT ALL + VIP ACCESS <span style="white-space:nowrap">FOR $<span data-preco>25.90</span></span></a>
+      <a class="btn btn-topo so-credito" href="#oferta">YES, I WANT EVERY COLLECTION <span style="white-space:nowrap">FOR $<span data-preco>25.90</span></span></a>
       <div class="mural" aria-label="Some artworks from the Complete Archive">
         <img src="../assets/acervo/polo-nuvem-400.webp" alt="" loading="lazy" width="400" height="225">
         <img src="../assets/acervo/relogio-9-5-400.webp" alt="" loading="lazy" width="400" height="223">
@@ -379,22 +377,26 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
       <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Phone, laptop, iPad and ultrawide</span></li>
       <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Guide to change your wallpaper automatically</span></li>
     </ul>
-    <p class="c-cred so-credito">Archive $<span data-cr="total">45.80</span> <span class="menos">- $<span data-cr="pagou">19.90</span> you already paid</span></p>
     <p class="c-ancora">Each new collection costs <b>$9.90</b>. With VIP access, you <b>never pay for another one</b>.</p>
+    <p class="c-cred so-credito">Regular price <s>$<span data-cr="total">45.80</span></s> <span class="menos">· for you, as a customer:</span></p>
     <p class="c-label">One-time payment</p>
     <p class="de" data-de hidden>Was <s>$<span data-precoantes></span></s></p>
     <div class="preco"><small>$</small><span data-preco>34.90</span></div>
     <p class="c-conta so-normal">Less than 18 cents per wallpaper.</p>
-    <p class="c-conta so-credito">Less than a lunch, for everything VESPRO™ has made and will make. What you paid today is already taken off.</p>
-    <div class="wiapy"><button type="button" class="btn" id="quero" style="border:0;cursor:pointer;font:inherit;font-weight:800">I WANT IT ALL + VIP ACCESS</button></div>
-    <p style="text-align:center;margin:0"><button type="button" class="recusar" id="recusar" style="background:none;border:0;cursor:pointer;font:inherit">No thanks, I will keep just my collection</button></p>
+    <p class="c-conta so-credito">Less than a lunch, for everything VESPRO™ has made and will make.</p>
+    <div class="wiapy"><button type="button" class="btn" id="quero" style="border:0;cursor:pointer;font:inherit;font-weight:800">YES, I WANT EVERY COLLECTION</button></div>
+    <p style="text-align:center;margin:0"><button type="button" class="recusar" id="recusar" style="background:none;border:0;cursor:pointer;font:inherit">No thanks, I will keep just my collection (it has already been sent)</button></p>
     <p class="seguro">Secure purchase · instant access</p>
     <p class="risco"><b>Zero risk:</b> 7-day guarantee. Not for you? We refund everything.</p>
   </section>
 
   <div class="como">
+    <b>Do I need to buy this to get my collection?</b>
+    <span>No. Your collection is already paid for and sent to your email. The Archive is an extra, only for those who want it all.</span>
+  </div>
+  <div class="como">
     <b>How can it be this cheap?</b>
-    <span>You are already a customer. We do not need to pay for ads to find you again, and that saving becomes your discount. This price only shows up now, on this page.</span>
+    <span>You are already a customer. We do not need to pay for ads to find you again, and that saving becomes your discount. This customer price is only valid on this page.</span>
   </div>
   <p class="garantia">7-day guarantee. If you download it and it is not what you expected, just ask for a refund.</p>
 </main>
