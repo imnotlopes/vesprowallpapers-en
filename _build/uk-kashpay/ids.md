@@ -33,3 +33,36 @@ Bumps: Essential/Complete/Special Offer = Shadows, Sporting, Movies (£4.90, ris
 Pixel: VESPRO Brasil (1781303226340709) nos 12 produtos; o Access Token (CAPI) o dono cola.
 Entrega: webhook dos membros e o e-mail de acesso estão em "Todos os produtos", então os produtos UK já entregam.
 Funis de e-mail UK (ativos, 07/12/2026): "VESPRO UK: checkout abandonado" d3bf352b-882f-49bc-98b0-8e50f7c5c44f (12 e-mails, 30 min e 1 dia); "VESPRO UK: pagamento recusado" 149bd756-e801-4fe6-8daf-d686e59ae796 (6 e-mails, 10 min). HTMLs: _build/emails-kashpay/uk/ (gerar_emails_uk.py).
+
+## Preços novos (10/12/2026, "igual aos EUA em valor")
+A KashPay não deixa mudar o preço de oferta Stripe, então foram criadas ofertas novas (mesmo nome) e as antigas ficaram sem uso.
+| Produto | Oferta nova | Preço (era) |
+|---|---|---|
+| Essential | aaa63322-531a-45af-a127-396ef3eadb94 | £7.90 (9.90) |
+| Complete | aef9ac93-f9ad-43e2-abf0-d079263598e0 | £15.90 (19.90) |
+| Complete (Special Offer) | f183eefc-0c32-45f6-b1ed-e83df4aa4c33 | £11.90 (14.90) |
+| Shadows (bump) | 873b804d-971d-4411-8afc-3758617f0be5 | £3.90 (4.90) |
+| Sporting (bump) | ae88bf4e-2498-459e-bcee-3059fdf06d98 | £3.90 (4.90) |
+| Movies (bump) | 49eed134-2fad-45cc-be8d-1e95930f4eca | £3.90 (4.90) |
+| Combo 3 em 1 (bump) | f101a00c-ae80-49c7-a391-bd3a6f91f492 | £9.90 (12.90) |
+| Movies Collection | fc1b40d6-3dee-4acb-8bdf-250ae659d003 | £7.90 (9.90) |
+| Movies + Signature | 80ed0c2a-6edc-43aa-a45a-300bc4143d71 | £15.90 (19.90) |
+| Movies + Signature (Special Offer) | 6c2fedee-2e49-44d7-ab1e-073be020c41f | £11.90 (14.90) |
+| Shadows + Sporting Bundle (bump) | 79a69653-f1e4-4e0c-b979-e2d9c8732de4 | £5.90 (7.90) |
+| Archive (upsell) | 07ab8cab-f239-43c1-b8ca-94a32b42720f / c6dd9149-1735-4716-ae9a-15cf45fa2792 / fd47cc63-6b4c-4666-9b9e-6d7c3b9306a5 | £27.90 / £23.90 / £19.90 (34.90 / 29.90 / 25.90) |
+| Collections + 200 Exclusives (downsell, no Archive) | ca3776ca-d519-4603-9daf-5bde9991aec4 / f65ae0d0-5200-4049-894d-88c74eb7099b / e6ddbb00-679a-45ec-a7e1-bf494a591140 | £15.90 / £12.90 / £11.90 (19.90 / 16.90 / 14.90) |
+
+### Checkouts novos (10/12/2026), já personalizados (banner importado do antigo + bumps nas ofertas novas)
+| Produto | Checkout novo | Antigo (sem uso) |
+|---|---|---|
+| Essential | checkout-1796918585840 | checkout-1796621425064 |
+| Complete | checkout-1796918671434 | checkout-1796621527624 |
+| Complete (Special Offer) | checkout-1796918694478 | checkout-1796621611722 |
+| Movies Collection | checkout-1796918793973 | checkout-1796621764075 |
+| Movies + Signature | checkout-1796918810613 | checkout-1796622009539 |
+| Movies + Signature (Special Offer) | checkout-1796918826855 | checkout-1796622032835 |
+
+Bumps: Essential/Complete/Special Offer com Shadows, Sporting e Movies (£3.90, riscado £7.90) e combo 3 em 1 (£9.90, riscado £23.70); os 3 de Movies com Shadows, Sporting (£3.90) e Shadows + Sporting Bundle (£5.90, riscado £7.80).
+
+### Funis (10/12/2026)
+Os 6 funis UK disparam com a oferta nova e a antiga (quem cair num link velho também entra no funil). Upsell e downsell apontam para as ofertas novas do Archive e do Collections. Os códigos /u/ das etapas não mudaram (o código é da etapa, não da oferta), então ETAPAS do gerar_uk.py ficou igual. Os nomes dos funis na lista ainda mostram o preço antigo (só rótulo interno).
