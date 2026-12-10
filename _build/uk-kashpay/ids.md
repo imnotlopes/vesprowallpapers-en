@@ -66,3 +66,6 @@ Bumps: Essential/Complete/Special Offer com Shadows, Sporting e Movies (£3.90, 
 
 ### Funis (10/12/2026)
 Os 6 funis UK disparam com a oferta nova e a antiga (quem cair num link velho também entra no funil). Upsell e downsell apontam para as ofertas novas do Archive e do Collections. Os códigos /u/ das etapas não mudaram (o código é da etapa, não da oferta), então ETAPAS do gerar_uk.py ficou igual. Os nomes dos funis na lista ainda mostram o preço antigo (só rótulo interno).
+
+### E-mails (10/12/2026)
+Os 18 e-mails dos funis "VESPRO UK: checkout abandonado" e "VESPRO UK: pagamento recusado" foram regenerados (gerar_emails_uk.py) e trocados na KashPay com os preços e checkouts novos e o logo em uk.vesprowallpapers.com. Os passos usam "Todas as ofertas" do produto, então pegam a oferta nova sem mudar o gatilho.

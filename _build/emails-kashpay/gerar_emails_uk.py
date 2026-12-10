@@ -10,31 +10,30 @@ IMG = {
     "movies": "https://jzrwfrdwgjuarybyegao.supabase.co/storage/v1/object/public/email-images/1796423314166-xhw7r6us3k.jpg",
     "movies-signature": "https://jzrwfrdwgjuarybyegao.supabase.co/storage/v1/object/public/email-images/1796423321611-lrade8ao2on.jpg",
 }
-# trocar para uk.vesprowallpapers.com quando o DNS do subdomínio estiver no ar (mesmo arquivo)
-LOGO = "https://us.vesprowallpapers.com/assets/logo/apple-touch-icon.png"
+LOGO = "https://uk.vesprowallpapers.com/assets/logo/apple-touch-icon.png"
 MEMBROS = "https://members.vesprowallpapers.com/"
 CK = {
-    "essential": "https://checkout.kashpay.com/checkout/checkout-1796621425064",
-    "complete": "https://checkout.kashpay.com/checkout/checkout-1796621527624",
-    "offer": "https://checkout.kashpay.com/checkout/checkout-1796621611722",
+    "essential": "https://checkout.kashpay.com/checkout/checkout-1796918585840",
+    "complete": "https://checkout.kashpay.com/checkout/checkout-1796918671434",
+    "offer": "https://checkout.kashpay.com/checkout/checkout-1796918694478",
     # landing uk /movies (ids em ../uk-kashpay/ids.md)
-    "movies": "https://checkout.kashpay.com/checkout/checkout-1796621764075",
-    "msig": "https://checkout.kashpay.com/checkout/checkout-1796622009539",
-    "moffer": "https://checkout.kashpay.com/checkout/checkout-1796622032835",
+    "movies": "https://checkout.kashpay.com/checkout/checkout-1796918793973",
+    "msig": "https://checkout.kashpay.com/checkout/checkout-1796918810613",
+    "moffer": "https://checkout.kashpay.com/checkout/checkout-1796918826855",
 }
 PROD = {
     "essential": dict(nome="VESPRO™ Essential Collection", desc="75 impasto oil wallpapers in 4K for laptop and phone",
-                      preco="£9.90", antes="", img=IMG["essential"], ck=CK["essential"], dias=7, qtd="75 wallpapers"),
+                      preco="£7.90", antes="", img=IMG["essential"], ck=CK["essential"], dias=7, qtd="75 wallpapers"),
     "complete": dict(nome="VESPRO™ Complete Collection", desc="150 impasto oil wallpapers in 4K, plus ultrawide, iPad and lock screen versions",
-                     preco="£19.90", antes="", img=IMG["complete"], ck=CK["complete"], dias=30, qtd="150 wallpapers and bonuses"),
+                     preco="£15.90", antes="", img=IMG["complete"], ck=CK["complete"], dias=30, qtd="150 wallpapers and bonuses"),
     "offer": dict(nome="VESPRO™ Complete Collection", desc="150 impasto oil wallpapers in 4K, plus ultrawide, iPad and lock screen versions",
-                  preco="£14.90", antes="£19.90", img=IMG["complete"], ck=CK["offer"], dias=30, qtd="150 wallpapers and bonuses"),
+                  preco="£11.90", antes="£15.90", img=IMG["complete"], ck=CK["offer"], dias=30, qtd="150 wallpapers and bonuses"),
     "movies": dict(nome="VESPRO™ Movies Collection", desc="80+ film artworks painted in impasto oil, in 4K for laptop and phone",
-                   preco="£9.90", antes="", img=IMG["movies"], ck=CK["movies"], dias=7, qtd="80+ film artworks"),
+                   preco="£7.90", antes="", img=IMG["movies"], ck=CK["movies"], dias=7, qtd="80+ film artworks"),
     "msig": dict(nome="VESPRO™ Movies + Signature Collection", desc="80+ film artworks plus the 150 wallpapers of the Signature Collection, with ultrawide, iPad and lock screen versions",
-                 preco="£19.90", antes="", img=IMG["movies-signature"], ck=CK["msig"], dias=30, qtd="film artworks and 150 wallpapers"),
+                 preco="£15.90", antes="", img=IMG["movies-signature"], ck=CK["msig"], dias=30, qtd="film artworks and 150 wallpapers"),
     "moffer": dict(nome="VESPRO™ Movies + Signature Collection", desc="80+ film artworks plus the 150 wallpapers of the Signature Collection, with ultrawide, iPad and lock screen versions",
-                   preco="£14.90", antes="£19.90", img=IMG["movies-signature"], ck=CK["moffer"], dias=30, qtd="film artworks and 150 wallpapers"),
+                   preco="£11.90", antes="£15.90", img=IMG["movies-signature"], ck=CK["moffer"], dias=30, qtd="film artworks and 150 wallpapers"),
 }
 
 F = "font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;"
