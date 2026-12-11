@@ -64,3 +64,45 @@ ATENÇÃO: produto novo na KashPay precisa de um passo no funil de acesso certo,
 
 Pixel: VESPRO Brasil (1781303226340709), InitiateCheckout + Purchase, nos 12 produtos DE da tabela acima (conferido). O Access Token (CAPI) o dono cola em cada produto.
 Vercel: projeto vesprowallpapers-de (repo imnotlopes/vesprowallpapers-en), ramo de produção ingles-stripe, build copia `de/` + `assets` + `favicon.ico` para `_de_public`. Domínio de.vesprowallpapers.com adicionado; CNAME `de` -> 395b1705acf04c5e.vercel-dns-017.com. criado na Hostinger em 07/12/2026; domínio no ar com HTTPS.
+
+## Preços novos (11/12/2026): mesmos números do Reino Unido, em euro
+
+Pedido do dono: "faz o mesmo pra Alemanha" e "o mesmo do reino unido". Preço de oferta Stripe não muda na KashPay, então cada produto ganhou uma oferta nova com o mesmo nome (o webhook de entrega casa pelo nome). As antigas ficam sem uso, não apagar.
+
+| Produto | Oferta nova | Antiga |
+|---|---|---|
+| Essential | da8a2c2f-79c9-4f91-9ac0-816f5fab02ca 7,90 € | 6f4e8725 9,90 € |
+| Complete | 7ad6d81f-7427-465b-8edb-a3822ae507d2 15,90 € | 8f09c7ea 19,90 € |
+| Complete (Special Offer) | 89c33e81-e046-4181-996f-509d98d715b0 11,90 € | f071d208 14,90 € |
+| Movies Collection | a4743c80-e46c-48ed-bc9b-41bdc214d763 7,90 € | df01430a 9,90 € |
+| Movies + Signature | ffdcad34-c3f7-46a5-8353-c69e67933a76 15,90 € | b1f39925 19,90 € |
+| Movies + Signature (Special Offer) | cc8749b3-fa4a-414d-8adc-2310febc22b8 11,90 € | 2a2480ac 14,90 € |
+| Shadows (bump) | 1849190c-b1b9-4724-93d6-22e75308cf71 3,90 € | 7682d2a2 4,90 € |
+| Sporting (bump) | b698d06b-d473-4ef6-800c-dd65cf1318f6 3,90 € | 5c5aa2fa 4,90 € |
+| Movies (bump) | be74130f-1265-4f0f-b8cb-8e08b1fd1c71 3,90 € | d978306a 4,90 € |
+| Bundle 3 (bump) | fa978a50-a3af-43cb-a5c5-6f59f8a3f114 9,90 € | 4ceeef88 12,90 € |
+| Bundle 2 (bump) | 2b66b9ad-6b7c-4d9d-be1d-b490a812a9a9 5,90 € | 691b2245 7,90 € |
+| Archive (upsell) | 27,90 a05a99a9-2876-47b8-93c9-52c1f05821d2, 23,90 af3a4988-7571-45d5-bc43-0005ef266dc9, 19,90 ad1fb99f-3424-4ed8-947d-8475417ac70f | 34,90/29,90/25,90 |
+| Collections + 200 Exclusives (downsell) | 15,90 15fcb497-470a-492a-b715-b5cd2cfe6a9e, 12,90 5d10ab24-2a59-4d5b-9752-643206802ad9, 11,90 e5764ad9-61aa-430c-9874-cd8d24080512 (capa das coleções) | 19,90/16,90/14,90 |
+
+### Checkouts novos (11/12/2026), personalizados (banner importado do antigo + bumps nas ofertas novas)
+| Produto | Checkout novo | Antigo (sem uso) |
+|---|---|---|
+| Essential | checkout-1797006469439 | checkout-1796661602628 |
+| Complete | checkout-1797006497168 | checkout-1796661635695 |
+| Complete (Special Offer) | checkout-1797006511662 | checkout-1796661652050 |
+| Movies Collection | checkout-1797006525704 | checkout-1796661820808 |
+| Movies + Signature | checkout-1797006540523 | checkout-1796661839505 |
+| Movies + Signature (Special Offer) | checkout-1797006555684 | checkout-1796661858219 |
+
+Bumps: Essential/Complete/Special Offer com Shadows, Sporting e Movies (3,90 €, riscado 7,90 €) e "BESTES ANGEBOT ... alle 3" (9,90 €, riscado 23,70 €); os 3 de Movies com Shadows, Sporting (3,90 €) e "BESTES ANGEBOT: Shadows + Sporting, beide" (5,90 €, riscado 7,80 €). Conferidos nos 6 checkouts no ar.
+
+### Funis (11/12/2026)
+Os 6 funis DE disparam com a oferta nova e a antiga. Upsell e downsell apontam para as ofertas novas do Archive (27,90/23,90/19,90) e do Collections (15,90/12,90/11,90). Conferido recarregando cada funil. Códigos /u/ iguais, então ETAPAS do gerar_de.py só mudou nos comentários. Os nomes dos funis na lista ainda mostram o preço antigo (só rótulo interno).
+
+### E-mails (11/12/2026)
+Os 18 e-mails de "VESPRO DE: checkout abandonado" e "VESPRO DE: pagamento recusado" foram regenerados (gerar_emails_de.py) e trocados na KashPay com os preços e checkouts novos e o logo em de.vesprowallpapers.com; hash de cada um conferido com o arquivo. O e-mail de acesso continua igual (logo do us). Os passos usam "Todas as ofertas (2)".
+Builders abandono: 75df6373, ccbbd260, 466f5be9, c00df823, 8c19ef0a, 669cf217, 830aa69c, ebf5d151, 4b612213, 4cb4fef3, 798c40f4, b484598b. Recusa: c08152a4, 7f0af14f, 753a12ae, 40bda173, 1a8f5b8a, c65e19b6.
+
+### Páginas (11/12/2026)
+gerar_de.py ganhou PRECOS (US -> DE, mesmos números do UK) e TEXTOS_PRECO ("4 € mehr", 11/7/15 Cent). textos_de.py ganhou a copy nova do upsell (10/12 nos EUA/UK) em alemão.

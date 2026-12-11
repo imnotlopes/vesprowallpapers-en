@@ -4,7 +4,8 @@
 #
 # Grava tudo em de/ (mesma estrutura de pastas). Na Vercel, o projeto vesprowallpapers-de junta de/ + assets/ + favicon.ico
 # na pasta _de_public (passos em _build/vercel_de.sh).
-# Preços: os MESMOS números dos EUA, em euro e no formato alemão (9,90 €), decisão do dono em 07/12/2026.
+# Preços: em 07/12/2026 eram os mesmos números dos EUA em euro; em 11/12/2026 o dono baixou para os mesmos números do
+# Reino Unido (7,90 € / 15,90 € / 11,90 €), ver PRECOS. Formato alemão (7,90 €).
 # Tradução: _build/textos_de.py (inglês da página dos EUA -> alemão). Se a página dos EUA ganhar um texto novo,
 # o gerador para e lista o que falta traduzir. Não editar de/ à mão.
 import io, os, re, sys
@@ -26,31 +27,52 @@ CONFIG = {
 
 # checkouts da KashPay: EUA (dólar) -> Alemanha (euro). Preencher ao criar os produtos " · DE".
 CHECKOUTS = {
-    'checkout-1795570185385': 'checkout-1796661602628',  # Essential Collection 9,90 €
-    'checkout-1795570288307': 'checkout-1796661635695',  # Complete Collection 19,90 €
-    'checkout-1795570323983': 'checkout-1796661652050',  # Complete Collection (Special Offer) 14,90 €
-    'checkout-1795933354629': 'checkout-1796661820808',  # Movies Collection 9,90 €
-    'checkout-1795933440553': 'checkout-1796661839505',  # Movies + Signature Collection 19,90 €
-    'checkout-1795933478407': 'checkout-1796661858219',  # Movies + Signature Collection (Special Offer) 14,90 €
+    'checkout-1795570185385': 'checkout-1797006469439',  # Essential Collection 7,90 €
+    'checkout-1795570288307': 'checkout-1797006497168',  # Complete Collection 15,90 €
+    'checkout-1795570323983': 'checkout-1797006511662',  # Complete Collection (Special Offer) 11,90 €
+    'checkout-1795933354629': 'checkout-1797006525704',  # Movies Collection 7,90 €
+    'checkout-1795933440553': 'checkout-1797006540523',  # Movies + Signature Collection 15,90 €
+    'checkout-1795933478407': 'checkout-1797006555684',  # Movies + Signature Collection (Special Offer) 11,90 €
 }
 
 # links das etapas dos funis de upsell/downsell: EUA -> Alemanha
 ETAPAS = {
     # upsell Complete Archive
-    'd3ef68dd5f9ebc79': 'dc63b962d2882d32',  # Essential -> /complete-archive/essential/ 34,90 €
-    '8a46e134384515b7': '1c144180a9c5daef',  # Special Offer -> /complete-archive/complete-offer/ 29,90 €
-    '782a0c105804ba13': '95ef1c436b3f6fb7',  # Complete -> /complete-archive/complete/ 25,90 €
-    '038e14956d005393': '1e7eac8a83f97221',  # Movies -> /complete-archive/movies/ 34,90 €
-    '590dd2d533ffd51f': 'dd10c833c7d38e47',  # Movies + Signature -> /complete-archive/movies-signature/ 25,90 €
-    '1a1a61b6bbf4faf1': '3746b4bbde9445ec',  # Movies + Signature (Special Offer) -> /complete-archive/movies-signature-offer/ 29,90 €
+    'd3ef68dd5f9ebc79': 'dc63b962d2882d32',  # Essential -> /complete-archive/essential/ 27,90 €
+    '8a46e134384515b7': '1c144180a9c5daef',  # Special Offer -> /complete-archive/complete-offer/ 23,90 €
+    '782a0c105804ba13': '95ef1c436b3f6fb7',  # Complete -> /complete-archive/complete/ 19,90 €
+    '038e14956d005393': '1e7eac8a83f97221',  # Movies -> /complete-archive/movies/ 27,90 €
+    '590dd2d533ffd51f': 'dd10c833c7d38e47',  # Movies + Signature -> /complete-archive/movies-signature/ 19,90 €
+    '1a1a61b6bbf4faf1': '3746b4bbde9445ec',  # Movies + Signature (Special Offer) -> /complete-archive/movies-signature-offer/ 23,90 €
     # downsell Collections + 200 Exclusives
-    'fea9359a86910134': '637604770304e688',  # Essential -> /collections/essential/ 19,90 €
-    '22b7993b95e9b0db': 'd5aaec2978e68ad2',  # Special Offer -> /collections/complete-offer/ 16,90 €
-    '42db9a4ff57a6322': 'a4fcb858de8d69e5',  # Complete -> /collections/complete/ 14,90 €
-    '63c3c9438945c877': '1a9da423b101a89e',  # Movies -> /collections/movies/ 19,90 €
-    'c5f05ab18b2fc9e6': '72bb9abef35e834c',  # Movies + Signature -> /collections/movies-signature/ 14,90 €
-    '4d5127668f456d84': '5e72c5a623d57aa3',  # Movies + Signature (Special Offer) -> /collections/movies-signature-offer/ 16,90 €
+    'fea9359a86910134': '637604770304e688',  # Essential -> /collections/essential/ 15,90 €
+    '22b7993b95e9b0db': 'd5aaec2978e68ad2',  # Special Offer -> /collections/complete-offer/ 12,90 €
+    '42db9a4ff57a6322': 'a4fcb858de8d69e5',  # Complete -> /collections/complete/ 11,90 €
+    '63c3c9438945c877': '1a9da423b101a89e',  # Movies -> /collections/movies/ 15,90 €
+    'c5f05ab18b2fc9e6': '72bb9abef35e834c',  # Movies + Signature -> /collections/movies-signature/ 11,90 €
+    '4d5127668f456d84': '5e72c5a623d57aa3',  # Movies + Signature (Special Offer) -> /collections/movies-signature-offer/ 12,90 €
 }
+
+# preço dos EUA -> preço da Alemanha (11/12/2026: "o mesmo do reino unido"). Roda no HTML dos EUA, antes da troca para euro.
+PRECOS = {
+    '9.90': '7.90',    # Essential, Movies
+    '19.90': '15.90',  # Complete, Movies + Signature, downsell Essential/Movies
+    '14.90': '11.90',  # pop-up, Movies + Signature (Special Offer), downsell Complete/Movies + Signature
+    '4.90': '3.90',    # bumps
+    '12.90': '9.90',   # combo 3 em 1
+    '7.90': '5.90',    # bundle Shadows + Sporting
+    '34.90': '27.90', '29.90': '23.90', '25.90': '19.90',  # upsell Archive
+    '16.90': '12.90',  # downsell dos pop-ups
+    '44.80': '35.80', '45.80': '35.80',  # total pago + upsell
+    '49.60': '39.60',  # "bought separately" do downsell (15.90 + 3 x 7.90)
+}
+# textos em alemão que dependem do preço (diferença do pop-up e preço por wallpaper). Rodam depois da tradução.
+TEXTOS_PRECO = [
+    ('5 € mehr', '4 € mehr'),
+    ('weniger als 14 Cent pro Wallpaper', 'weniger als 11 Cent pro Wallpaper'),  # 15,90 / 150
+    ('weniger als 9 Cent pro Wallpaper', 'weniger als 7 Cent pro Wallpaper'),    # 15,90 / 230
+    ('Weniger als 18 Cent pro Wallpaper', 'Weniger als 15 Cent pro Wallpaper'),  # upsell 27,90
+]
 
 PAGINAS = ['index.html', 'movies/index.html', 'complete-archive/index.html', 'collections/index.html']
 for pasta in ('complete-archive', 'collections'):
@@ -170,6 +192,7 @@ for rel in PAGINAS:
     troca("og:locale\" content=\"en_US\"", "og:locale\" content=\"de_DE\"", obrigatorio=False)
     for de, para in SCRIPTS:
         troca(de, para, obrigatorio=False)
+    html = re.sub(r'(?<![\d.])(\d{1,2}\.\d0)(?!\d)', lambda m: PRECOS.get(m.group(1), m.group(1)), html)
     for us, de_ in CHECKOUTS.items():
         if de_: troca(us, de_, obrigatorio=False)
     for us, de_ in ETAPAS.items():
@@ -181,6 +204,8 @@ for rel in PAGINAS:
         if not ok: erros.append('%s: não achei a frase animada' % rel)
     html = traduz_texto(rel, html, faltas)
     html = traduz_atributos(rel, html, faltas)
+    for de, para in TEXTOS_PRECO:
+        troca(de, para, obrigatorio=False)
 
     for resto in ['us.vesprowallpapers', "'USD'", '"USD"']:
         if resto in html: erros.append('%s: sobrou %s' % (rel, resto))

@@ -11,30 +11,32 @@ IMG = {
     "movies-signature": "https://jzrwfrdwgjuarybyegao.supabase.co/storage/v1/object/public/email-images/1796423321611-lrade8ao2on.jpg",
 }
 # trocar para de.vesprowallpapers.com quando o DNS do subdomínio estiver no ar (mesmo arquivo)
+# o e-mail de acesso segue com o logo do us (é o que está na KashPay); abandono e recusa usam o do de (11/12/2026)
 LOGO = "https://us.vesprowallpapers.com/assets/logo/apple-touch-icon.png"
+LOGO_DE = "https://de.vesprowallpapers.com/assets/logo/apple-touch-icon.png"
 MEMBROS = "https://members.vesprowallpapers.com/"
 CK = {
-    "essential": "https://checkout.kashpay.com/checkout/checkout-1796661602628",
-    "complete": "https://checkout.kashpay.com/checkout/checkout-1796661635695",
-    "offer": "https://checkout.kashpay.com/checkout/checkout-1796661652050",
+    "essential": "https://checkout.kashpay.com/checkout/checkout-1797006469439",
+    "complete": "https://checkout.kashpay.com/checkout/checkout-1797006497168",
+    "offer": "https://checkout.kashpay.com/checkout/checkout-1797006511662",
     # landing de /movies (ids em ../de-kashpay/ids.md)
-    "movies": "https://checkout.kashpay.com/checkout/checkout-1796661820808",
-    "msig": "https://checkout.kashpay.com/checkout/checkout-1796661839505",
-    "moffer": "https://checkout.kashpay.com/checkout/checkout-1796661858219",
+    "movies": "https://checkout.kashpay.com/checkout/checkout-1797006525704",
+    "msig": "https://checkout.kashpay.com/checkout/checkout-1797006540523",
+    "moffer": "https://checkout.kashpay.com/checkout/checkout-1797006555684",
 }
 PROD = {
     "essential": dict(nome="VESPRO™ Essential Collection", desc="75 Impasto Öl Wallpapers in 4K für Laptop und Handy",
-                      preco="9,90 €", antes="", img=IMG["essential"], ck=CK["essential"], dias=7, qtd="75 Wallpapers"),
+                      preco="7,90 €", antes="", img=IMG["essential"], ck=CK["essential"], dias=7, qtd="75 Wallpapers"),
     "complete": dict(nome="VESPRO™ Complete Collection", desc="150 Impasto Öl Wallpapers in 4K, dazu Versionen für Ultrawide, iPad und Sperrbildschirm",
-                     preco="19,90 €", antes="", img=IMG["complete"], ck=CK["complete"], dias=30, qtd="150 Wallpapers und Boni"),
+                     preco="15,90 €", antes="", img=IMG["complete"], ck=CK["complete"], dias=30, qtd="150 Wallpapers und Boni"),
     "offer": dict(nome="VESPRO™ Complete Collection", desc="150 Impasto Öl Wallpapers in 4K, dazu Versionen für Ultrawide, iPad und Sperrbildschirm",
-                  preco="14,90 €", antes="19,90 €", img=IMG["complete"], ck=CK["offer"], dias=30, qtd="150 Wallpapers und Boni"),
+                  preco="11,90 €", antes="15,90 €", img=IMG["complete"], ck=CK["offer"], dias=30, qtd="150 Wallpapers und Boni"),
     "movies": dict(nome="VESPRO™ Movies Collection", desc="Über 80 Filmkunstwerke in Impasto Öl gemalt, in 4K für Laptop und Handy",
-                   preco="9,90 €", antes="", img=IMG["movies"], ck=CK["movies"], dias=7, qtd="über 80 Filmkunstwerke"),
+                   preco="7,90 €", antes="", img=IMG["movies"], ck=CK["movies"], dias=7, qtd="über 80 Filmkunstwerke"),
     "msig": dict(nome="VESPRO™ Movies + Signature Collection", desc="Über 80 Filmkunstwerke plus die 150 Wallpapers der Signature Collection, mit Versionen für Ultrawide, iPad und Sperrbildschirm",
-                 preco="19,90 €", antes="", img=IMG["movies-signature"], ck=CK["msig"], dias=30, qtd="Filmkunstwerke und 150 Wallpapers"),
+                 preco="15,90 €", antes="", img=IMG["movies-signature"], ck=CK["msig"], dias=30, qtd="Filmkunstwerke und 150 Wallpapers"),
     "moffer": dict(nome="VESPRO™ Movies + Signature Collection", desc="Über 80 Filmkunstwerke plus die 150 Wallpapers der Signature Collection, mit Versionen für Ultrawide, iPad und Sperrbildschirm",
-                   preco="14,90 €", antes="19,90 €", img=IMG["movies-signature"], ck=CK["moffer"], dias=30, qtd="Filmkunstwerke und 150 Wallpapers"),
+                   preco="11,90 €", antes="15,90 €", img=IMG["movies-signature"], ck=CK["moffer"], dias=30, qtd="Filmkunstwerke und 150 Wallpapers"),
 }
 
 F = "font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;"
@@ -117,6 +119,8 @@ saida["acesso"] = email(
               '<b style="color:#fff;">iPhone:</b> Bild in Fotos sichern, dann Teilen, "Als Hintergrundbild verwenden".'])
     + caixa("Bewahre diese E-Mail auf, damit du jederzeit zurückkommen kannst: Alles, was du gekauft hast, bleibt in deinem Mitgliederbereich. Brauchst du etwas? Antworte einfach, und ein echter Mensch hilft dir."),
     "Deine Gemälde sind bereit. Öffne deinen Mitgliederbereich mit der E-Mail, mit der du gekauft hast.")
+
+LOGO = LOGO_DE
 
 # 2 a 7. checkout abandonado
 for chave, rot in [("essential", "Essential"), ("complete", "Complete"), ("offer", "Special Offer"), ("movies", "Movies"), ("msig", "Movies + Signature"), ("moffer", "Movies Special Offer")]:

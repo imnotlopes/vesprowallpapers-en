@@ -1,5 +1,6 @@
 # Tradução das páginas dos EUA para o alemão (usada por _build/gerar_de.py). Tratamento "du", sem travessões.
-# Chave = texto da página dos EUA como aparece entre as tags (espaços juntados), já com o preço em euro (9,90 €).
+# Chave = texto da página dos EUA como aparece entre as tags (espaços juntados), já com o preço em euro e com os preços da
+# Alemanha (PRECOS do gerar_de.py, ex.: 7,90 €).
 # Nomes de produto ficam em inglês (Essential Collection, Complete Collection, Complete Archive, Signature Collection,
 # Shadows, Sporting, VESPRO Movies™), iguais aos da KashPay e da área de membros.
 
@@ -25,7 +26,7 @@ TEXTOS = {
         '80+ Szenen aus Filmen und Serien, die eine Ära geprägt haben, in Impasto Ölmalerei für deinen Laptop und dein Handy.',
     'Texture, brushstrokes and that cinematic light that makes your screen feel brand new.':
         'Textur, Pinselstriche und dieses Kinolicht, das deinen Bildschirm wie neu wirken lässt.',
-    'GET THE COLLECTION FOR 9,90 €': 'KOLLEKTION FÜR 9,90 € HOLEN',
+    'GET THE COLLECTION FOR 7,90 €': 'KOLLEKTION FÜR 7,90 € HOLEN',
     'Instant download · Mac, Windows, iPhone and Android · one-time payment':
         'Sofort Download · Mac, Windows, iPhone und Android · Einmalzahlung',
     'A few of our': 'Ein paar unserer',
@@ -113,7 +114,7 @@ TEXTOS = {
     'If you download it and it is not what you expected, just ask for a refund within the guarantee period.':
         'Wenn es nach dem Download nicht deinen Erwartungen entspricht, fordere einfach innerhalb der Garantiezeit dein Geld zurück.',
     'Before you continue...': 'Bevor du weitermachst...',
-    'You picked the 9,90 € collection.': 'Du hast die Kollektion für 9,90 € gewählt.',
+    'You picked the 7,90 € collection.': 'Du hast die Kollektion für 7,90 € gewählt.',
     'But for just 5 € more, you can take the': 'Aber für nur 5 € mehr bekommst du die',
     'Complete': 'Complete',
     'On top of the 75 artworks, you get:': 'Zusätzlich zu den 75 Kunstwerken bekommst du:',
@@ -121,7 +122,7 @@ TEXTOS = {
     'Extra versions of the paintings': 'Extra Versionen der Gemälde',
     'Lock screens': 'Sperrbildschirme',
     'Auto-change guide': 'Anleitung zum automatischen Wechsel',
-    'Today, 14,90 €': 'Heute 14,90 €',
+    'Today, 11,90 €': 'Heute 11,90 €',
     'Only 5 € more than the collection you picked.': 'Nur 5 € mehr als die Kollektion, die du gewählt hast.',
     'YES, I WANT THE COMPLETE': 'JA, ICH WILL DIE COMPLETE',
     'no thanks, I will stick with the Essential': 'nein danke, ich bleibe bei der Essential',
@@ -148,7 +149,7 @@ TEXTOS = {
     'Terms': 'AGB',
     'Contact': 'Kontakt',
     '75 wallpapers in 4K': '75 Wallpaper in 4K',
-    'from 9,90 €': 'ab 9,90 €',
+    'from 7,90 €': 'ab 7,90 €',
     'GET THE COLLECTION': 'KOLLEKTION HOLEN',
     # Movies
     'VESPRO Movies™': 'VESPRO Movies™',
@@ -268,6 +269,35 @@ TEXTOS = {
         '7 Tage Garantie. Wenn es nach dem Download nicht deinen Erwartungen entspricht, fordere einfach dein Geld zurück.',
     'VESPRO™ · all rights reserved': 'VESPRO™ · alle Rechte vorbehalten',
 
+    # ===== upsell: copy nova de 10/12/2026 (compra aprovada e entregue, aviso para não sair da página) =====
+    '✓ Payment approved. Your': '✓ Zahlung bestätigt. Deine',
+    'has already been sent to your email.': 'wurde schon an deine E-Mail geschickt.',
+    'Don&#39;t close this page yet:': 'Schließ diese Seite noch nicht:',
+    'this customer price is a one-time offer. If you leave, the Archive goes back to its regular price and this offer will not come back.':
+        'Dieser Kundenpreis ist ein einmaliges Angebot. Wenn du gehst, kostet das Archive wieder den normalen Preis, und dieses Angebot kommt nicht wieder.',
+    'Your purchase is': 'Dein Kauf ist',
+    'confirmed': 'bestätigt',
+    'You do not need to do anything else: your collection is already on its way to your email. If you bought, it is because you trusted VESPRO™ and loved the art. That means a lot to us.':
+        'Du musst nichts weiter tun: Deine Kollektion ist schon unterwegs in dein Postfach. Wenn du gekauft hast, dann weil du VESPRO™ vertraust und dir die Kunst gefällt. Das bedeutet uns viel.',
+    'An invitation for customers only · optional': 'Eine Einladung nur für Kunden · optional',
+    'Want': 'Willst du',
+    'every': 'jede',
+    'VESPRO™ collection?': 'VESPRO™ Kollektion?',
+    '. Since you just bought, you get the customer price.': '. Weil du gerade gekauft hast, bekommst du den Kundenpreis.',
+    'Customer price': 'Kundenpreis',
+    'One-time, separate payment. Your': 'Einmalige, separate Zahlung. Deine',
+    'is already paid for and yours, whether you accept or not.': 'ist schon bezahlt und gehört dir, egal ob du annimmst oder nicht.',
+    'YES, I WANT EVERY COLLECTION': 'JA, ICH WILL JEDE KOLLEKTION',
+    'Regular price': 'Normaler Preis',
+    '· for you, as a customer:': '· für dich als Kunde:',
+    'Less than a lunch, for everything VESPRO™ has made and will make.': 'Weniger als ein Mittagessen, für alles, was VESPRO™ gemacht hat und noch machen wird.',
+    'No thanks, I will keep just my collection (it has already been sent)': 'Nein danke, ich behalte nur meine Kollektion (sie wurde schon verschickt)',
+    'Do I need to buy this to get my collection?': 'Muss ich das kaufen, um meine Kollektion zu bekommen?',
+    'No. Your collection is already paid for and sent to your email. The Archive is an extra, only for those who want it all.':
+        'Nein. Deine Kollektion ist schon bezahlt und an deine E-Mail geschickt. Das Archive ist ein Extra, nur für alle, die alles wollen.',
+    'You are already a customer. We do not need to pay for ads to find you again, and that saving becomes your discount. This customer price is only valid on this page: after that the Archive goes back to its regular price and this offer will not come back.':
+        'Du bist schon Kunde. Wir müssen keine Werbung bezahlen, um dich wiederzufinden, und diese Ersparnis wird zu deinem Rabatt. Dieser Kundenpreis gilt nur auf dieser Seite: Danach kostet das Archive wieder den normalen Preis, und dieses Angebot kommt nicht wieder.',
+
     # ===== downsell Collections + 200 Exclusives =====
     'VESPRO™ Collections + 200 exclusives | only on this page': 'VESPRO™ Kollektionen + 200 Exklusive | nur auf dieser Seite',
     'Hold on. Before you go, there is one last offer that only shows up': 'Moment. Bevor du gehst, gibt es ein letztes Angebot, das nur',
@@ -315,6 +345,7 @@ TEXTOS = {
 }
 
 ATRIBUTOS = {
+    'Customer price': 'Kundenpreis',
     'Exclusive wallpapers painted in impasto oil for your laptop and phone. 4K, instant download, one-time payment.':
         'Exklusive Wallpaper in Impasto Ölmalerei für deinen Laptop und dein Handy. 4K, Sofort Download, Einmalzahlung.',
     'Turn your screen into a painting | VESPRO': 'Verwandle deinen Bildschirm in ein Gemälde | VESPRO',
