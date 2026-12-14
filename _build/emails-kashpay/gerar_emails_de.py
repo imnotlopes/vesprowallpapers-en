@@ -16,13 +16,13 @@ LOGO = "https://us.vesprowallpapers.com/assets/logo/apple-touch-icon.png"
 LOGO_DE = "https://de.vesprowallpapers.com/assets/logo/apple-touch-icon.png"
 MEMBROS = "https://members.vesprowallpapers.com/"
 CK = {
-    "essential": "https://checkout.kashpay.com/checkout/checkout-1797006469439",
-    "complete": "https://checkout.kashpay.com/checkout/checkout-1797006497168",
-    "offer": "https://checkout.kashpay.com/checkout/checkout-1797006511662",
+    "essential": "https://checkout.kashpay.com.br/checkout/checkout-1797006469439",
+    "complete": "https://checkout.kashpay.com.br/checkout/checkout-1797006497168",
+    "offer": "https://checkout.kashpay.com.br/checkout/checkout-1797006511662",
     # landing de /movies (ids em ../de-kashpay/ids.md)
-    "movies": "https://checkout.kashpay.com/checkout/checkout-1797006525704",
-    "msig": "https://checkout.kashpay.com/checkout/checkout-1797006540523",
-    "moffer": "https://checkout.kashpay.com/checkout/checkout-1797006555684",
+    "movies": "https://checkout.kashpay.com.br/checkout/checkout-1797006525704",
+    "msig": "https://checkout.kashpay.com.br/checkout/checkout-1797006540523",
+    "moffer": "https://checkout.kashpay.com.br/checkout/checkout-1797006555684",
 }
 PROD = {
     "essential": dict(nome="VESPRO™ Essential Collection", desc="75 Impasto Öl Wallpapers in 4K für Laptop und Handy",

@@ -15,14 +15,14 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 
 CK = {  # KashPay
-    "completa": "https://checkout.kashpay.com/checkout/checkout-1795933440553",        # VESPRO Movies + Signature · $19.90 (card)
-    "completaUpsell": "https://checkout.kashpay.com/checkout/checkout-1795933478407",  # VESPRO Movies + Signature, special offer · $14.90 (pop-up)
-    "essencial": "https://checkout.kashpay.com/checkout/checkout-1795933354629",       # VESPRO Movies · $9.90 (pop-up "no thanks")
+    "completa": "https://checkout.kashpay.com.br/checkout/checkout-1795933440553",        # VESPRO Movies + Signature · $19.90 (card)
+    "completaUpsell": "https://checkout.kashpay.com.br/checkout/checkout-1795933478407",  # VESPRO Movies + Signature, special offer · $14.90 (pop-up)
+    "essencial": "https://checkout.kashpay.com.br/checkout/checkout-1795933354629",       # VESPRO Movies · $9.90 (pop-up "no thanks")
 }
 CK_PRINCIPAL = {
-    "completa": "https://checkout.kashpay.com/checkout/checkout-1795570288307",
-    "completaUpsell": "https://checkout.kashpay.com/checkout/checkout-1795570323983",
-    "essencial": "https://checkout.kashpay.com/checkout/checkout-1795570185385",
+    "completa": "https://checkout.kashpay.com.br/checkout/checkout-1795570288307",
+    "completaUpsell": "https://checkout.kashpay.com.br/checkout/checkout-1795570323983",
+    "essencial": "https://checkout.kashpay.com.br/checkout/checkout-1795570185385",
 }
 C = "VESPRO Movies™"
 SIG = "VESPRO Signature Collection™"

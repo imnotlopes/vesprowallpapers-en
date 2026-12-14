@@ -13,13 +13,13 @@ IMG = {
 LOGO = "https://uk.vesprowallpapers.com/assets/logo/apple-touch-icon.png"
 MEMBROS = "https://members.vesprowallpapers.com/"
 CK = {
-    "essential": "https://checkout.kashpay.com/checkout/checkout-1796918585840",
-    "complete": "https://checkout.kashpay.com/checkout/checkout-1796918671434",
-    "offer": "https://checkout.kashpay.com/checkout/checkout-1796918694478",
+    "essential": "https://checkout.kashpay.com.br/checkout/checkout-1796918585840",
+    "complete": "https://checkout.kashpay.com.br/checkout/checkout-1796918671434",
+    "offer": "https://checkout.kashpay.com.br/checkout/checkout-1796918694478",
     # landing uk /movies (ids em ../uk-kashpay/ids.md)
-    "movies": "https://checkout.kashpay.com/checkout/checkout-1796918793973",
-    "msig": "https://checkout.kashpay.com/checkout/checkout-1796918810613",
-    "moffer": "https://checkout.kashpay.com/checkout/checkout-1796918826855",
+    "movies": "https://checkout.kashpay.com.br/checkout/checkout-1796918793973",
+    "msig": "https://checkout.kashpay.com.br/checkout/checkout-1796918810613",
+    "moffer": "https://checkout.kashpay.com.br/checkout/checkout-1796918826855",
 }
 PROD = {
     "essential": dict(nome="VESPRO™ Essential Collection", desc="75 impasto oil wallpapers in 4K for laptop and phone",

@@ -19,9 +19,9 @@ CONFIG = {
     'metaPixelId': '1781303226340709,1665089428567245',
     'clarityId': 'yyby7xt2qu',           # Microsoft Clarity desta página (vazio = sem Clarity)
     # checkout KashPay (Stripe PJ por baixo), desde 24/11/2026. Produtos, bumps e upsells ficam na KashPay.
-    'completa': 'https://checkout.kashpay.com/checkout/checkout-1795570288307',        # VESPRO™ Complete Collection · $19.90 (botão do card)
-    'completaUpsell': 'https://checkout.kashpay.com/checkout/checkout-1795570323983',  # VESPRO™ Complete Collection (Special Offer) · $14.90 (pop-up)
-    'essencial': 'https://checkout.kashpay.com/checkout/checkout-1795570185385',       # VESPRO™ Essential Collection · $9.90 (pop-up, "no thanks")
+    'completa': 'https://checkout.kashpay.com.br/checkout/checkout-1795570288307',        # VESPRO™ Complete Collection · $19.90 (botão do card)
+    'completaUpsell': 'https://checkout.kashpay.com.br/checkout/checkout-1795570323983',  # VESPRO™ Complete Collection (Special Offer) · $14.90 (pop-up)
+    'essencial': 'https://checkout.kashpay.com.br/checkout/checkout-1795570185385',       # VESPRO™ Essential Collection · $9.90 (pop-up, "no thanks")
     # preços que APARECEM na página (texto); os cobrados ficam na KashPay: mude nos dois lugares
     'pEssencial': '$9.90', 'pCompleta': '$19.90', 'pOferta': '$14.90', 'pDiferenca': '$5',
     'vEssencial': '9.90', 'vCompleta': '19.90', 'vOferta': '14.90',

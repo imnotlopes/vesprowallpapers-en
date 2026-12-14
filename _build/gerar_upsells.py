@@ -24,26 +24,26 @@ BR = os.path.join(os.path.dirname(RAIZ), "landing Impasto")
 MEMBROS = "https://members.vesprowallpapers.com/"
 PIXEL = "1665089428567245"
 CLARITY = "yyby7xt2qu"
-KASHPAY_JS = '<script src="https://checkout.kashpay.com/scripts/upsell-processor.js"></script>'
+KASHPAY_JS = '<script src="https://checkout.kashpay.com.br/scripts/upsell-processor.js"></script>'
 
 # Downsell (Collections + 200 exclusives): preço e link da etapa "Recusou o upsell" de cada funil.
 VERSOES_DOWN = {
-    "essential":              {"preco": "19.90", "kashpay": "https://checkout.kashpay.com/u/fea9359a86910134"},
-    "movies":                 {"preco": "19.90", "kashpay": "https://checkout.kashpay.com/u/63c3c9438945c877"},
-    "complete-offer":         {"preco": "16.90", "kashpay": "https://checkout.kashpay.com/u/22b7993b95e9b0db"},
-    "movies-signature-offer": {"preco": "16.90", "kashpay": "https://checkout.kashpay.com/u/4d5127668f456d84"},
-    "complete":               {"preco": "14.90", "kashpay": "https://checkout.kashpay.com/u/42db9a4ff57a6322"},
-    "movies-signature":       {"preco": "14.90", "kashpay": "https://checkout.kashpay.com/u/c5f05ab18b2fc9e6"},
+    "essential":              {"preco": "19.90", "kashpay": "https://checkout.kashpay.com.br/u/fea9359a86910134"},
+    "movies":                 {"preco": "19.90", "kashpay": "https://checkout.kashpay.com.br/u/63c3c9438945c877"},
+    "complete-offer":         {"preco": "16.90", "kashpay": "https://checkout.kashpay.com.br/u/22b7993b95e9b0db"},
+    "movies-signature-offer": {"preco": "16.90", "kashpay": "https://checkout.kashpay.com.br/u/4d5127668f456d84"},
+    "complete":               {"preco": "14.90", "kashpay": "https://checkout.kashpay.com.br/u/42db9a4ff57a6322"},
+    "movies-signature":       {"preco": "14.90", "kashpay": "https://checkout.kashpay.com.br/u/c5f05ab18b2fc9e6"},
 }
 
 # Upsell (Complete Archive + VIP): o que a pessoa comprou, quanto pagou, quanto paga agora e o link da etapa do Archive.
 VERSOES_UP = {
-    "essential":              {"comprou": "Essential Collection", "pagou": "9.90", "preco": "34.90", "total": "44.80", "kashpay": "https://checkout.kashpay.com/u/d3ef68dd5f9ebc79"},
-    "complete-offer":         {"comprou": "Complete Collection", "pagou": "14.90", "preco": "29.90", "total": "44.80", "kashpay": "https://checkout.kashpay.com/u/8a46e134384515b7"},
-    "complete":               {"comprou": "Complete Collection", "pagou": "19.90", "preco": "25.90", "total": "45.80", "kashpay": "https://checkout.kashpay.com/u/782a0c105804ba13"},
-    "movies":                 {"comprou": "VESPRO Movies™", "pagou": "9.90", "preco": "34.90", "total": "44.80", "kashpay": "https://checkout.kashpay.com/u/038e14956d005393"},
-    "movies-signature-offer": {"comprou": "VESPRO Movies™ + Signature Collection™", "pagou": "14.90", "preco": "29.90", "total": "44.80", "kashpay": "https://checkout.kashpay.com/u/1a1a61b6bbf4faf1"},
-    "movies-signature":       {"comprou": "VESPRO Movies™ + Signature Collection™", "pagou": "19.90", "preco": "25.90", "total": "45.80", "kashpay": "https://checkout.kashpay.com/u/590dd2d533ffd51f"},
+    "essential":              {"comprou": "Essential Collection", "pagou": "9.90", "preco": "34.90", "total": "44.80", "kashpay": "https://checkout.kashpay.com.br/u/d3ef68dd5f9ebc79"},
+    "complete-offer":         {"comprou": "Complete Collection", "pagou": "14.90", "preco": "29.90", "total": "44.80", "kashpay": "https://checkout.kashpay.com.br/u/8a46e134384515b7"},
+    "complete":               {"comprou": "Complete Collection", "pagou": "19.90", "preco": "25.90", "total": "45.80", "kashpay": "https://checkout.kashpay.com.br/u/782a0c105804ba13"},
+    "movies":                 {"comprou": "VESPRO Movies™", "pagou": "9.90", "preco": "34.90", "total": "44.80", "kashpay": "https://checkout.kashpay.com.br/u/038e14956d005393"},
+    "movies-signature-offer": {"comprou": "VESPRO Movies™ + Signature Collection™", "pagou": "14.90", "preco": "29.90", "total": "44.80", "kashpay": "https://checkout.kashpay.com.br/u/1a1a61b6bbf4faf1"},
+    "movies-signature":       {"comprou": "VESPRO Movies™ + Signature Collection™", "pagou": "19.90", "preco": "25.90", "total": "45.80", "kashpay": "https://checkout.kashpay.com.br/u/590dd2d533ffd51f"},
 }
 
 erros = []
