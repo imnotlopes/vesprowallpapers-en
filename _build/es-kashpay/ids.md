@@ -18,3 +18,31 @@ Preços iguais aos da Alemanha (11/12/2026).
 
 Ofertas do Archive ES (2e4370e7): 27,90 fe2c1020 (principal), 23,90 7b014330-0970-4b4a-b990-0bab9914ff50, 19,90 9a8bee39-1a61-41f2-a776-b3423408c772
 Downsell "VESPRO™ Collections + 200 Exclusives" (dentro do Archive ES): 15,90 380584cd-03eb-431e-9d39-53b33b01500f, 12,90 4ea1d174-f435-4beb-9363-b5bf8fd39f96, 11,90 bfaf6a8b-1a69-49e6-9795-d3bdeda370bc
+
+## Checkouts (17/12/2026)
+Modelo Stripe Checkout, visual (banner) importado dos checkouts DE de 11/12, em espanhol (Información de contacto, Pagar). Conferidos os 6 no ar.
+Bumps (copy aprovada no chat 17/12): Essential/Complete/Special Offer com Shadows, Sporting, Movies (3,90 €, riscado 7,90 €) e "MEJOR OFERTA: Shadows + Sporting + Movies, las 3" (9,90 €, riscado 23,70 €); os 3 de Movies com Shadows, Sporting e "MEJOR OFERTA: Shadows + Sporting, las 2" (5,90 €, riscado 7,80 €).
+
+## Funis de upsell e downsell (17/12/2026)
+Upsell: Archive (2e4370e7) na oferta indicada; downsell: Collections + 200 Exclusives. "No, gracias" leva ao downsell.
+
+| Funil | Upsell /u/ | Downsell /u/ |
+|---|---|---|
+| ES Essential > Archive 27,90 € | 1a619cf8427aa66e | 7129865d3e2475fb |
+| ES Special Offer > Archive 23,90 € | eac5f374058024f0 | 1f6a0b43d2bd668c |
+| ES Complete > Archive 19,90 € | 6e22e1e4c06c0712 | 1a261added55434e |
+| ES Movies > Archive 27,90 € | 38403dffca47a021 | a7a89239a76fe0dd |
+| ES Movies + Signature > Archive 19,90 € | 6fc60e130b5a8abb | 92d0b15df9e98c59 |
+| ES Movies + Signature Offer > Archive 23,90 € | 278c78a4b303466e | 002099f58fbc7cc3 |
+
+Páginas: https://es.vesprowallpapers.com/complete-archive/<variante>/ e /collections/<variante>/. Códigos ligados em `_build/gerar_es.py`; `es/` gerado sem rascunho.
+
+## E-mail de acesso (17/12/2026, copy aprovada)
+Funil "VESPRO ES: acesso na área de membros" 8156e252-95fa-43f6-94fa-0d4e90909e39, ATIVO: 12 passos, um por produto · ES, "Compra aprovada", imediato, assunto "Tus fondos de pantalla VESPRO™ están listos", HTML `acesso` de `_build/emails-kashpay/gerar_emails_es.py`.
+Abandono e recusa em espanhol: ainda não criados.
+
+## Pixel
+VESPRO Brasil (1781303226340709), InitiateCheckout + Purchase, nos 12 produtos ES (conferido). O Access Token (CAPI) o dono cola em cada produto.
+
+## Vercel
+Projeto vesprowallpapers-es (repo imnotlopes/vesprowallpapers-en): criação parada na verificação por e-mail da Vercel em 17/12. Build: ver `_build/vercel_es.sh`, saída `_es_public`, ramo de produção precisa ser ingles-stripe. Domínio es.vesprowallpapers.com: falta CNAME na Hostinger.
