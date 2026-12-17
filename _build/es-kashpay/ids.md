@@ -44,5 +44,5 @@ Abandono e recusa em espanhol: ainda não criados.
 ## Pixel
 VESPRO Brasil (1781303226340709), InitiateCheckout + Purchase, nos 12 produtos ES (conferido). O Access Token (CAPI) o dono cola em cada produto.
 
-## Vercel
-Projeto vesprowallpapers-es (repo imnotlopes/vesprowallpapers-en): criação parada na verificação por e-mail da Vercel em 17/12. Build: ver `_build/vercel_es.sh`, saída `_es_public`, ramo de produção precisa ser ingles-stripe. Domínio es.vesprowallpapers.com: falta CNAME na Hostinger.
+## Vercel (17/12/2026)
+Projeto vesprowallpapers-es (repo imnotlopes/vesprowallpapers-en), ramo de produção ingles-stripe, build igual a `_build/vercel_es.sh`, saída `_es_public`. Domínio es.vesprowallpapers.com; CNAME `es` -> e8b93d9ddaadef62.vercel-dns-017.com. criado na Hostinger em 17/12/2026; no ar com HTTPS (páginas, preços e links /u/ conferidos).
