@@ -79,6 +79,7 @@ BRITANICO = [
     (r'\bmovie wallpapers\b', 'film wallpapers'),
     (r'\bMovie Wallpapers\b', 'Film Wallpapers'),
     (r'\b(\d+) cents\b', r'\1p'),
+    (r'\bJanuary 5\b', '5 January'),
 ]
 
 PAGINAS = ['index.html', 'movies/index.html', 'complete-archive/index.html', 'collections/index.html']

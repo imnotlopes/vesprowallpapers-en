@@ -277,6 +277,11 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
 .vip-lista li{position:relative;padding:0 0 10px 22px;font-size:14.5px;line-height:1.45;color:#e8e8e8}
 .vip-lista li:before{content:"✦";position:absolute;left:0;top:0;color:var(--gold)}
 .vip-lista b{color:var(--gold2)}
+.clube{margin-bottom:16px;border-width:1px;border-color:rgba(217,184,120,.4);background:rgba(10,14,22,.6)}
+.clube h3{font-size:22px;line-height:1.15;font-weight:500;letter-spacing:-.4px;margin:2px 0 10px}
+.clube h3 .serif{color:var(--gold2);font-size:27px;letter-spacing:0}
+.clube p{font-size:14.5px;line-height:1.5;margin:0 0 11px}
+.clube .grita{font-size:23px;line-height:1.15;color:var(--gold2);text-wrap:balance}
 @media (min-width:960px){.intro .vip{max-width:520px}}
 @media (min-width:960px){.intro .credito{max-width:520px}}
 </style>
@@ -312,7 +317,15 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
           <li><b>Every collection already released</b>, in one place.</li>
           <li><b>Collections nobody else has:</b> 200+ artworks that are not sold on the site or anywhere else.</li>
           <li><b>Every upcoming collection</b> lands in your members area when it comes out, at no extra cost. You get it before anyone else.</li>
+          <li data-nova><b>New collection on January 5:</b> added to your members area as soon as it drops.</li>
+          <li><b>VESPRO Club:</b> our exclusive community, opening now.</li>
         </ul>
+      </div>
+      <div class="vip clube">
+        <h3>Coming soon: VESPRO <span class="serif">Club</span></h3>
+        <p>We are opening an exclusive VESPRO™ community<span data-nova>, and a new collection arrives on January 5</span>. This is still the pre-launch: get VIP Access now and you already lock in <span data-nova>both</span><span data-depois hidden>your spot in the Club</span>.</p>
+        <p class="serif grita">Come on, you are not going to let this one slip away, are you?</p>
+        <p>If you are a founder, or want to build good connections with ambitious young people and entrepreneurs, and even promote your own service with our approval, the Club is for you.</p>
       </div>
       <a class="btn btn-topo so-credito" href="#oferta">YES, I WANT EVERY COLLECTION <span style="white-space:nowrap">FOR $<span data-preco>25.90</span></span></a>
       <div class="mural" aria-label="Some artworks from the Complete Archive">
@@ -333,6 +346,7 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
     <tr><td>Collections already released</td><td class="nao">only the one you chose</td><td class="nao">only the one you chose</td><td class="voce">all of them</td></tr>
     <tr><td>Exclusive collections (nobody else has them)</td><td class="nao">✕</td><td class="nao">✕</td><td class="voce">✓</td></tr>
     <tr><td>VIP access to upcoming collections</td><td class="nao">pay again</td><td class="nao">pay again</td><td class="voce">added to your members area, free</td></tr>
+    <tr><td>VESPRO Club</td><td class="nao">✕</td><td class="nao">✕</td><td class="voce">✓</td></tr>
   </table>
     <p class="punch">Pay once, <em>almost nothing</em>, and never buy another collection again.</p>
   </section>
@@ -404,6 +418,11 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
 <footer>VESPRO™ · all rights reserved</footer>
 
 <script>
+/* New collection: on its release day (January 5, 2027) the notice disappears by itself and only the Club stays */
+if(Date.now()>=new Date("2027-01-05T00:00:00-03:00").getTime()){
+  document.querySelectorAll('[data-nova]').forEach(function(e){ e.parentNode.removeChild(e); });
+  document.querySelectorAll('[data-depois]').forEach(function(e){ e.hidden=false; });
+}
 (function(){
   var u=window.UPSELL||{};
   document.querySelectorAll('[data-preco]').forEach(function(e){ e.textContent=u.preco; });

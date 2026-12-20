@@ -57,7 +57,9 @@ def troca(html, a, b, n=1):
 
 
 def ler(caminho):
-    return io.open(os.path.join(BR, caminho), encoding="utf-8").read()
+    h = io.open(os.path.join(BR, caminho), encoding="utf-8").read()
+    # o sinalizador de clones é só do Brasil (e ainda não foi publicado): não vem para cá
+    return re.sub(r"<!-- Sinalizador de clones.*?-->\n<script[^>]*vespro-sentinela\.js\"></script>\n", "", h, flags=re.S)
 
 
 def gravar(pasta, html):
@@ -204,12 +206,13 @@ def upsell():
     pares = [
         ('<html lang="pt-BR">', '<html lang="en">'),
         ("<title>Acervo Completo VESPRO™ | condição só desta página</title>", "<title>VESPRO™ Complete Archive | only on this page</title>"),
-        ('✓ Pagamento aprovado. Sua <span data-cr="comprou">coleção</span> já foi enviada para o seu e-mail.<br><b>Não feche esta página ainda:</b> este preço de cliente é único. Se você sair, o Acervo volta ao preço normal e esta condição não aparece de novo.',
+        # o topo do Brasil mudou em dezembro/2026; aqui o texto segue o mesmo até o dono pedir a troca
+        ('✓ Sua compra está sendo enviada.<br><b>Não saia antes de ler essa página:</b> temos algo pra você.',
          '✓ Payment approved. Your <span data-cr="comprou">collection</span> has already been sent to your email.<br><b>Don&#39;t close this page yet:</b> this customer price is a one-time offer. If you leave, the Archive goes back to its regular price and this offer will not come back.'),
         ('<h1>Sua compra está <span class="serif">confirmada</span> ✓</h1>', '<h1>Your purchase is <span class="serif">confirmed</span> ✓</h1>'),
         ("Você não precisa fazer mais nada: a sua coleção já está a caminho do seu e-mail. Se você comprou, é porque confiou na VESPRO™ e curtiu as artes. Isso significa muito pra gente.",
          "You do not need to do anything else: your collection is already on its way to your email. If you bought, it is because you trusted VESPRO™ and loved the art. That means a lot to us."),
-        ("<b>+ de 500 clientes</b> já compraram com a gente, e você já faz parte dessa comunidade. Seja bem-vindo!",
+        ("<b>+ de 1.000 clientes</b> já compraram com a gente, e você já faz parte dessa comunidade. Seja bem-vindo!",
          "<b>500+ customers</b> have already bought from us, and now you are part of this community. Welcome!"),
         ('src="../assets/acervo/capa-720.webp" alt="Acervo Completo VESPRO"', 'src="../assets/acervo/capa-en-720.webp" alt="VESPRO Complete Archive"'),
         ('<p class="convite">Um convite só para clientes · opcional</p>', '<p class="convite">An invitation for customers only · optional</p>'),
@@ -230,6 +233,19 @@ def upsell():
          "<li><b>Collections nobody else has:</b> 200+ artworks that are not sold on the site or anywhere else.</li>"),
         ("<li><b>Todas as próximas coleções</b> entram na sua pasta quando saírem, sem pagar nada a mais. Você recebe antes de todo mundo.</li>",
          "<li><b>Every upcoming collection</b> lands in your members area when it comes out, at no extra cost. You get it before anyone else.</li>"),
+        # coleção nova de 05/01/2027 e VESPRO Club (20/12/2026)
+        ("<li data-nova><b>Coleção nova em 05/01:</b> entra na sua pasta assim que sair.</li>",
+         "<li data-nova><b>New collection on January 5:</b> added to your members area as soon as it drops.</li>"),
+        ("<li><b>VESPRO Club:</b> a nossa comunidade exclusiva, que está abrindo agora.</li>",
+         "<li><b>VESPRO Club:</b> our exclusive community, opening now.</li>"),
+        ('<h3>Vem aí o VESPRO <span class="serif">Club</span></h3>', '<h3>Coming soon: VESPRO <span class="serif">Club</span></h3>'),
+        ('Estamos abrindo uma comunidade exclusiva da VESPRO™<span data-nova>, e uma coleção nova chega em 05/01</span>. Isto ainda é o pré-lançamento: quem pega o Acesso VIP agora já garante <span data-nova>as duas</span><span data-depois hidden>a entrada</span>.',
+         'We are opening an exclusive VESPRO™ community<span data-nova>, and a new collection arrives on January 5</span>. This is still the pre-launch: get VIP Access now and you already lock in <span data-nova>both</span><span data-depois hidden>your spot in the Club</span>.'),
+        ("Cara, tu não vai deixar essa oportunidade passar, né?", "Come on, you are not going to let this one slip away, are you?"),
+        ("Se você é founder, ou quer criar boas conexões com jovens ambiciosos e empreendedores e até poder divulgar seu serviço com nossa autorização, o Club é pra você.",
+         "If you are a founder, or want to build good connections with ambitious young people and entrepreneurs, and even promote your own service with our approval, the Club is for you."),
+        ("/* Coleção nova: no dia em que ela entra (05/01/2027) o aviso some sozinho e fica só o Club */",
+         "/* New collection: on its release day (January 5, 2027) the notice disappears by itself and only the Club stays */"),
         ('SIM, QUERO TODAS AS COLEÇÕES <span style="white-space:nowrap">POR R$ <span data-preco>17,90</span></span>',
          'YES, I WANT EVERY COLLECTION <span style="white-space:nowrap">FOR $<span data-preco>25.90</span></span>'),
         ('aria-label="Algumas artes do Acervo Completo"', 'aria-label="Some artworks from the Complete Archive"'),

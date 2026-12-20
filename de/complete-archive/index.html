@@ -277,8 +277,14 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
 .vip-lista li{position:relative;padding:0 0 10px 22px;font-size:14.5px;line-height:1.45;color:#e8e8e8}
 .vip-lista li:before{content:"✦";position:absolute;left:0;top:0;color:var(--gold)}
 .vip-lista b{color:var(--gold2)}
+.clube{margin-bottom:16px;border-width:1px;border-color:rgba(217,184,120,.4);background:rgba(10,14,22,.6)}
+.clube h3{font-size:22px;line-height:1.15;font-weight:500;letter-spacing:-.4px;margin:2px 0 10px}
+.clube h3 .serif{color:var(--gold2);font-size:27px;letter-spacing:0}
+.clube p{font-size:14.5px;line-height:1.5;margin:0 0 11px}
+.clube .grita{font-size:23px;line-height:1.15;color:var(--gold2);text-wrap:balance}
 @media (min-width:960px){.intro .vip{max-width:520px}}
 @media (min-width:960px){.intro .credito{max-width:520px}}
+@media (max-width:380px){.tabela{font-size:12px}.tabela th,.tabela td{padding:10px 4px}.tabela th{font-size:10px;letter-spacing:0}}
 </style>
 <script src="https://checkout.kashpay.com.br/scripts/upsell-processor.js"></script>
 </head>
@@ -312,7 +318,15 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
           <li><b>Jede bereits erschienene Kollektion</b>, an einem Ort.</li>
           <li><b>Kollektionen, die sonst niemand hat:</b> 200+ Kunstwerke, die weder auf der Seite noch sonst wo verkauft werden.</li>
           <li><b>Jede kommende Kollektion</b> landet bei Erscheinen in deinem Mitgliederbereich, ohne Aufpreis. Du bekommst sie vor allen anderen.</li>
+          <li data-nova><b>Neue Kollektion am 5. Januar:</b> landet bei Erscheinen direkt in deinem Mitgliederbereich.</li>
+          <li><b>VESPRO Club:</b> unsere exklusive Community, die gerade startet.</li>
         </ul>
+      </div>
+      <div class="vip clube">
+        <h3>Bald da: VESPRO <span class="serif">Club</span></h3>
+        <p>Wir eröffnen eine exklusive VESPRO™ Community<span data-nova>, und am 5. Januar kommt eine neue Kollektion</span>. Das ist noch die Phase vor dem Start: Wer sich jetzt den VIP Zugang holt, sichert sich schon <span data-nova>beides</span><span data-depois hidden>den Platz im Club</span>.</p>
+        <p class="serif grita">Hey, das lässt du dir doch nicht entgehen, oder?</p>
+        <p>Wenn du selbst gründest oder gute Kontakte zu jungen, ehrgeizigen Leuten und Unternehmern knüpfen und mit unserer Zustimmung sogar deinen eigenen Service bewerben willst, ist der Club genau das Richtige für dich.</p>
       </div>
       <a class="btn btn-topo so-credito" href="#oferta">JA, ICH WILL JEDE KOLLEKTION <span style="white-space:nowrap">FÜR <span data-preco>19,90</span> €</span></a>
       <div class="mural" aria-label="Einige Kunstwerke aus dem Complete Archive">
@@ -332,7 +346,8 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
     <tr><td>Wallpaper</td><td>75+</td><td>150+</td><td class="voce">deine Kollektion + 200+ Exklusive</td></tr>
     <tr><td>Bereits erschienene Kollektionen</td><td class="nao">nur die gewählte</td><td class="nao">nur die gewählte</td><td class="voce">alle</td></tr>
     <tr><td>Exklusive Kollektionen (hat sonst niemand)</td><td class="nao">✕</td><td class="nao">✕</td><td class="voce">✓</td></tr>
-    <tr><td>VIP Zugang zu kommenden Kollektionen</td><td class="nao">erneut zahlen</td><td class="nao">erneut zahlen</td><td class="voce">gratis in deinem Mitgliederbereich</td></tr>
+    <tr><td>VIP Zugang zu kommenden Kollektionen</td><td class="nao">erneut zahlen</td><td class="nao">erneut zahlen</td><td class="voce">gratis in deinem Mitglieder&shy;bereich</td></tr>
+    <tr><td>VESPRO Club</td><td class="nao">✕</td><td class="nao">✕</td><td class="voce">✓</td></tr>
   </table>
     <p class="punch">Zahl einmal <em>fast nichts</em> und kauf nie wieder eine Kollektion.</p>
   </section>
@@ -404,6 +419,11 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
 <footer>VESPRO™ · alle Rechte vorbehalten</footer>
 
 <script>
+/* New collection: on its release day (January 5, 2027) the notice disappears by itself and only the Club stays */
+if(Date.now()>=new Date("2027-01-05T00:00:00-03:00").getTime()){
+  document.querySelectorAll('[data-nova]').forEach(function(e){ e.parentNode.removeChild(e); });
+  document.querySelectorAll('[data-depois]').forEach(function(e){ e.hidden=false; });
+}
 (function(){
   var u=window.UPSELL||{};
   document.querySelectorAll('[data-preco]').forEach(function(e){ e.textContent=String(u.preco).replace('.',','); });

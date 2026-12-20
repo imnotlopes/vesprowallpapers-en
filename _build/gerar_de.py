@@ -216,6 +216,9 @@ for rel in PAGINAS:
         erros.append('%s: sobrou símbolo de dólar' % rel)
     html = html.replace('<!-- GERADO por', '<!-- DE: gerado por _build/gerar_de.py a partir da página dos EUA. GERADO por', 1)
 
+    # palavras mais compridas que no inglês: em celular estreito a tabela do upsell passava da borda
+    if rel.startswith('complete-archive'):
+        html = html.replace('</style>', '@media (max-width:380px){.tabela{font-size:12px}.tabela th,.tabela td{padding:10px 4px}.tabela th{font-size:10px;letter-spacing:0}}\n</style>', 1)
     destino = os.path.join(SAIDA, rel)
     os.makedirs(os.path.dirname(destino), exist_ok=True)
     io.open(destino, 'w', encoding='utf8', newline='').write(html)
