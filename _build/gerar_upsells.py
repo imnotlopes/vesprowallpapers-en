@@ -233,12 +233,12 @@ def upsell():
          "<li><b>Collections nobody else has:</b> 200+ artworks that are not sold on the site or anywhere else.</li>"),
         ("<li><b>Todas as próximas coleções</b> entram na sua pasta quando saírem, sem pagar nada a mais. Você recebe antes de todo mundo.</li>",
          "<li><b>Every upcoming collection</b> lands in your members area when it comes out, at no extra cost. You get it before anyone else.</li>"),
-        # coleção nova de 05/01/2027 e VESPRO Club (20/12/2026)
+        # coleção nova de 05/01/2027 e VESPRO Digital Club (20/12/2026)
         ("<li data-nova><b>Coleção nova em 05/01:</b> entra na sua pasta assim que sair.</li>",
          "<li data-nova><b>New collection on January 5:</b> added to your members area as soon as it drops.</li>"),
-        ("<li><b>VESPRO Club:</b> a nossa comunidade exclusiva, que está abrindo agora.</li>",
-         "<li><b>VESPRO Club:</b> our exclusive community, opening now.</li>"),
-        ('<h3>Vem aí o VESPRO <span class="serif">Club</span></h3>', '<h3>Coming soon: VESPRO <span class="serif">Club</span></h3>'),
+        ("<li><b>VESPRO Digital Club:</b> a nossa comunidade exclusiva, que está abrindo agora.</li>",
+         "<li><b>VESPRO Digital Club:</b> our exclusive community, opening now.</li>"),
+        ('<h3>Vem aí o <span class="nome">VESPRO <span class="serif">Digital Club</span></span></h3>', '<h3>Coming soon: <span class="nome">VESPRO <span class="serif">Digital Club</span></span></h3>'),
         ('Estamos abrindo uma comunidade exclusiva da VESPRO™<span data-nova>, e uma coleção nova chega em 05/01</span>. Isto ainda é o pré-lançamento: quem pega o Acesso VIP agora já garante <span data-nova>as duas</span><span data-depois hidden>a entrada</span>.',
          'We are opening an exclusive VESPRO™ community<span data-nova>, and a new collection arrives on January 5</span>. This is still the pre-launch: get VIP Access now and you already lock in <span data-nova>both</span><span data-depois hidden>your spot in the Club</span>.'),
         ("Cara, tu não vai deixar essa oportunidade passar, né?", "Come on, you are not going to let this one slip away, are you?"),

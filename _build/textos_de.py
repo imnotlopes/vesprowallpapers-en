@@ -211,14 +211,14 @@ TEXTOS = {
     ': the ones already out, the next ones and the art that never even shows up on the site.':
         ': die schon erschienenen, die nächsten und die Kunst, die nie auf der Seite auftaucht.',
     'VIP Access': 'VIP Zugang',
-    # coleção nova de 05/01/2027 e VESPRO Club (20/12/2026)
+    # coleção nova de 05/01/2027 e VESPRO Digital Club (20/12/2026)
     'New collection on January 5:': 'Neue Kollektion am 5. Januar:',
     'added to your members area as soon as it drops.': 'landet bei Erscheinen direkt in deinem Mitgliederbereich.',
-    'VESPRO Club:': 'VESPRO Club:',
+    'VESPRO Digital Club:': 'VESPRO Digital Club:',
     'our exclusive community, opening now.': 'unsere exklusive Community, die gerade startet.',
-    'Coming soon: VESPRO': 'Bald da: VESPRO',
-    'Club': 'Club',
-    'VESPRO Club': 'VESPRO Club',
+    'Coming soon:': 'Bald da:',
+    'Digital Club': 'Digital Club',
+    'VESPRO Digital Club': 'VESPRO Digital Club',
     'We are opening an exclusive VESPRO™ community': 'Wir eröffnen eine exklusive VESPRO™ Community',
     ', and a new collection arrives on January 5': ', und am 5. Januar kommt eine neue Kollektion',
     '. This is still the pre-launch: get VIP Access now and you already lock in': '. Das ist noch die Phase vor dem Start: Wer sich jetzt den VIP Zugang holt, sichert sich schon',
