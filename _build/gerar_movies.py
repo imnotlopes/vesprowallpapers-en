@@ -129,5 +129,7 @@ if erros:
 corpo = re.sub(r"<script.*?</script>|<style.*?</style>|<!--.*?-->", "", html[html.find("<body"):], flags=re.S)
 sobras = [s for s in ["Essential", "75 wallpapers", "75 artworks", "75 paintings", "Complete Collection"] if s in corpo]
 os.makedirs(os.path.join(RAIZ, "movies"), exist_ok=True)
+from neve import com_neve  # neve de Natal (ver _build/neve.py)
+html = com_neve(html, '../')
 io.open(os.path.join(RAIZ, "movies", "index.html"), "w", encoding="utf-8", newline="\n").write(html)
 print("movies: ok", len(html), "| ainda aparece:", sobras)

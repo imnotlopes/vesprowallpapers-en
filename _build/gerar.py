@@ -293,5 +293,7 @@ sobras = [s.strip() for s in re.split(r'<[^>]+>', corpo) if re.search(r'[ãõç�
 if sobras:
     print('Atenção, texto que parece português:', sobras[:20])
 
+from neve import com_neve  # neve de Natal (ver _build/neve.py)
+html = com_neve(html, '')
 io.open(os.path.join(RAIZ, 'index.html'), 'w', encoding='utf8', newline='\n').write(html)
 print('index.html gerado (%d KB)' % (len(html.encode('utf8')) // 1024))
