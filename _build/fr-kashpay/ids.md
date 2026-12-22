@@ -50,6 +50,9 @@ HTML em `_build/emails-kashpay/fr/` (gerar_emails_fr.py), copy aprovada 21/12. F
 - VESPRO FR: checkout abandonado 246250b5-37c0-46ec-9ebc-70c5db52a67b: 12 e-mails (30 min "Vos fonds d’écran VESPRO™ vous attendent", 1 dia "Vous hésitez encore ?"), param se comprar.
 - VESPRO FR: pagamento recusado dcc32965-56b5-4c3e-98b7-a258524e480c: 6 e-mails 10 min "Votre paiement n’est pas passé", param se comprar.
 
+## Vercel (21/12/2026)
+Projeto vesprowallpapers-fr (repo imnotlopes/vesprowallpapers-en), ramo de produção ingles-stripe, build igual a `_build/vercel_fr.sh`, saída `_fr_public`. Deploy no ar em vesprowallpapers-fr.vercel.app (commit 562e4a1, páginas em francês conferidas). Domínio fr.vesprowallpapers.com adicionado no projeto; CNAME `fr` -> 418336965b8145e9.vercel-dns-016.com. criado na Hostinger em 21/12/2026; no ar com HTTPS em https://fr.vesprowallpapers.com (fr-FR, preços 7,90/15,90/11,90 €, checkouts FR, links /u/ em kashpay.com e upsell/downsell iguais ao de/ conferidos).
+
 ## Falta
 Entrega na área de membros: o webhook members.vesprowallpapers.com/api/membros-compra está ativo com 3 eventos e "Todos os produtos" (conferido 21/12), e as ofertas FR têm os mesmos nomes em inglês que o webhook reconhece. Não testado com compra real.
-Vercel vesprowallpapers-fr + DNS fr, commit/push (só depois de "sobe").
+Anúncios (rascunho em landing Impasto/_pesquisa-franca/anuncios-fr.md, sem ok) e o Access Token da CAPI nos produtos FR (o dono cola).
