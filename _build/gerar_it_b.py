@@ -1,6 +1,8 @@
 # Página B da Itália (teste A/B do checkout): a mesma página de it/, com o checkout da HOTMART (PayPal, Apple Pay e cartão).
 # Lê it/ (gerado antes por gerar_it.py) e escreve it/b/. No ar: https://it.vesprowallpapers.com/b/
-#   PYTHONIOENCODING=utf8 python _build/gerar_it_b.py [--rascunho]
+#   PYTHONIOENCODING=utf8 python _build/gerar_it_b.py [--rascunho | --provisorio]
+# --provisorio: só as 2 landings, ainda com os checkouts da KashPay e SEM prometer PayPal, para a URL existir enquanto
+#   a Hotmart não aprova os produtos. O upsell depois da compra é o da página A.
 # Preencher HOTMART e WIDGET com os códigos do painel (ids em _build/it-hotmart/ids.md).
 import io, os, re, sys
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(AQUI)
@@ -23,11 +25,13 @@ WIDGET_CONFERIDO = False  # virar True depois de comparar com o código mostrado
 
 faltam = [k for k, v in HOTMART.items() if not v]
 rascunho = '--rascunho' in sys.argv
-if (faltam or not WIDGET_CONFERIDO) and not rascunho:
+provisorio = '--provisorio' in sys.argv
+if not provisorio and (faltam or not WIDGET_CONFERIDO) and not rascunho:
     sys.exit('Faltam %d links da Hotmart (ou conferir o WIDGET). Use --rascunho para gerar mesmo assim.' % len(faltam))
 
 VARIANTES = ('essential', 'complete-offer', 'complete', 'movies', 'movies-signature', 'movies-signature-offer')
 PAGINAS = ['index.html', 'movies/index.html'] + ['%s/%s/index.html' % (p, v) for p in ('complete-archive', 'collections') for v in VARIANTES]
+if provisorio: PAGINAS = PAGINAS[:2]
 erros = []
 
 def assets(html):
@@ -50,6 +54,11 @@ for rel in PAGINAS:
     if rel in ('index.html', 'movies/index.html'):
         if 'name="robots"' not in h:
             troca('<link rel="canonical"', '<meta name="robots" content="noindex, follow" />\n<link rel="canonical"', 1)
+        if provisorio:
+            if len(set(re.findall(r'checkout\.kashpay\.com/checkout/checkout-\d+', h))) != 3: erros.append(rel + ': esperava 3 checkouts da KashPay')
+            if re.search(r'PayPal|hotmart', h, re.I): erros.append(rel + ': fala em PayPal/Hotmart no modo provisório')
+            if re.search(r'["\'(,\s](?:\.\./)+assets', h): erros.append(rel + ': sobrou caminho relativo')
+            salvar(rel, h); continue
         for k, v in HOTMART.items():
             alvo = 'https://checkout.kashpay.com/checkout/' + k
             if alvo in h: h = h.replace(alvo, 'https://pay.hotmart.com/%s&checkoutMode=10' % v if v else '#hotmart-falta-o-link')
@@ -72,6 +81,10 @@ for rel in PAGINAS:
     if re.search(r'checkout\.kashpay|pushinpay', h): erros.append(rel + ': sobrou link da KashPay')
     if re.search(r'["\'(,\s](?:\.\./)+assets', h): erros.append(rel + ': sobrou caminho relativo')
     salvar(rel, h)
+
+if provisorio:
+    if erros: print('ATENÇÃO:'); print('\n'.join(erros)); sys.exit(1)
+    print('ok: 2 landings em it/b/ (PROVISÓRIO, com os checkouts da KashPay)'); sys.exit(0)
 
 # página de obrigado (fim do Funil de Vendas da Hotmart), no visual do downsell
 base = io.open(os.path.join(B, 'collections/essential/index.html'), encoding='utf8').read()
