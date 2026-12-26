@@ -22,7 +22,7 @@ Pedido do dono em 25/12/2026. Página gerada por `_build/gerar_it_b.py` (lê it/
 - Página de pagamento: ligar PayPal e Apple Pay além do cartão. Google Pay e Klarna não aceitam order bump.
 - Taxa: 9,9% + 0,10 € até 15 €; 9,9% + 1,00 € acima de 15 €. Comissão em moeda diferente da compra sai mais cara (20% nas compras pequenas).
 - Funil de Vendas: só com produto aprovado; upsell = /b/complete-archive/<versão>/, downsell = /b/collections/<versão>/, fim = /b/grazie/. O botão da página é o widget da Hotmart (conferir o código com o WIDGET do gerador).
-- Webhook 2.0.0: members.vesprowallpapers.com/api/membros-compra?plataforma=hotmart&chave=… (o dono cola a chave). Leitura em `api/membros-compra.js` (lerHotmart), testada com `node membros-servidor/testar-hotmart.js` no repo BR; precisa ir ao ar antes da primeira venda.
+- Webhook 2.0.0: members.vesprowallpapers.com/api/membros-compra?hotmart=… (o dono cola a chave). Leitura em `api/membros-compra.js` (lerHotmart), testada com `node membros-servidor/testar-hotmart.js` no repo BR; precisa ir ao ar antes da primeira venda.
 - Pixel 1781303226340709 em cada produto.
 - Funil de Vendas aceita PayPal (opção ligada nos 6). Apple Pay no funil só existe nos EUA, ficou desligado.
 
@@ -52,7 +52,7 @@ Pedido do dono em 25/12/2026. Página gerada por `_build/gerar_it_b.py` (lê it/
 - Pixel 1781303226340709 (envio via WEB, vendas com o valor da transação e visitas no pagamento) em Essential, Complete, Movies, Movies + Signature, Archive e Collections. API de Conversão pede token: o dono cola.
 - Conferido no checkout público, país Itália: preço com IVA incluído, bumps em italiano, PayPal e cartão, sem pedir celular.
 
-## Funis de venda (criados em 26/12/2026, INATIVOS até as páginas de upsell da B subirem)
+## Funis de venda (criados em 26/12/2026, ATIVOS desde 26/12/2026; páginas de upsell da B no ar)
 | Funil | ID | Upsell | Downsell | Versão da página |
 |---|---|---|---|---|
 | IT Essential 7,90 | 316555 | 27,90 | 15,90 | essential |
@@ -62,6 +62,8 @@ Pedido do dono em 25/12/2026. Página gerada por `_build/gerar_it_b.py` (lê it/
 | IT Movies Signature 15,90 | 316559 | 19,90 | 11,90 | movies-signature |
 | IT Movies Sig oferta 11,90 | 316560 | 23,90 | 12,90 | movies-signature-offer |
 
-## Situação (26/12/2026)
-No ar em /b/: versão provisória, com os checkouts da KashPay. A versão com os checkouts da Hotmart está gerada em `it/b/` e só sobe junto com o webhook (senão o comprador fica sem acesso).
-Ordem para ligar: 1) deploy de `api/membros-compra.js` no repo BR; 2) webhook na Hotmart (app.hotmart.com/tools/webhook), só com os 10 produtos IT; 3) push de `it/b/`; 4) ativar os 6 funis em app.hotmart.com/tools/sales/funnel; 5) compra de teste.
+## Situação (26/12/2026, "Sobe" do dono)
+Página B no ar com os checkouts da Hotmart, 6 funis ativos, webhook ligado.
+Webhook "VESPRO IT - Area de membros": versão 2.0.0, só os 10 produtos IT, eventos aprovada, completa, reembolsada e chargeback. Endereço `members.vesprowallpapers.com/api/membros-compra?hotmart=CHAVE`, com um parâmetro só: a Hotmart troca o "&" por "&amp;" e a chave não chega. Teste do painel: 4 avisos, todos 200.
+Falta: compra de teste real (acesso, bump, upsell com PayPal, pixel).
+Trackify: é outro webhook, com o Hottok (o dono cola). Não conflita: o sck da página B fica e o Trackify acha o visitante pelo xcod.

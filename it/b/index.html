@@ -38,9 +38,9 @@ window.VESPRO_CONFIG = {
   metaPixelId: "1781303226340709",
   clarityId: "yyby7xt2qu",
   checkout: {
-    completa: "https://checkout.kashpay.com/checkout/checkout-1798248795287",         // VESPRO™ Complete Collection · $15.90 (card button, KashPay)
-    completaUpsell: "https://checkout.kashpay.com/checkout/checkout-1798248816698",   // VESPRO™ Complete Collection (Special Offer) · $11.90 (pop-up, KashPay)
-    essencial: "https://checkout.kashpay.com/checkout/checkout-1798248774636"         // VESPRO™ Essential Collection · $7.90 (pop-up, "no thanks", KashPay)
+    completa: "https://pay.hotmart.com/N109194463J?off=fgp77a8j&checkoutMode=10",         // VESPRO™ Complete Collection · $15.90 (card button, Hotmart)
+    completaUpsell: "https://pay.hotmart.com/N109194463J?off=jgsszg32&checkoutMode=10",   // VESPRO™ Complete Collection (Special Offer) · $11.90 (pop-up, Hotmart)
+    essencial: "https://pay.hotmart.com/K109193754W?off=2w0itawh&checkoutMode=10"         // VESPRO™ Essential Collection · $7.90 (pop-up, "no thanks", Hotmart)
   }
 };
 </script>
@@ -757,7 +757,7 @@ body{-webkit-touch-callout:none}
             <p class="text-6xl font-medium tracking-[-2px]">15,90 €</p>
             <p class="text-muted-foreground text-sm mt-3">Sono meno di 11 centesimi a sfondo.</p>
             <a href="#oferta" data-checkout="completa" data-value="15.90" data-name="Complete Collection" class="block w-full rounded-xl px-8 py-4 text-sm font-bold tracking-wide mt-8 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]" style="background: rgb(217, 184, 120); color: hsl(var(--background));">PRENDO LA COMPLETE COLLECTION</a>
-            <p class="text-xs text-muted-foreground mt-4">Pagamento sicuro · accesso immediato</p>
+            <p class="text-xs text-muted-foreground mt-4">Paga con PayPal, Apple Pay o carta · accesso immediato</p>
           </div>
         </div>
       </div>
@@ -971,9 +971,10 @@ body{-webkit-touch-callout:none}
       try{
         var u=new URL(a.href), p=savedParams();
         Object.keys(p).forEach(function(k){ if(!u.searchParams.has(k)) u.searchParams.set(k,p[k]); });
+        if(!u.searchParams.has('sck')) u.searchParams.set('sck',['b',p.utm_source,p.utm_campaign,p.utm_content].filter(Boolean).join('-').replace(/[^\w.-]+/g,'_').slice(0,100));
         a.href=u.toString();
       }catch(e){}
-      // O checkout da KashPay já dispara o InitiateCheckout oficial (mesmo pixel); aqui só um evento próprio do clique, para não duplicar
+      // O checkout da Hotmart dispara o InitiateCheckout e o Purchase (mesmo pixel, ligado no painel); aqui só um evento próprio do clique
       if(window.fbq) fbq('trackCustom','CliqueCheckout',{value:parseFloat(a.dataset.value),currency:'EUR',content_name:a.dataset.name});
       if(window.clarity){ clarity('set','plano',a.dataset.checkout); clarity('event','clique_checkout_'+a.dataset.checkout); }
     });
