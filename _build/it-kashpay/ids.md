@@ -44,5 +44,9 @@ Páginas: https://it.vesprowallpapers.com/complete-archive/<variante>/ e /collec
 ## Pixel
 VESPRO Brasil (1781303226340709), InitiateCheckout + Purchase, nos 12 produtos IT. O Access Token (CAPI) o dono cola em cada produto.
 
+## Site
+Projeto Vercel vesprowallpapers-it (ramo de produção ingles-stripe, saída _it_public), criado em 25/12/2026. Domínio it.vesprowallpapers.com.
+Textos aprovados pelo dono em 25/12/2026 (página, bumps e e-mails): "Sobe".
+
 ## Falta
-Bumps nos 6 checkouts, 3 funis de e-mail (HTML pronto em `_build/emails-kashpay/it/`), projeto na Vercel, CNAME `it`.
+Bumps nos 6 checkouts e 3 funis de e-mail (HTML em `_build/emails-kashpay/it/`).
