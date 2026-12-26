@@ -11,8 +11,8 @@ IMG = {
     "movies": "https://jzrwfrdwgjuarybyegao.supabase.co/storage/v1/object/public/email-images/1796423314166-xhw7r6us3k.jpg",
     "movies-signature": "https://jzrwfrdwgjuarybyegao.supabase.co/storage/v1/object/public/email-images/1796423321611-lrade8ao2on.jpg",
 }
-# it.vesprowallpapers.com ainda sem DNS: logo do us (trocar quando o it estiver no ar)
-LOGO = "https://us.vesprowallpapers.com/assets/logo/apple-touch-icon.png"
+# logo servida pelo próprio site da Itália
+LOGO = "https://it.vesprowallpapers.com/assets/logo/apple-touch-icon.png"
 MEMBROS = "https://members.vesprowallpapers.com/"
 CK = {  # ids em ../it-kashpay/ids.md
     "essential": "https://checkout.kashpay.com/checkout/checkout-1798248774636",

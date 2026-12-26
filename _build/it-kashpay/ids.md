@@ -22,7 +22,7 @@ Downsell "VESPRO™ Collections + 200 Exclusives" (dentro do Archive IT, capa da
 
 ## Checkouts (25/12/2026)
 Modelo Stripe Checkout, visual (banner) importado dos checkouts DE, em italiano (Informazioni di contatto, Paga). Os 6 conferidos no ar em checkout.kashpay.com: abrem sem o erro 503 da Espanha, em italiano, com o preço certo. Pagamento: só cartão.
-Bumps: textos em `bumps.md`, esperando ok do dono.
+Bumps: textos em `bumps.md`, ligados nos 6 checkouts em 26/12/2026.
 Editor (checkout-builder?checkout=...&template=stripe): Essential dd17bf37-9d4e-42e9-80d6-5e5773870914, Complete 96726327-9ce6-4c3a-82fd-4493f7d0c782, Special Offer 298743cc-e6e9-47ae-9f51-b3c2bb3d0cf4, Movies c72a1ccd-1f25-4efc-8faf-8464b3456208, Movies + Signature 01c93589-194c-46e9-8ad7-82e4021d9bc6, MS Offer 8daee07a-7cee-4f26-8b6d-0203c3aec482.
 
 ## Funis de upsell e downsell (25/12/2026)
@@ -48,5 +48,10 @@ VESPRO Brasil (1781303226340709), InitiateCheckout + Purchase, nos 12 produtos I
 Projeto Vercel vesprowallpapers-it (ramo de produção ingles-stripe, saída _it_public), criado em 25/12/2026. Domínio it.vesprowallpapers.com.
 Textos aprovados pelo dono em 25/12/2026 (página, bumps e e-mails): "Sobe".
 
+## Funis de e-mail (ATIVOS, 26/12/2026; HTML em `_build/emails-kashpay/it/`)
+- Acesso: 349a3168-eb77-4258-97b8-d0660ff38b2e (12 produtos)
+- Carrinho abandonado: 4859e3d7-5148-47ca-8aee-f6ca221b759b (12 e-mails)
+- Pagamento recusado: d8e2eef0-0dd9-4a20-b3d4-6c8c4e639267 (6 e-mails)
+
 ## Falta
-Bumps nos 6 checkouts e 3 funis de e-mail (HTML em `_build/emails-kashpay/it/`).
+Access Token (CAPI), que o dono cola.

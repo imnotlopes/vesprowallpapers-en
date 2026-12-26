@@ -10,18 +10,18 @@ IT, B = os.path.join(RAIZ, 'it'), os.path.join(RAIZ, 'it', 'b')
 
 # chave = checkout da KashPay na página A; valor = 'CODIGO?off=OFERTA' do link de pagamento da Hotmart
 HOTMART = {
-    'checkout-1798248774636': '',  # Essential Collection 7,90
-    'checkout-1798248795287': '',  # Complete Collection 15,90
-    'checkout-1798248816698': '',  # Complete Collection (Special Offer) 11,90
-    'checkout-1798248936125': '',  # Movies Collection 7,90
-    'checkout-1798248955561': '',  # Movies + Signature Collection 15,90
-    'checkout-1798248975850': '',  # Movies + Signature Collection (Special Offer) 11,90
+    'checkout-1798248774636': 'K109193754W?off=2w0itawh',  # Essential Collection 7,90
+    'checkout-1798248795287': 'N109194463J?off=fgp77a8j',  # Complete Collection 15,90
+    'checkout-1798248816698': 'N109194463J?off=jgsszg32',  # Complete Collection (Special Offer) 11,90
+    'checkout-1798248936125': 'J109194470Q?off=3vnkcikt',  # Movies Collection 7,90
+    'checkout-1798248955561': 'F109194478B?off=75zwrc22',  # Movies + Signature Collection 15,90
+    'checkout-1798248975850': 'F109194478B?off=ytmnj6qm',  # Movies + Signature Collection (Special Offer) 11,90
 }
 # widget do Funil de Vendas ("Código do Widget" no painel): os botões de aceitar e recusar são desenhados pela Hotmart
 WIDGET = '''<div id="hotmart-sales-funnel"></div>
 <script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
 <script>checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel');</script>'''
-WIDGET_CONFERIDO = False  # virar True depois de comparar com o código mostrado no painel
+WIDGET_CONFERIDO = True  # igual ao "Widget Code" do funil no painel, conferido em 26/12/2026
 
 faltam = [k for k, v in HOTMART.items() if not v]
 rascunho = '--rascunho' in sys.argv

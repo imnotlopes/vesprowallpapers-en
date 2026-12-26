@@ -1,4 +1,4 @@
-# Bumps IT (rascunho, 25/12/2026, esperando ok). Mesmo esquema da França e da Alemanha.
+# Bumps IT (aprovados pelo dono em 25/12/2026, no ar desde 26/12). Mesmo esquema da França e da Alemanha.
 
 Essential / Complete / Special Offer: Shadows, Sporting, Movies (3,90 €, riscado 7,90 €) e o combo das 3 (9,90 €, riscado 23,70 €).
 Os 3 de Movies: Shadows, Sporting (3,90 €) e o combo das 2 (5,90 €, riscado 7,80 €).
