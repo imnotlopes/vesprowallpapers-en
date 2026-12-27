@@ -101,7 +101,7 @@ salvar('grazie/index.html', '''<!doctype html>
 <body>
 <main class="wrap">
   <section class="hero topo">
-    <img class="logo" src="/assets/logo/vespro-logo-240.webp" alt="VESPRO" width="240" height="212">
+    <img class="logo" src="/assets/logo/vespro-nova.webp" alt="VESPRO" width="480" height="157">
     <h1>Grazie, i tuoi sfondi <span class="serif">sono pronti</span></h1>
     <p class="lead">Entra nell’area membri con la stessa email che hai usato per l’acquisto. Trovi lì tutte le tue collezioni, da scaricare quando vuoi.</p>
     <a class="btn btn-topo" style="display:block;max-width:420px;margin-left:auto;margin-right:auto" href="https://members.vesprowallpapers.com/">APRO L’AREA MEMBRI</a>

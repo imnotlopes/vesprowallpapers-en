@@ -57,7 +57,7 @@ troca('<title>VESPRO | 75 Wallpapers em Pintura a Óleo</title>', '''<title>VESP
 <meta property="og:url" content="%(site)s/" />
 <meta property="og:title" content="Turn your screen into a painting | VESPRO" />
 <meta property="og:description" content="75 wallpapers painted in impasto oil for your laptop and phone. 4K, instant download, one-time payment." />
-<meta property="og:image" content="%(site)s/assets/og/vespro-en-1200x630.jpg" />
+<meta property="og:image" content="%(site)s/assets/og/vespro-en-1200x630.jpg?v=lg2" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />''' % CONFIG)
