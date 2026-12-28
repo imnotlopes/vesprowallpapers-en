@@ -4,7 +4,8 @@
 #
 # Copiado do gerar_de.py (14/12/2026). Grava tudo em es/. Na Vercel, o projeto vesprowallpapers-es junta es/ + assets/ +
 # favicon.ico na pasta _es_public (passos em _build/vercel_es.sh).
-# Preços: os mesmos números da Alemanha (7,90 € / 15,90 € / 11,90 €), ver PRECOS. Formato espanhol (7,90 €).
+# Preços: 4,90 € / 9,90 € / 6,90 € (escolha do dono em 18/12/2026), ver PRECOS. Formato espanhol (4,90 €). Se mudar preço,
+# mudar também TEXTOS_PRECO aqui e as 4 frases com preço em textos_es.py.
 # Tradução: _build/textos_es.py (inglês da página dos EUA -> espanhol da Espanha, "tú", móvil, ordenador, fondo de pantalla).
 # Se a página dos EUA ganhar um texto novo, o gerador para e lista o que falta traduzir. Não editar es/ à mão.
 import io, os, re, sys
@@ -24,53 +25,53 @@ CONFIG = {
     'pixel_es': '1781303226340709',
 }
 
-# checkouts da KashPay: EUA (dólar) -> Espanha (euro). Preencher ao criar os produtos " · ES" (ids em _build/es-kashpay/ids.md).
+# checkouts da KashPay: EUA (dólar) -> Espanha (euro). Produtos recriados em 28/12/2026 (ids em _build/es-kashpay/ids-novos.md).
 CHECKOUTS = {
-    'checkout-1795570185385': 'checkout-1797480848541',  # Essential Collection
-    'checkout-1795570288307': 'checkout-1797480866669',  # Complete Collection
-    'checkout-1795570323983': 'checkout-1797480885809',  # Complete Collection (Special Offer)
-    'checkout-1795933354629': 'checkout-1797481537470',  # Movies Collection
-    'checkout-1795933440553': 'checkout-1797481557612',  # Movies + Signature Collection
-    'checkout-1795933478407': 'checkout-1797481577214',  # Movies + Signature Collection (Special Offer)
+    'checkout-1795570185385': 'checkout-1798433586635',  # Essential Collection
+    'checkout-1795570288307': 'checkout-1798434187728',  # Complete Collection
+    'checkout-1795570323983': 'checkout-1798434326297',  # Complete Collection (Special Offer)
+    'checkout-1795933354629': 'checkout-1798434276862',  # Movies Collection
+    'checkout-1795933440553': 'checkout-1798434289923',  # Movies + Signature Collection
+    'checkout-1795933478407': 'checkout-1798434301887',  # Movies + Signature Collection (Special Offer)
 }
 
 # links das etapas dos funis de upsell/downsell: EUA -> Espanha
 ETAPAS = {
     # upsell Complete Archive
-    'd3ef68dd5f9ebc79': '1a619cf8427aa66e',  # Essential -> /complete-archive/essential/ 27,90 €
-    '8a46e134384515b7': 'eac5f374058024f0',  # Special Offer -> /complete-archive/complete-offer/ 23,90 €
-    '782a0c105804ba13': '6e22e1e4c06c0712',  # Complete -> /complete-archive/complete/ 19,90 €
-    '038e14956d005393': '38403dffca47a021',  # Movies -> /complete-archive/movies/ 27,90 €
-    '590dd2d533ffd51f': '6fc60e130b5a8abb',  # Movies + Signature -> /complete-archive/movies-signature/ 19,90 €
-    '1a1a61b6bbf4faf1': '278c78a4b303466e',  # Movies + Signature (Special Offer) -> /complete-archive/movies-signature-offer/ 23,90 €
+    'd3ef68dd5f9ebc79': '1a619cf8427aa66e',  # Essential -> /complete-archive/essential/ 15,90 €
+    '8a46e134384515b7': 'eac5f374058024f0',  # Special Offer -> /complete-archive/complete-offer/ 13,90 €
+    '782a0c105804ba13': '6e22e1e4c06c0712',  # Complete -> /complete-archive/complete/ 11,90 €
+    '038e14956d005393': '38403dffca47a021',  # Movies -> /complete-archive/movies/ 15,90 €
+    '590dd2d533ffd51f': '6fc60e130b5a8abb',  # Movies + Signature -> /complete-archive/movies-signature/ 11,90 €
+    '1a1a61b6bbf4faf1': '278c78a4b303466e',  # Movies + Signature (Special Offer) -> /complete-archive/movies-signature-offer/ 13,90 €
     # downsell Collections + 200 Exclusives
-    'fea9359a86910134': '7129865d3e2475fb',  # Essential -> /collections/essential/ 15,90 €
-    '22b7993b95e9b0db': '1f6a0b43d2bd668c',  # Special Offer -> /collections/complete-offer/ 12,90 €
-    '42db9a4ff57a6322': '1a261added55434e',  # Complete -> /collections/complete/ 11,90 €
-    '63c3c9438945c877': 'a7a89239a76fe0dd',  # Movies -> /collections/movies/ 15,90 €
-    'c5f05ab18b2fc9e6': '92d0b15df9e98c59',  # Movies + Signature -> /collections/movies-signature/ 11,90 €
-    '4d5127668f456d84': '002099f58fbc7cc3',  # Movies + Signature (Special Offer) -> /collections/movies-signature-offer/ 12,90 €
+    'fea9359a86910134': '7129865d3e2475fb',  # Essential -> /collections/essential/ 9,90 €
+    '22b7993b95e9b0db': '1f6a0b43d2bd668c',  # Special Offer -> /collections/complete-offer/ 7,90 €
+    '42db9a4ff57a6322': '1a261added55434e',  # Complete -> /collections/complete/ 6,90 €
+    '63c3c9438945c877': 'a7a89239a76fe0dd',  # Movies -> /collections/movies/ 9,90 €
+    'c5f05ab18b2fc9e6': '92d0b15df9e98c59',  # Movies + Signature -> /collections/movies-signature/ 6,90 €
+    '4d5127668f456d84': '002099f58fbc7cc3',  # Movies + Signature (Special Offer) -> /collections/movies-signature-offer/ 7,90 €
 }
 
-# preço dos EUA -> preço da Espanha (14/12/2026: os mesmos números da Alemanha). Roda no HTML dos EUA, antes da troca para euro.
+# preço dos EUA -> preço da Espanha (28/12/2026: 4,90 / 9,90 / 6,90 e upsell em teste a 15,90 / 13,90 / 11,90). Roda no HTML dos EUA, antes da troca para euro.
 PRECOS = {
-    '9.90': '7.90',    # Essential, Movies
-    '19.90': '15.90',  # Complete, Movies + Signature, downsell Essential/Movies
-    '14.90': '11.90',  # pop-up, Movies + Signature (Special Offer), downsell Complete/Movies + Signature
-    '4.90': '3.90',    # bumps
-    '12.90': '9.90',   # combo 3 em 1
-    '7.90': '5.90',    # bundle Shadows + Sporting
-    '34.90': '27.90', '29.90': '23.90', '25.90': '19.90',  # upsell Archive
-    '16.90': '12.90',  # downsell dos pop-ups
-    '44.80': '35.80', '45.80': '35.80',  # total pago + upsell
-    '49.60': '39.60',  # "bought separately" do downsell (15.90 + 3 x 7.90)
+    '9.90': '4.90',    # Essential, Movies
+    '19.90': '9.90',   # Complete, Movies + Signature, downsell Essential/Movies
+    '14.90': '6.90',   # pop-up, Movies + Signature (Special Offer), downsell Complete/Movies + Signature
+    '4.90': '2.90',    # bumps
+    '12.90': '5.90',   # combo 3 em 1
+    '7.90': '3.90',    # bundle Shadows + Sporting
+    '34.90': '15.90', '29.90': '13.90', '25.90': '11.90',  # upsell Archive (antes do teste: 17,90 / 14,90 / 12,90)
+    '16.90': '7.90',   # downsell dos pop-ups
+    '44.80': '20.80', '45.80': '21.80',  # total pago + upsell
+    '49.60': '24.60',  # "bought separately" do downsell (9.90 + 3 x 4.90)
 }
 # textos em espanhol que dependem do preço (diferença do pop-up e preço por wallpaper). Rodam depois da tradução.
 TEXTOS_PRECO = [
-    ('5 € más', '4 € más'),                                                                 # pop-up 11,90 - Essential 7,90
-    ('menos de 14 céntimos por fondo de pantalla', 'menos de 11 céntimos por fondo de pantalla'),  # 15,90 / 150
-    ('menos de 9 céntimos por fondo de pantalla', 'menos de 7 céntimos por fondo de pantalla'),    # 15,90 / 230
-    ('Menos de 18 céntimos por fondo de pantalla', 'Menos de 15 céntimos por fondo de pantalla'),  # upsell 27,90
+    ('5 € más', '2 € más'),                                                                 # pop-up 6,90 - Essential 4,90
+    ('menos de 14 céntimos por fondo de pantalla', 'menos de 7 céntimos por fondo de pantalla'),  # 9,90 / 150
+    ('menos de 9 céntimos por fondo de pantalla', 'menos de 5 céntimos por fondo de pantalla'),    # 9,90 / 230
+    ('Menos de 18 céntimos por fondo de pantalla', 'Menos de 9 céntimos por fondo de pantalla'),  # upsell 15,90
 ]
 
 PAGINAS = ['index.html', 'movies/index.html', 'complete-archive/index.html', 'collections/index.html']

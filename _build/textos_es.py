@@ -1,6 +1,6 @@
 # Tradução das páginas dos EUA para o espanhol da Espanha (es-ES). Tratamento "tú", sem travessões.
 # Chave = texto da página dos EUA como aparece entre as tags (espaços juntados), já com o preço em euro e com os preços da
-# Alemanha (PRECOS do gerar_de.py, ex.: 7,90 €).
+# Espanha (PRECOS do gerar_es.py, ex.: 4,90 €).
 # Nomes de produto ficam em inglês (Essential Collection, Complete Collection, Complete Archive, Signature Collection,
 # Shadows, Sporting, VESPRO Movies™), iguais aos da KashPay e da área de membros.
 
@@ -26,7 +26,7 @@ TEXTOS = {
         'Más de 80 escenas de películas y series que marcaron una época, pintadas al óleo con técnica impasto para tu portátil y tu móvil.',
     'Texture, brushstrokes and that cinematic light that makes your screen feel brand new.':
         'Textura, pinceladas y esa luz de cine que hace que tu pantalla parezca nueva.',
-    'GET THE COLLECTION FOR 7,90 €': 'CONSIGUE LA COLECCIÓN POR 7,90 €',
+    'GET THE COLLECTION FOR 4,90 €': 'CONSIGUE LA COLECCIÓN POR 4,90 €',
     'Instant download · Mac, Windows, iPhone and Android · one-time payment':
         'Descarga inmediata · Mac, Windows, iPhone y Android · pago único',
     'A few of our': 'Algunos de nuestros',
@@ -114,7 +114,7 @@ TEXTOS = {
     'If you download it and it is not what you expected, just ask for a refund within the guarantee period.':
         'Si lo descargas y no es lo que esperabas, solo tienes que pedir el reembolso dentro del plazo de garantía.',
     'Before you continue...': 'Antes de seguir...',
-    'You picked the 7,90 € collection.': 'Has elegido la colección de 7,90 €.',
+    'You picked the 4,90 € collection.': 'Has elegido la colección de 4,90 €.',
     'But for just 5 € more, you can take the': 'Pero por solo 5 € más, puedes llevarte la',
     'Complete': 'Complete',
     'On top of the 75 artworks, you get:': 'Además de las 75 obras, te llevas:',
@@ -122,7 +122,7 @@ TEXTOS = {
     'Extra versions of the paintings': 'Versiones extra de las pinturas',
     'Lock screens': 'Pantallas de bloqueo',
     'Auto-change guide': 'Guía de cambio automático',
-    'Today, 11,90 €': 'Hoy, 11,90 €',
+    'Today, 6,90 €': 'Hoy, 6,90 €',
     'Only 5 € more than the collection you picked.': 'Solo 5 € más que la colección que elegiste.',
     'YES, I WANT THE COMPLETE': 'SÍ, QUIERO LA COMPLETE',
     'no thanks, I will stick with the Essential': 'no, gracias, me quedo con la Essential',
@@ -149,7 +149,7 @@ TEXTOS = {
     'Terms': 'Términos',
     'Contact': 'Contacto',
     '75 wallpapers in 4K': '75 fondos de pantalla en 4K',
-    'from 7,90 €': 'desde 7,90 €',
+    'from 4,90 €': 'desde 4,90 €',
     'GET THE COLLECTION': 'CONSIGUE LA COLECCIÓN',
     # Movies
     'VESPRO Movies™': 'VESPRO Movies™',
