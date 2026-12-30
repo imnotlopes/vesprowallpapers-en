@@ -22,6 +22,9 @@
 <link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png?v=lg2" />
 <meta name="theme-color" content="#060a10" />
 <!-- Pixels/GTM do site original removidos: adicione os SEUS aqui (GTM, Meta, TikTok) -->
+<!-- Abre a conexão com o Meta já no início: o pixel carrega e registra a visualização mais rápido -->
+<link rel="preconnect" href="https://connect.facebook.net" />
+<link rel="preconnect" href="https://www.facebook.com" />
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="../assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
 <!-- ===================== CONFIGURAÇÃO =====================
@@ -41,7 +44,7 @@ window.VESPRO_CONFIG = {
   }
 };
 </script>
-<script type="text/plain" data-cookies="anuncios">
+<script>
 (function(){
   var id = (window.VESPRO_CONFIG.metaPixelId || "").trim();
   if (!id) return;
@@ -51,7 +54,7 @@ window.VESPRO_CONFIG = {
   fbq('track', 'ViewContent', {content_name: 'VESPRO Movies Collection', content_type: 'product', currency: 'GBP', value: 7.90});
 })();
 </script>
-<script type="text/plain" data-cookies="estatistica">
+<script>
 /* Microsoft Clarity (gravações de sessão e mapas de calor). Carrega depois que a página abre para não
    atrasar o primeiro desenho; as chamadas feitas antes disso ficam na fila e são enviadas quando ele chega. */
 (function(){
@@ -235,9 +238,9 @@ body{-webkit-touch-callout:none}
 }
 </style>
 <script defer src="../assets/natal/neve.js?v=2"></script>
-<!-- Trackify: visitas, mapa de calor e jornada --><script type="text/plain" data-cookies="estatistica anuncios" async src="https://rastreamento-proprio.lopezads.workers.dev/u.js" data-links="checkout"></script><!-- /Trackify -->
+<!-- Trackify: visitas, mapa de calor e jornada --><script async src="https://rastreamento-proprio.lopezads.workers.dev/u.js" data-links="checkout"></script><!-- /Trackify -->
 <!-- Medição: Google Analytics -->
-<script type="text/plain" data-cookies="estatistica">
+<script>
 (function(){
   if (!/(^|\.)vesprowallpapers\.com$/.test(location.hostname)) return;
   var ID = 'G-TPZKYJ4K6V', MOEDA = 'GBP', OK = /^(utm_\w+|gclid|gbraid|wbraid|fbclid|ttclid|src|sck)$/;
@@ -262,106 +265,9 @@ body{-webkit-touch-callout:none}
 })();
 </script>
 <!-- /Medição -->
-<!-- Aviso de cookies -->
-<style>
-#vck{position:fixed;left:24px;bottom:24px;z-index:95;box-sizing:border-box;width:420px;max-width:calc(100% - 24px);max-height:calc(100vh - 24px);overflow:auto;background:#0d1520;color:#fff;border:1px solid rgba(217,184,120,.35);border-radius:14px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.55);font:400 14px/1.5 Inter,system-ui,sans-serif;text-align:left;letter-spacing:0}
-#vck[hidden],#vck [hidden]{display:none!important}
-#vck *{box-sizing:border-box}
-#vck h2{font:italic 400 25px/1.15 "Instrument Serif",Georgia,serif;color:#fff;margin:0 0 8px;text-align:left;letter-spacing:0}
-#vck p{font-size:14px;line-height:1.5;color:#d5dae0;margin:0 0 14px}
-#vck .vb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#vck button{font:600 14px/1.2 Inter,system-ui,sans-serif;min-height:46px;padding:10px 8px;border-radius:10px;cursor:pointer;margin:0}
-#vck .vs{background:#f4efe6;color:#0b0f15;border:1px solid #f4efe6}
-#vck .vl{display:block;width:100%;min-height:44px;margin:4px 0 -10px;background:none;border:0;color:#d5dae0;font-weight:500;text-decoration:underline;text-underline-offset:3px}
-#vck button:focus-visible,#vck input:focus-visible,#vck h2:focus-visible,.vck-link:focus-visible{outline:2px solid #d9b878;outline-offset:2px}
-#vck h2:focus{outline:none}
-#vck .vi{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;border-top:1px solid rgba(255,255,255,.12);padding:12px 0;margin:0}
-#vck .vi b{font-weight:600;font-size:14px;color:#fff}
-#vck .vi small{grid-column:1/-1;font-size:13px;line-height:1.45;color:#b9c0c8}
-#vck .vi i{font-style:normal;font-size:12px;color:#b9c0c8}
-#vck input{appearance:auto;-webkit-appearance:auto;width:22px;height:22px;margin:0;accent-color:#d9b878;cursor:pointer}
-#vck .vn{font-size:13px;color:#b9c0c8}
-.vck-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
-footer:not([class]) .vck-link{display:block;margin:0 auto;padding:12px 16px;text-decoration:underline;text-underline-offset:3px}
-@media (max-width:520px){#vck{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;max-width:none;padding:16px}#vck h2{font-size:23px}#vck p{margin-bottom:12px}}
-</style>
-<script>
-(function(){
-  var T = {"titulo": "Your choice on cookies", "texto": "We’d like to use cookies to understand how the site is used and which ads bring people here. That involves Google, Microsoft and Meta. Nothing runs until you accept.", "aceitar": "Accept all", "recusar": "Reject all", "escolher": "Choose", "salvar": "Save my choice", "link": "Cookie settings", "sempre": "Always on", "n": "Necessary", "nt": "Remember this choice and make the purchase work.", "e": "Statistics", "et": "Google Analytics and Microsoft Clarity: pages visited, clicks and recordings of how the page is used. Kept for up to 2 years.", "a": "Advertising", "at": "Meta Pixel (Facebook and Instagram): shows which ads lead to a purchase and helps us show our ads to you. Kept for up to 90 days.", "t": "With both on, we also use Trackify, our own tool, to link a visit to the ad it came from. Kept for up to 1 year.", "m": "You can change your mind at any time in “Cookie settings”, at the bottom of the page."}, NOME = 'vespro_cookies', fila = [], ex = null, caixa, voltar;
-  var m = document.cookie.match(/(?:^|; )vespro_cookies=e([01])a([01])/);
-  if (m) ex = { estatistica: m[1] === '1', anuncios: m[2] === '1' };
-  var pode = function(t){ return !!ex && t.split(' ').every(function(x){ return ex[x]; }); };
-  // liga os rastreadores liberados, na ordem da página
-  var ligar = function(){
-    [].forEach.call(document.querySelectorAll('script[type="text/plain"][data-cookies]'), function(v){
-      if (!pode(v.getAttribute('data-cookies'))) return;
-      var n = document.createElement('script');
-      [].forEach.call(v.attributes, function(a){ if (a.name !== 'type' && a.name !== 'data-cookies') n.setAttribute(a.name, a.value); });
-      n.text = v.text; v.parentNode.replaceChild(n, v);
-    });
-    fila = fila.filter(function(f){ if (!pode(f[0])) return true; try { f[1](); } catch(e) {} });
-  };
-  // apaga o que os rastreadores guardaram
-  var limpar = function(){
-    var d = location.hostname, raiz = d.split('.').slice(-2).join('.');
-    document.cookie.split('; ').forEach(function(c){
-      var n = c.split('=')[0];
-      if (/^_ga|^_gid$|^_gcl/.test(n) || /^_cl(ck|sk)$/.test(n) ? ex.estatistica : /^_fb[pc]$/.test(n) ? ex.anuncios : /^rp_/.test(n) ? ex.estatistica && ex.anuncios : true) return;
-      ['', '; domain=' + d, '; domain=.' + d, '; domain=.' + raiz].forEach(function(x){ document.cookie = n + '=; path=/; max-age=0' + x; });
-    });
-    try {
-      Object.keys(localStorage).forEach(function(k){
-        if (/^rp_/.test(k) && !(ex.estatistica && ex.anuncios) || /^(vespro_utms|multiFbc|lastExternalReferrer|lastExternalReferrerTime)$/.test(k) && !ex.anuncios)localStorage.removeItem(k);
-      });
-      if (!ex.estatistica) Object.keys(sessionStorage).forEach(function(k){ if (/^_cl/.test(k)) sessionStorage.removeItem(k); });
-    } catch(e) {}
-  };
-  var gravar = function(e, a){
-    var antes = ex; ex = { estatistica: e, anuncios: a };
-    document.cookie = NOME + '=e' + (+e) + 'a' + (+a) + '; path=/; max-age=15552000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
-    limpar(); fechar();
-    // quem retira o aceite: recarrega para o rastreador que já estava rodando parar de verdade
-    if (antes && (antes.estatistica && !e || antes.anuncios && !a)) { location.reload(); return; }
-    ligar();
-  };
-  var fechar = function(){ if (caixa) caixa.hidden = true; if (voltar) { voltar.focus(); voltar = null; } };
-  var montar = function(){
-    caixa = document.createElement('div'); caixa.id = 'vck'; caixa.hidden = true;
-    caixa.setAttribute('role', 'dialog'); caixa.setAttribute('aria-labelledby', 'vck-t');
-    var item = function(k, t, x){ return '<label class="vi"><b>' + t + '</b>' + (k ? '<input type="checkbox" id="vck-' + k + '">' : '<i>' + T.sempre + '</i>') + '<small>' + x + '</small></label>'; };
-    caixa.innerHTML = '<h2 id="vck-t" tabindex="-1">' + T.titulo + '</h2><p>' + T.texto + '</p>' +
-      '<div id="vck-p" hidden>' + item('', T.n, T.nt) + item('e', T.e, T.et) + item('a', T.a, T.at) + '<p class="vn">' + T.t + ' ' + T.m + '</p></div>' +
-      '<div class="vb"><button type="button" class="vs" id="vck-n">' + T.recusar + '</button><button type="button" class="vs" id="vck-s">' + T.aceitar + '</button></div>' +
-      '<button type="button" class="vl" id="vck-c">' + T.escolher + '</button>';
-    document.body.appendChild(caixa);
-    var q = function(i){ return document.getElementById('vck-' + i); };
-    q('s').onclick = function(){ gravar(true, true); };
-    q('n').onclick = function(){ gravar(false, false); };
-    q('c').onclick = function(){ if (q('p').hidden) detalhes(); else gravar(q('e').checked, q('a').checked); };
-    caixa.addEventListener('keydown', function(e){ if (e.key === 'Escape' && ex) fechar(); });
-  };
-  var detalhes = function(){
-    document.getElementById('vck-p').hidden = false; document.getElementById('vck-c').textContent = T.salvar;
-    document.getElementById('vck-e').checked = !!ex && ex.estatistica; document.getElementById('vck-a').checked = !!ex && ex.anuncios;
-  };
-  window.vesproCookies = {
-    pode: pode,
-    quando: function(t, f){ if (pode(t)) f(); else fila.push([t, f]); },
-    abrir: function(e){ voltar = e && e.currentTarget || null; if (!caixa) montar(); caixa.hidden = false; detalhes(); document.getElementById('vck-t').focus(); }
-  };
-  // na saída da página, os rastreadores ainda regravam cookies: limpa de novo ao abrir
-  if (ex && !pode('estatistica anuncios')) limpar();
-  ligar();
-  var pronto = function(){
-    [].forEach.call(document.querySelectorAll('.vck-link'), function(b){ b.addEventListener('click', window.vesproCookies.abrir); });
-    if (!ex) { montar(); caixa.hidden = false; }
-  };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pronto); else pronto();
-})();
-</script>
-<!-- /Aviso de cookies -->
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1781303226340709&ev=PageView&noscript=1"></noscript>
 <div id="root">
 <div class="relative min-h-screen text-foreground">
 <div aria-hidden="true" data-glow class="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
@@ -927,7 +833,7 @@ footer:not([class]) .vck-link{display:block;margin:0 auto;padding:12px 16px;text
 <div class="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-4">
   <a href="#inicio" aria-label="VESPRO, back to top" class="shrink-0"><img src="../assets/logo/vespro-nova.webp" alt="VESPRO" width="480" height="157" loading="lazy" decoding="async" class="footer-logo"></a>
   <p class="text-muted-foreground text-sm">© 2026 VESPRO. All rights reserved.</p>
-  <div class="flex items-center gap-6"><a href="#" class="text-muted-foreground text-sm hover:text-foreground transition-colors">Privacy</a><a href="#" class="text-muted-foreground text-sm hover:text-foreground transition-colors">Terms</a><a href="#" class="text-muted-foreground text-sm hover:text-foreground transition-colors">Contact</a><button type="button" class="vck-link text-muted-foreground text-sm hover:text-foreground transition-colors">Cookie settings</button></div>
+  <div class="flex items-center gap-6"><a href="#" class="text-muted-foreground text-sm hover:text-foreground transition-colors">Privacy</a><a href="#" class="text-muted-foreground text-sm hover:text-foreground transition-colors">Terms</a><a href="#" class="text-muted-foreground text-sm hover:text-foreground transition-colors">Contact</a></div>
 </div>
 </footer>
 </div>
@@ -1076,7 +982,7 @@ footer:not([class]) .vck-link{display:block;margin:0 auto;padding:12px 16px;text
   try{
     var q=new URLSearchParams(location.search), got={}, any=false;
     q.forEach(function(v,k){ if(PASS.test(k)&&v){ got[k]=v; any=true; } });
-    if(any) vesproCookies.quando('anuncios', function(){ localStorage.setItem(KEY, JSON.stringify({p:got, t:Date.now()})); });
+    if(any) localStorage.setItem(KEY, JSON.stringify({p:got, t:Date.now()}));
   }catch(e){}
   var savedParams=function(){
     var out={};
