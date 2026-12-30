@@ -8,7 +8,7 @@ O script some sozinho da tela depois de 27/12; para tirar a linha das páginas, 
 """
 import io, os
 
-TAG = '<script defer src="{p}assets/natal/neve.js?v=3"></script>\n'
+TAG = '<script defer src="{p}assets/natal/neve.js?v=4"></script>\n'
 
 
 def com_neve(html, prefixo=''):
