@@ -1,19 +1,19 @@
 # -*- coding: utf-8 -*-
-"""Rodapé (Privacy, Terms, Contact) e bloco "como você recebe as 200 exclusivas" das páginas dos EUA.
+"""Rodapé (Privacy, Terms, Contact) e bloco "como você recebe" (vídeo da área de membros) das páginas dos EUA.
 
 Rode por ÚLTIMO, depois de qualquer gerador:   python -X utf8 _build/rodape_entrega.py
 Pode rodar quantas vezes quiser: nunca duplica.
 
 - Cria /privacy/, /terms/ e /contact/ e liga os três links do rodapé das páginas dos EUA.
-- Põe o bloco com o vídeo da área de membros nas páginas collections/ (downsell com as 200 exclusivas).
+- Põe o bloco com o vídeo da área de membros em dois lugares, cada um com o vídeo do que a pessoa compra ali:
+  página principal (Essential e Complete) e páginas collections/ (downsell com as 200 exclusivas).
 - As páginas dos outros países nascem da página dos EUA: nelas o rodapé volta para "#" e o bloco sai,
   porque lá essas páginas e o vídeo ainda não existem na língua do país.
-Vídeo com legenda enquanto não há voz. Com a voz pronta: trocar VIDEO e tirar o "muted" do bloco.
+Vídeos com legenda enquanto não há voz. Com a voz pronta: trocar o arquivo em TIPOS e tirar o "muted" do bloco.
 """
 import os, re
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAISES = ('ae', 'de', 'es', 'fr', 'it', 'uk')
-VIDEO = 'members-exclusives-captions.mp4'
 EMAIL, MEMBROS, INSTA = 'support@vesprowallpapers.com', 'https://members.vesprowallpapers.com/', 'https://www.instagram.com/vesprowallpapers.co/'
 DATA = 'December 31, 2026'
 ml = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
@@ -98,40 +98,56 @@ def pagina(slug):
 </html>
 '''
 
-INI, FIM = '<!-- Como recebe as 200 exclusivas -->', '<!-- /Como recebe -->'
-PASSOS = [(0, 'Sign in with your email', 'Go to members.vesprowallpapers.com and use the email from your purchase. No password.'),
-          (11.2, 'Open the Exclusive Expansion', 'The 200+ exclusives sit right next to your other collections.'),
-          (15.0, 'Choose your screen', '99 wallpapers for phone, 104 for laptop and desktop, 50 for iPad, 50 for ultrawide and 49 in the Golden Collection.'),
-          (21.8, 'Save it and set it', 'Download the painting you like and make it your wallpaper.')]
-BLOCO = INI + '''
-<section class="recebe" id="como-recebe">
+FIM = '<!-- /Como recebe -->'
+BLOCO_RE = r'<!-- Como recebe [^>]*-->.*?' + re.escape(FIM) + r'\s*'
+TIPOS = {
+ 'exclusivas': dict(ini='<!-- Como recebe as 200 exclusivas -->', classe='recebe', h2='', css='', video='members-exclusives.mp4?v=1', poster='members-exclusives-poster.webp?v=3',
+  titulo='How you receive <span class="serif">the 200 exclusives</span>',
+  sub='They open in your members area right after the payment. Here is the whole path, from signing in to your new wallpaper.',
+  rotulo='Video of the members area: signing in, opening the exclusive paintings, downloading one and setting it as the wallpaper',
+  passos=[(0, 'Sign in with your email', 'Go to members.vesprowallpapers.com and use the email from your purchase. No password.'),
+          (8.1, 'Open the Exclusive Expansion', 'The 200+ exclusives open right there, inside your members area.'),
+          (11.6, 'Choose your screen', '99 wallpapers for phone, 153 for laptop and desktop, 50 for iPad and 50 for ultrawide. The Golden Collection is in there too.'),
+          (19.3, 'Pick it and download it', 'See the painting large, tap Download and make it your wallpaper.')]),
+ 'principal': dict(ini='<!-- Como recebe a coleção -->', classe='recebe px-6 py-20 md:py-36 border-t border-border/30', h2=' class="text-4xl md:text-6xl font-medium tracking-[-1px] text-center mb-4"',
+  css='.recebe{margin:0}.recebe .rs{font-size:17px;margin-bottom:34px}@media (min-width:960px){.recebe .rs{margin-bottom:56px}}', video='members-area.mp4?v=1', poster='members-area-poster.webp?v=2',
+  titulo='Inside your <span class="font-serif italic font-normal">members area</span>',
+  sub='It opens right after the payment. The video shows the Complete Collection.',
+  rotulo='Video of the members area: signing in, opening the collection, downloading a painting and setting it as the wallpaper',
+  passos=[(0, 'Sign in with your email', 'Go to members.vesprowallpapers.com and use the email from your purchase. No password.'),
+          (8.1, 'Open your collection', 'The paintings open right there, inside your members area.'),
+          (11.6, 'Choose your screen', 'Phone and laptop in both collections. iPad and ultrawide come with the Complete.'),
+          (19.3, 'Pick it and download it', 'See the painting large, tap Download and make it your wallpaper.')]),
+}
+BLOCO = '''{INI}
+<section class="{CLASSE}" id="como-recebe">
 <style>
 .recebe{margin:52px 0 8px}
-.recebe h2{margin-top:0}
-.recebe .rs{text-align:center;color:#cfd4da;font-size:16px;line-height:1.55;max-width:460px;margin:0 auto 26px}
+.recebe h2{margin-top:0;text-wrap:balance}
+.recebe .rs{text-align:center;color:#cfd4da;font-size:16px;line-height:1.55;max-width:460px;margin:0 auto 26px;text-wrap:balance}
 .recebe .rg{display:grid;gap:28px;justify-items:center}
 .recebe .tel{width:min(280px,76vw);padding:8px;border-radius:44px;background:#05080d;border:1px solid rgba(217,184,120,.45);box-shadow:0 34px 80px -36px #000}
 .recebe video{display:block;width:100%;height:auto;aspect-ratio:320/693;border-radius:36px;background:#060a10}
 .recebe ol{list-style:none;margin:0;padding:0;width:100%;max-width:440px;display:grid;gap:6px}
 .recebe li button{display:grid;grid-template-columns:34px 1fr;gap:14px;width:100%;text-align:left;padding:14px;border-radius:14px;border:1px solid transparent;background:none;color:#fff;font:inherit;cursor:pointer;transition:background-color .25s,border-color .25s}
 .recebe li button[aria-current]{background:rgba(217,184,120,.09);border-color:rgba(217,184,120,.42)}
-.recebe li button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.recebe li i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;border:1px solid rgba(217,184,120,.6);color:var(--gold)}
-.recebe li button[aria-current] i{background:var(--gold);color:#060a10}
+.recebe li button:focus-visible{outline:2px solid var(--gold,#d9b878);outline-offset:2px}
+.recebe li i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;border:1px solid rgba(217,184,120,.6);color:var(--gold,#d9b878)}
+.recebe li button[aria-current] i{background:var(--gold,#d9b878);color:#060a10}
 .recebe li b{display:block;font-size:17px;font-weight:600;line-height:1.35}
 .recebe li small{display:block;font-size:14.5px;line-height:1.5;color:#b9c0c9;margin-top:3px}
-.recebe .rn{text-align:center;color:#b9c0c9;font-size:14.5px;margin:22px auto 0;max-width:460px}
-@media (min-width:960px){.recebe{margin-top:80px}.recebe .rg{grid-template-columns:auto 1fr;gap:72px;align-items:center;max-width:820px;margin:0 auto}.recebe .tel{width:300px}}
+.recebe .rn{text-align:center;color:#b9c0c9;font-size:14.5px;margin:22px auto 0;max-width:460px;text-wrap:balance}
+@media (min-width:960px){.recebe{margin-top:80px}.recebe .rg{grid-template-columns:auto 1fr;gap:72px;align-items:center;max-width:820px;margin:0 auto}.recebe .tel{width:300px}}{CSS}
 </style>
-<h2>How you receive <span class="serif">the 200 exclusives</span></h2>
-<p class="rs">They open in your members area right after the payment. Here is the whole path, from signing in to your new wallpaper.</p>
+<h2{H2}>{TITULO}</h2>
+<p class="rs">{SUB}</p>
 <div class="rg">
-<div class="tel"><video muted loop playsinline preload="none" poster="{A}assets/video/members-exclusives-poster.webp?v=1" data-src="{A}assets/video/{V}?v=2" width="640" height="1386" aria-label="Video of the members area: signing in, opening the exclusive collection and setting a wallpaper"></video></div>
+<div class="tel"><video muted loop playsinline preload="none" poster="{A}assets/video/{POSTER}" data-src="{A}assets/video/{VIDEO}" width="640" height="1386" aria-label="{ROTULO}"></video></div>
 <ol>
 {LI}
 </ol>
 </div>
-<p class="rn">The files stay in your members area, so you can come back and download them again.</p>
+<p class="rn">Your collection stays in your members area, so you can come back and download it again.</p>
 <script>
 (function(){
   var s=document.getElementById('como-recebe'),v=s.querySelector('video'),bs=[].slice.call(s.querySelectorAll('[data-t]'));
@@ -140,11 +156,14 @@ BLOCO = INI + '''
   function toca(){ carrega(); var p=v.play(); if(p&&p.catch) p.catch(function(e){ if(e&&e.name==='NotAllowedError') v.controls=true; }); }
   // no celular os passos ficam abaixo do vídeo: tocar num passo traz o vídeo de volta para a tela
   function mostra(){ var r=v.getBoundingClientRect(),h=innerHeight; if(r.top<0||r.bottom>h) v.scrollIntoView({block:'center',behavior:calmo?'auto':'smooth'}); }
-  function marca(){ var a=0; bs.forEach(function(b,i){ if(v.currentTime>=+b.getAttribute('data-t')-.1) a=i; }); bs.forEach(function(b,i){ if(i===a) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); }); }
+  // passo tocado antes de o vídeo carregar: guarda o ponto e pula assim que der, sem recomeçar o carregamento
+  var alvo=null;
+  function marca(){ var n=alvo===null?v.currentTime:alvo,a=0; bs.forEach(function(b,i){ if(n>=+b.getAttribute('data-t')-.1) a=i; }); bs.forEach(function(b,i){ if(i===a) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); }); }
   v.addEventListener('timeupdate',marca); v.addEventListener('seeked',marca);
-  bs.forEach(function(b){ b.addEventListener('click',function(){ var t=+b.getAttribute('data-t'); function vai(){ v.currentTime=t; toca(); }
-    mostra();
-    carrega(); if(v.readyState>0) vai(); else { v.addEventListener('loadedmetadata',vai,{once:true}); v.load(); } }); });
+  v.addEventListener('loadedmetadata',function(){ if(alvo!==null){ v.currentTime=alvo; alvo=null; } });
+  bs.forEach(function(b){ b.addEventListener('click',function(){ var t=+b.getAttribute('data-t'); mostra();
+    if(v.readyState>0) v.currentTime=t; else alvo=t;
+    marca(); toca(); }); });
   if(calmo||!('IntersectionObserver' in window)){ v.controls=true; carrega(); return; }
   // só baixa o vídeo quando ele aparece, e pausa fora da tela
   new IntersectionObserver(function(e){ if(e[e.length-1].intersectionRatio>=.25) toca(); else v.pause(); },{threshold:[0,.25,.5]}).observe(v);
@@ -153,14 +172,18 @@ BLOCO = INI + '''
 </section>
 ''' + FIM + '\n\n  '
 
-def bloco(sobe):
-    li = '\n'.join(f'<li><button type="button" data-t="{t}"' + (' aria-current="step"' if i == 0 else '') + f'><i>{i+1}</i><span><b>{a}</b><small>{b}</small></span></button></li>' for i, (t, a, b) in enumerate(PASSOS))
-    return BLOCO.replace('{A}', sobe).replace('{V}', VIDEO).replace('{LI}', li)
+def bloco(sobe, tipo):
+    T = TIPOS[tipo]
+    li = '\n'.join(f'<li><button type="button" data-t="{t}"' + (' aria-current="step"' if i == 0 else '') + f'><i>{i+1}</i><span><b>{a}</b><small>{b}</small></span></button></li>' for i, (t, a, b) in enumerate(T['passos']))
+    h = BLOCO
+    for k, v in dict(INI=T['ini'], CLASSE=T['classe'], CSS=T['css'], H2=T['h2'], TITULO=T['titulo'], SUB=T['sub'], POSTER=T['poster'], VIDEO=T['video'], ROTULO=T['rotulo'], A=sobe, LI=li).items(): h = h.replace('{' + k + '}', v)
+    return h
 
 NOMES = {'Privacy': '/privacy/', 'Terms': '/terms/', 'Contact': '/contact/'}
 RODAPE_VELHO = '<footer>VESPRO™ · all rights reserved</footer>'
 RODAPE_NOVO = '<footer>VESPRO™ · all rights reserved<br><span style="display:inline-flex;gap:20px;margin-top:6px;font-size:13px">' + ''.join(f'<a href="{u}" style="color:#a9b0ba;padding:8px 0">{n}</a>' for n, u in NOMES.items()) + '</span></footer>'
 CAMPO = '<section class="oferta card" id="oferta">'
+CAMPO_PRINCIPAL = '<!-- 6. COMUNIDADE -->'  # o bloco entra antes dela, logo depois de "What is in the collection"
 
 def le(p): return open(p, encoding='utf-8', newline='').read()
 def grava(p, h, antes):
@@ -177,7 +200,7 @@ if __name__ == '__main__':
         if rel == '.': dirs[:] = [d for d in dirs if d in PAISES + ('movies', 'collections', 'complete-archive')]
         if 'index.html' not in arqs: continue
         p = os.path.join(pasta, 'index.html'); a = h = le(p)
-        h = re.sub(re.escape(INI) + '.*?' + re.escape(FIM) + r'\s*', '', h, flags=re.S)
+        h = re.sub(BLOCO_RE, '', h, flags=re.S)
         if topo in PAISES:
             for u in NOMES.values(): h = h.replace(f'href="{u}"', 'href="#"')
             h = re.sub(r'(<footer>VESPRO™ · [^<]*)<br><span style="display:inline-flex.*?</span></footer>', r'\1</footer>', h, flags=re.S)
@@ -186,7 +209,10 @@ if __name__ == '__main__':
         h = h.replace(RODAPE_VELHO, RODAPE_NOVO)
         if topo == 'collections':
             if h.count(CAMPO) != 1: raise SystemExit(f'{rel}: não achei o lugar do bloco')
-            h = h.replace(CAMPO, bloco('../' * (rel.count('/') + 1)) + CAMPO); blocos += 1
+            h = h.replace(CAMPO, bloco('../' * (rel.count('/') + 1), 'exclusivas') + CAMPO); blocos += 1
+        if rel == '.':
+            if h.count(CAMPO_PRINCIPAL) != 1: raise SystemExit('página principal: não achei o lugar do bloco')
+            h = h.replace(CAMPO_PRINCIPAL, bloco('', 'principal').rstrip() + '\n' + CAMPO_PRINCIPAL); blocos += 1
         if not all(f'href="{u}"' in h for u in NOMES.values()): raise SystemExit(f'{rel}: rodapé sem os três links')
         us += grava(p, h, a)
     print(f'páginas dos EUA mudadas: {us} | com o bloco do vídeo: {blocos} | páginas de países limpas: {paises}')
