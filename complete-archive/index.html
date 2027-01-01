@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>VESPRO™ Complete Archive | only on this page</title>
+<title>VESPRO™ VIP Access | only on this page</title>
 <link rel="icon" href="../favicon.ico?v=lg2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png?v=lg2">
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,7 +15,7 @@
      Preço e links desta página. Só mexa aqui. -->
 <script>
 window.UPSELL = {
-  preco: "34.90",                 // Complete Archive price when there is no version
+  preco: "34.90",                 // VIP Access price when there is no version
   precoAntes: "",                 // crossed-out price: leave empty
   membros: "https://members.vesprowallpapers.com/",   // where the buttons go if there is no KashPay link
   metaPixelId: "1665089428567245",
@@ -23,49 +23,49 @@ window.UPSELL = {
 };
 /* ===== ONE VERSION PER KASHPAY FUNNEL (purchase becomes a discount) =====
    Page: /complete-archive/<version>/ = "URL da página externa" of the Archive step of each funnel.
-   pagou = what they paid; preco = what they pay now; total = pagou + preco;
+   pagou = what they paid; preco = what they pay now; total = VIP Access price in the members area (acervo.preco in members/config.js);
    kashpay = the step link (Upsells > funnel > Archive step > "Código dos botões"). */
 window.VERSOES = {
   "essential": {
     "comprou": "Essential Collection",
     "pagou": "9.90",
     "preco": "34.90",
-    "total": "44.80",
+    "total": "37.90",
     "kashpay": "https://checkout.kashpay.com.br/u/d3ef68dd5f9ebc79"
   },
   "complete-offer": {
     "comprou": "Complete Collection",
     "pagou": "14.90",
     "preco": "29.90",
-    "total": "44.80",
+    "total": "37.90",
     "kashpay": "https://checkout.kashpay.com.br/u/8a46e134384515b7"
   },
   "complete": {
     "comprou": "Complete Collection",
     "pagou": "19.90",
     "preco": "25.90",
-    "total": "45.80",
+    "total": "37.90",
     "kashpay": "https://checkout.kashpay.com.br/u/782a0c105804ba13"
   },
   "movies": {
     "comprou": "VESPRO Movies™",
     "pagou": "9.90",
     "preco": "34.90",
-    "total": "44.80",
+    "total": "37.90",
     "kashpay": "https://checkout.kashpay.com.br/u/038e14956d005393"
   },
   "movies-signature-offer": {
     "comprou": "VESPRO Movies™ + Signature Collection™",
     "pagou": "14.90",
     "preco": "29.90",
-    "total": "44.80",
+    "total": "37.90",
     "kashpay": "https://checkout.kashpay.com.br/u/1a1a61b6bbf4faf1"
   },
   "movies-signature": {
     "comprou": "VESPRO Movies™ + Signature Collection™",
     "pagou": "19.90",
     "preco": "25.90",
-    "total": "45.80",
+    "total": "37.90",
     "kashpay": "https://checkout.kashpay.com.br/u/590dd2d533ffd51f"
   }
 };
@@ -318,7 +318,7 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
 </head>
 <body>
 
-<div class="topbar">✓ Payment approved. Your <span data-cr="comprou">collection</span> has already been sent to your email.<br><b>Don&#39;t close this page yet:</b> this customer price is a one-time offer. If you leave, the Archive goes back to its regular price and this offer will not come back. <span class="seta" aria-hidden="true">↓</span></div>
+<div class="topbar">✓ Payment approved. Your <span data-cr="comprou">collection</span> has already been sent to your email.<br><b>Don&#39;t close this page yet:</b> this customer price is a one-time offer. If you leave, VIP Access goes up to $<span data-cr="total">37.90</span> and this offer will not come back. <span class="seta" aria-hidden="true">↓</span></div>
 
 <main class="wrap">
   <section class="hero topo">
@@ -329,21 +329,21 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
   </section>
 
   <section class="intro">
-    <img class="capa" src="../assets/acervo/capa-en-720.webp?v=lg2" alt="VESPRO Complete Archive" width="720" height="720">
+    <img class="capa" src="../assets/acervo/capa-vip-en-720.webp" alt="VESPRO VIP Access" width="720" height="720">
     <div class="intro-txt">
       <p class="convite">An invitation for customers only · optional</p>
       <h2 class="gancho">Want <span class="serif">every</span> VESPRO™ collection?</h2>
-      <p class="lead so-credito">With the Complete Archive you get <b>every VESPRO™ collection</b>, the exclusives nobody else has and <b>VIP access to every collection still to come</b>. Since you just bought, you get the customer price.</p>
+      <p class="lead so-credito">With VIP Access you get <b>every VESPRO™ collection</b>, the exclusives nobody else has and <b>every collection still to come</b>. Since you just bought, you get the customer price.</p>
       <div class="credito so-credito" aria-label="Customer price">
-        <div class="cr-linha cr-cheio"><span>Complete Archive</span><span><s>$<span data-cr="total">45.80</span></s></span></div>
-        <div class="cr-linha cr-total"><span>Customer price</span><span>$<span data-cr="preco">25.90</span></span></div>
+        <div class="cr-linha cr-cheio"><span>In the members area</span><span><s>$<span data-cr="total">37.90</span></s></span></div>
+        <div class="cr-linha cr-total"><span>Only on this page</span><span>$<span data-cr="preco">25.90</span></span></div>
         <p class="cr-nota"><i aria-hidden="true">✓</i> One-time, separate payment. Your <b data-cr="comprou">Complete Collection</b> is already paid for and yours, whether you accept or not.</p>
       </div>
       <p class="lead so-normal">You got one collection. For <b>$<span data-preco>34.90</span></b>, you get <b>all of them</b>: the ones already out, the next ones and the art that never even shows up on the site.</p>
       <div class="vip">
         <p class="vip-selo">VIP Access</p>
         <ul class="vip-lista">
-          <li><b>Every collection already released</b>, in one place.</li>
+          <li><b>Every collection already released</b>, together in your members area.</li>
           <li><b>Collections nobody else has:</b> 200+ artworks that are not sold on the site or anywhere else.</li>
           <li><b>Every upcoming collection</b> lands in your members area when it comes out, at no extra cost. You get it before anyone else.</li>
           <li data-nova><b>New collection on January 5:</b> added to your members area as soon as it drops.</li>
@@ -357,7 +357,7 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
         <p>If you are a founder, or want to build good connections with ambitious young people and entrepreneurs, and even promote your own service with our approval, the Club is for you.</p>
       </div>
       <a class="btn btn-topo so-credito" href="#oferta">YES, I WANT EVERY COLLECTION <span style="white-space:nowrap">FOR $<span data-preco>25.90</span></span></a>
-      <div class="mural" aria-label="Some artworks from the Complete Archive">
+      <div class="mural" aria-label="Some artworks from VIP Access">
         <img src="../assets/acervo/polo-nuvem-400.webp?v=lg2" alt="" loading="lazy" width="400" height="225">
         <img src="../assets/acervo/relogio-9-5-400.webp?v=lg2" alt="" loading="lazy" width="400" height="223">
         <img src="../assets/acervo/no-risk-no-story-400.webp?v=lg2" alt="" loading="lazy" width="400" height="223">
@@ -370,11 +370,11 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
   <section class="compara">
     <p class="m">See the difference:</p>
   <table class="tabela">
-    <tr><th></th><th>Bought the Essential</th><th>Bought the Complete</th><th class="voce">You, with the Complete Archive</th></tr>
+    <tr><th></th><th>Bought the Essential</th><th>Bought the Complete</th><th class="voce">You, with VIP Access</th></tr>
     <tr><td>Wallpapers</td><td>75+</td><td>150+</td><td class="voce">your collection + 200+ exclusives</td></tr>
     <tr><td>Collections already released</td><td class="nao">only the one you chose</td><td class="nao">only the one you chose</td><td class="voce">all of them</td></tr>
     <tr><td>Exclusive collections (nobody else has them)</td><td class="nao">✕</td><td class="nao">✕</td><td class="voce">✓</td></tr>
-    <tr><td>VIP access to upcoming collections</td><td class="nao">pay again</td><td class="nao">pay again</td><td class="voce">added to your members area, free</td></tr>
+    <tr><td>Upcoming collections</td><td class="nao">pay again</td><td class="nao">pay again</td><td class="voce">added to your members area, free</td></tr>
     <tr><td>VESPRO Digital Club</td><td class="nao">✕</td><td class="nao">✕</td><td class="voce">✓</td></tr>
   </table>
     <p class="punch">Pay once, <em>almost nothing</em>, and never buy another collection again.</p>
@@ -403,8 +403,8 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
 
   <section class="oferta card" id="oferta">
     <span class="selo">Only on this page</span>
-    <h3 class="c-nome">Complete Archive</h3>
-    <p class="c-sub">Every collection, the exclusives and VIP access to everything still to come.</p>
+    <h3 class="c-nome">VIP Access</h3>
+    <p class="c-sub">The VESPRO™ Complete Archive: every collection, the exclusives and everything still to come.</p>
     <div class="c-thumbs" aria-hidden="true">
       <img src="../assets/acervo/polo-nuvem-400.webp?v=lg2" alt="" width="400" height="225" loading="lazy">
       <img src="../assets/acervo/relogio-9-5-400.webp?v=lg2" alt="" width="400" height="223" loading="lazy">
@@ -413,15 +413,15 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
     </div>
     <p class="c-resumo"><b>All of VESPRO™, forever</b>You keep your collection, every other one already released, the exclusives and each new collection that comes out from now on.</p>
     <ul class="c-lista">
-      <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>VIP Access:</b> every future collection, without paying again</span></li>
+      <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Future collections:</b> added to your members area, without paying again</span></li>
       <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Every collection already released</span></li>
       <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Exclusive collections nobody else has (200+ artworks)</span></li>
       <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Art that never shows up on the site</span></li>
       <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Phone, laptop, iPad and ultrawide</span></li>
       <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Guide to change your wallpaper automatically</span></li>
     </ul>
-    <p class="c-ancora">Each new collection costs <b>$9.90</b>. With VIP access, you <b>never pay for another one</b>.</p>
-    <p class="c-cred so-credito">Regular price <s>$<span data-cr="total">45.80</span></s> <span class="menos">· for you, as a customer:</span></p>
+    <p class="c-ancora">Each new collection costs <b>$9.90</b>. With VIP Access, you <b>never pay for another one</b>.</p>
+    <p class="c-cred so-credito">In the members area <s>$<span data-cr="total">37.90</span></s> <span class="menos">· for you, on this page:</span></p>
     <p class="c-label">One-time payment</p>
     <p class="de" data-de hidden>Was <s>$<span data-precoantes></span></s></p>
     <div class="preco"><small>$</small><span data-preco>34.90</span></div>
@@ -435,11 +435,11 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
 
   <div class="como">
     <b>Do I need to buy this to get my collection?</b>
-    <span>No. Your collection is already paid for and sent to your email. The Archive is an extra, only for those who want it all.</span>
+    <span>No. Your collection is already paid for and sent to your email. VIP Access is an extra, only for those who want it all.</span>
   </div>
   <div class="como">
     <b>How can it be this cheap?</b>
-    <span>You are already a customer. We do not need to pay for ads to find you again, and that saving becomes your discount. This customer price is only valid on this page: after that the Archive goes back to its regular price and this offer will not come back.</span>
+    <span>You are already a customer. We do not need to pay for ads to find you again, and that saving becomes your discount. This customer price is only valid on this page: after that, VIP Access goes up to $<span data-cr="total">37.90</span> in the members area, and this offer will not come back.</span>
   </div>
   <p class="garantia">7-day guarantee. If you download it and it is not what you expected, just ask for a refund.</p>
 </main>

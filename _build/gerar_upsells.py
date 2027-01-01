@@ -38,12 +38,12 @@ VERSOES_DOWN = {
 
 # Upsell (Complete Archive + VIP): o que a pessoa comprou, quanto pagou, quanto paga agora e o link da etapa do Archive.
 VERSOES_UP = {
-    "essential":              {"comprou": "Essential Collection", "pagou": "9.90", "preco": "34.90", "total": "44.80", "kashpay": "https://checkout.kashpay.com.br/u/d3ef68dd5f9ebc79"},
-    "complete-offer":         {"comprou": "Complete Collection", "pagou": "14.90", "preco": "29.90", "total": "44.80", "kashpay": "https://checkout.kashpay.com.br/u/8a46e134384515b7"},
-    "complete":               {"comprou": "Complete Collection", "pagou": "19.90", "preco": "25.90", "total": "45.80", "kashpay": "https://checkout.kashpay.com.br/u/782a0c105804ba13"},
-    "movies":                 {"comprou": "VESPRO Movies™", "pagou": "9.90", "preco": "34.90", "total": "44.80", "kashpay": "https://checkout.kashpay.com.br/u/038e14956d005393"},
-    "movies-signature-offer": {"comprou": "VESPRO Movies™ + Signature Collection™", "pagou": "14.90", "preco": "29.90", "total": "44.80", "kashpay": "https://checkout.kashpay.com.br/u/1a1a61b6bbf4faf1"},
-    "movies-signature":       {"comprou": "VESPRO Movies™ + Signature Collection™", "pagou": "19.90", "preco": "25.90", "total": "45.80", "kashpay": "https://checkout.kashpay.com.br/u/590dd2d533ffd51f"},
+    "essential":              {"comprou": "Essential Collection", "pagou": "9.90", "preco": "34.90", "total": "37.90", "kashpay": "https://checkout.kashpay.com.br/u/d3ef68dd5f9ebc79"},
+    "complete-offer":         {"comprou": "Complete Collection", "pagou": "14.90", "preco": "29.90", "total": "37.90", "kashpay": "https://checkout.kashpay.com.br/u/8a46e134384515b7"},
+    "complete":               {"comprou": "Complete Collection", "pagou": "19.90", "preco": "25.90", "total": "37.90", "kashpay": "https://checkout.kashpay.com.br/u/782a0c105804ba13"},
+    "movies":                 {"comprou": "VESPRO Movies™", "pagou": "9.90", "preco": "34.90", "total": "37.90", "kashpay": "https://checkout.kashpay.com.br/u/038e14956d005393"},
+    "movies-signature-offer": {"comprou": "VESPRO Movies™ + Signature Collection™", "pagou": "14.90", "preco": "29.90", "total": "37.90", "kashpay": "https://checkout.kashpay.com.br/u/1a1a61b6bbf4faf1"},
+    "movies-signature":       {"comprou": "VESPRO Movies™ + Signature Collection™", "pagou": "19.90", "preco": "25.90", "total": "37.90", "kashpay": "https://checkout.kashpay.com.br/u/590dd2d533ffd51f"},
 }
 
 erros = []
@@ -205,36 +205,36 @@ def upsell():
     h = ler("acesso-total/index.html")
     pares = [
         ('<html lang="pt-BR">', '<html lang="en">'),
-        ("<title>Acervo Completo VESPRO™ | condição só desta página</title>", "<title>VESPRO™ Complete Archive | only on this page</title>"),
+        ("<title>Acesso VIP VESPRO™ | condição só desta página</title>", "<title>VESPRO™ VIP Access | only on this page</title>"),
         # o topo do Brasil mudou em dezembro/2026; aqui o texto segue o mesmo até o dono pedir a troca
         ('✓ Sua compra está sendo enviada.<br><b>Não saia antes de ler essa página:</b> temos algo pra você.',
-         '✓ Payment approved. Your <span data-cr="comprou">collection</span> has already been sent to your email.<br><b>Don&#39;t close this page yet:</b> this customer price is a one-time offer. If you leave, the Archive goes back to its regular price and this offer will not come back.'),
+         '✓ Payment approved. Your <span data-cr="comprou">collection</span> has already been sent to your email.<br><b>Don&#39;t close this page yet:</b> this customer price is a one-time offer. If you leave, VIP Access goes up to $<span data-cr="total">37.90</span> and this offer will not come back.'),
         ('<h1>Sua compra está <span class="serif">confirmada</span> ✓</h1>', '<h1>Your purchase is <span class="serif">confirmed</span> ✓</h1>'),
         ("Você não precisa fazer mais nada: a sua coleção já está a caminho do seu e-mail. Se você comprou, é porque confiou na VESPRO™ e curtiu as artes. Isso significa muito pra gente.",
          "You do not need to do anything else: your collection is already on its way to your email. If you bought, it is because you trusted VESPRO™ and loved the art. That means a lot to us."),
         ("<b>+ de 1.000 clientes</b> já compraram com a gente, e você já faz parte dessa comunidade. Seja bem-vindo!",
          "<b>500+ customers</b> have already bought from us, and now you are part of this community. Welcome!"),
-        ('src="../assets/acervo/capa-720.webp?v=lg2" alt="Acervo Completo VESPRO"', 'src="../assets/acervo/capa-en-720.webp?v=lg2" alt="VESPRO Complete Archive"'),
+        ('src="../assets/acervo/capa-vip-720.webp" alt="Acesso VIP VESPRO"', 'src="../assets/acervo/capa-vip-en-720.webp" alt="VESPRO VIP Access"'),
         ('<p class="convite">Um convite só para clientes · opcional</p>', '<p class="convite">An invitation for customers only · optional</p>'),
         ('<h2 class="gancho">Quer ter <span class="serif">todas</span> as coleções da VESPRO™?</h2>',
          '<h2 class="gancho">Want <span class="serif">every</span> VESPRO™ collection?</h2>'),
-        ('Com o Acervo Completo você leva <b>todas as coleções da VESPRO™</b>, as exclusivas que ninguém mais tem e <b>acesso VIP a todas as que ainda vão sair</b>. Como você acabou de comprar, paga preço de cliente.',
-         'With the Complete Archive you get <b>every VESPRO™ collection</b>, the exclusives nobody else has and <b>VIP access to every collection still to come</b>. Since you just bought, you get the customer price.'),
+        ('Com o Acesso VIP você leva <b>todas as coleções da VESPRO™</b>, as exclusivas que ninguém mais tem e <b>todas as que ainda vão sair</b>. Como você acabou de comprar, paga preço de cliente.',
+         'With VIP Access you get <b>every VESPRO™ collection</b>, the exclusives nobody else has and <b>every collection still to come</b>. Since you just bought, you get the customer price.'),
         ('aria-label="Preço de cliente"', 'aria-label="Customer price"'),
-        ('<span>Acervo Completo</span><span><s>R$ <span data-cr="total">39,80</span></s></span>', '<span>Complete Archive</span><span><s>$<span data-cr="total">45.80</span></s></span>'),
-        ('<span>Preço de cliente</span><span>R$ <span data-cr="preco">17,90</span></span>', '<span>Customer price</span><span>$<span data-cr="preco">25.90</span></span>'),
+        ('<span>Na área de membros</span><span><s>R$ <span data-cr="total">37,90</span></s></span>', '<span>In the members area</span><span><s>$<span data-cr="total">37.90</span></s></span>'),
+        ('<span>Só nesta página</span><span>R$ <span data-cr="preco">17,90</span></span>', '<span>Only on this page</span><span>$<span data-cr="preco">25.90</span></span>'),
         ('Pagamento único e separado. A sua <b data-cr="comprou">Coleção Completa</b> já está paga e garantida, aceitando ou não.',
          'One-time, separate payment. Your <b data-cr="comprou">Complete Collection</b> is already paid for and yours, whether you accept or not.'),
         ('Você levou uma coleção. Por <b>R$ <span data-preco>32,90</span></b>, fica com <b>todas</b>: as que já saíram, as próximas e as artes que nem aparecem no site.',
          'You got one collection. For <b>$<span data-preco>34.90</span></b>, you get <b>all of them</b>: the ones already out, the next ones and the art that never even shows up on the site.'),
         ('<p class="vip-selo">Acesso VIP</p>', '<p class="vip-selo">VIP Access</p>'),
-        ("<li><b>Todas as coleções que já saíram</b>, numa pasta só.</li>", "<li><b>Every collection already released</b>, in one place.</li>"),
+        ("<li><b>Todas as coleções que já saíram</b>, reunidas na sua área de membros.</li>", "<li><b>Every collection already released</b>, together in your members area.</li>"),
         ("<li><b>Coleções que ninguém mais tem:</b> 200+ artes que não são vendidas no site nem em lugar nenhum.</li>",
          "<li><b>Collections nobody else has:</b> 200+ artworks that are not sold on the site or anywhere else.</li>"),
-        ("<li><b>Todas as próximas coleções</b> entram na sua pasta quando saírem, sem pagar nada a mais. Você recebe antes de todo mundo.</li>",
+        ("<li><b>Todas as próximas coleções</b> entram na sua área quando saírem, sem pagar nada a mais. Você recebe antes de todo mundo.</li>",
          "<li><b>Every upcoming collection</b> lands in your members area when it comes out, at no extra cost. You get it before anyone else.</li>"),
         # coleção nova de 05/01/2027 e VESPRO Digital Club (20/12/2026)
-        ("<li data-nova><b>Coleção nova em 05/01:</b> entra na sua pasta assim que sair.</li>",
+        ("<li data-nova><b>Coleção nova em 05/01:</b> entra na sua área assim que sair.</li>",
          "<li data-nova><b>New collection on January 5:</b> added to your members area as soon as it drops.</li>"),
         ("<li><b>VESPRO Digital Club:</b> a nossa comunidade exclusiva, que está abrindo agora.</li>",
          "<li><b>VESPRO Digital Club:</b> our exclusive community, opening now.</li>"),
@@ -248,18 +248,18 @@ def upsell():
          "/* New collection: on its release day (January 5, 2027) the notice disappears by itself and only the Club stays */"),
         ('SIM, QUERO TODAS AS COLEÇÕES <span style="white-space:nowrap">POR R$ <span data-preco>17,90</span></span>',
          'YES, I WANT EVERY COLLECTION <span style="white-space:nowrap">FOR $<span data-preco>25.90</span></span>'),
-        ('aria-label="Algumas artes do Acervo Completo"', 'aria-label="Some artworks from the Complete Archive"'),
+        ('aria-label="Algumas artes do Acesso VIP"', 'aria-label="Some artworks from VIP Access"'),
         ("Uma amostra. O resto você só vê lá dentro.", "Just a sample. The rest you only see inside."),
         ('<p class="m">Olha a diferença:</p>', '<p class="m">See the difference:</p>'),
-        ('<tr><th></th><th>Comprou a Essencial</th><th>Comprou a Completa</th><th class="voce">Você, com o Acervo Completo</th></tr>',
-         '<tr><th></th><th>Bought the Essential</th><th>Bought the Complete</th><th class="voce">You, with the Complete Archive</th></tr>'),
+        ('<tr><th></th><th>Comprou a Essencial</th><th>Comprou a Completa</th><th class="voce">Você, com o Acesso VIP</th></tr>',
+         '<tr><th></th><th>Bought the Essential</th><th>Bought the Complete</th><th class="voce">You, with VIP Access</th></tr>'),
         ('<tr><td>Wallpapers</td><td>75+</td><td>150+</td><td class="voce">a sua coleção + 200+ exclusivos</td></tr>',
          '<tr><td>Wallpapers</td><td>75+</td><td>150+</td><td class="voce">your collection + 200+ exclusives</td></tr>'),
         ('<tr><td>Coleções que já saíram</td><td class="nao">só a escolhida</td><td class="nao">só a escolhida</td><td class="voce">todas</td></tr>',
          '<tr><td>Collections already released</td><td class="nao">only the one you chose</td><td class="nao">only the one you chose</td><td class="voce">all of them</td></tr>'),
         ('<tr><td>Coleções exclusivas (ninguém mais tem)</td>', '<tr><td>Exclusive collections (nobody else has them)</td>'),
-        ('<tr><td>Acesso VIP às próximas coleções</td><td class="nao">paga de novo</td><td class="nao">paga de novo</td><td class="voce">entram na sua pasta, de graça</td></tr>',
-         '<tr><td>VIP access to upcoming collections</td><td class="nao">pay again</td><td class="nao">pay again</td><td class="voce">added to your members area, free</td></tr>'),
+        ('<tr><td>Próximas coleções</td><td class="nao">paga de novo</td><td class="nao">paga de novo</td><td class="voce">entram na sua área, de graça</td></tr>',
+         '<tr><td>Upcoming collections</td><td class="nao">pay again</td><td class="nao">pay again</td><td class="voce">added to your members area, free</td></tr>'),
         ('<p class="punch">Paga uma vez, <em>quase nada</em>, e nunca mais compra coleção nenhuma.</p>',
          '<p class="punch">Pay once, <em>almost nothing</em>, and never buy another collection again.</p>'),
         ('<h2>Na tela de quem <span class="serif">já tem</span></h2>', '<h2>On the screens of people <span class="serif">who have it</span></h2>'),
@@ -268,21 +268,21 @@ def upsell():
         ('alt="Cliente com o wallpaper do gato em dois monitores"', 'alt="Customer with the cat wallpaper on two monitors"'),
         ('alt="Cliente com wallpaper VESPRO no setup de dois monitores"', 'alt="Customer with a VESPRO wallpaper on a two monitor setup"'),
         ('<span class="selo">Só nesta página</span>', '<span class="selo">Only on this page</span>'),
-        ('<h3 class="c-nome">Acervo Completo</h3>', '<h3 class="c-nome">Complete Archive</h3>'),
-        ('<p class="c-sub">Todas as coleções, as exclusivas e acesso VIP a tudo que ainda vai sair.</p>',
-         '<p class="c-sub">Every collection, the exclusives and VIP access to everything still to come.</p>'),
+        ('<h3 class="c-nome">Acesso VIP</h3>', '<h3 class="c-nome">VIP Access</h3>'),
+        ('<p class="c-sub">O Acervo Completo da VESPRO™: todas as coleções, as exclusivas e tudo que ainda vai sair.</p>',
+         '<p class="c-sub">The VESPRO™ Complete Archive: every collection, the exclusives and everything still to come.</p>'),
         ("<b>Tudo da VESPRO™, para sempre</b>Você fica com a sua coleção, com todas as outras que já saíram, com as exclusivas e com cada coleção nova que sair daqui pra frente.",
          "<b>All of VESPRO™, forever</b>You keep your collection, every other one already released, the exclusives and each new collection that comes out from now on."),
-        ("<span><b>Acesso VIP:</b> todas as coleções futuras, sem pagar de novo</span>", "<span><b>VIP Access:</b> every future collection, without paying again</span>"),
+        ("<span><b>Coleções futuras:</b> entram na sua área, sem pagar de novo</span>", "<span><b>Future collections:</b> added to your members area, without paying again</span>"),
         ("<span>Todas as coleções que já saíram</span>", "<span>Every collection already released</span>"),
         ("<span>Coleções exclusivas que ninguém mais tem (200+ artes)</span>", "<span>Exclusive collections nobody else has (200+ artworks)</span>"),
         ("<span>Artes que não aparecem no site</span>", "<span>Art that never shows up on the site</span>"),
         ("<span>Celular, notebook, iPad e ultrawide</span>", "<span>Phone, laptop, iPad and ultrawide</span>"),
         ("<span>Guia para trocar o wallpaper automaticamente</span>", "<span>Guide to change your wallpaper automatically</span>"),
-        ('<p class="c-cred so-credito">Preço normal <s>R$ <span data-cr="total">39,80</span></s> <span class="menos">· para você, que já é cliente:</span></p>',
-         '<p class="c-cred so-credito">Regular price <s>$<span data-cr="total">45.80</span></s> <span class="menos">· for you, as a customer:</span></p>'),
-        ('<p class="c-ancora">Cada coleção nova custa <b>R$ 12,90</b> no site. Com o acesso VIP, você <b>não paga mais nenhuma</b>.</p>',
-         '<p class="c-ancora">Each new collection costs <b>$9.90</b>. With VIP access, you <b>never pay for another one</b>.</p>'),
+        ('<p class="c-cred so-credito">Na área de membros <s>R$ <span data-cr="total">37,90</span></s> <span class="menos">· para você, nesta página:</span></p>',
+         '<p class="c-cred so-credito">In the members area <s>$<span data-cr="total">37.90</span></s> <span class="menos">· for you, on this page:</span></p>'),
+        ('<p class="c-ancora">Cada coleção nova custa <b>R$ 12,90</b> no site. Com o Acesso VIP, você <b>não paga mais nenhuma</b>.</p>',
+         '<p class="c-ancora">Each new collection costs <b>$9.90</b>. With VIP Access, you <b>never pay for another one</b>.</p>'),
         ('<p class="c-label">Pagamento único</p>', '<p class="c-label">One-time payment</p>'),
         ('<p class="de" data-de hidden>De <s>R$ <span data-precoantes></span></s></p>', '<p class="de" data-de hidden>Was <s>$<span data-precoantes></span></s></p>'),
         ('<div class="preco"><small>R$</small><span data-preco>32,90</span></div>', '<div class="preco"><small>$</small><span data-preco>34.90</span></div>'),
@@ -296,11 +296,11 @@ def upsell():
         ('<p class="risco"><b>Risco zero:</b> 7 dias de garantia. Não gostou, devolvemos tudo.</p>',
          '<p class="risco"><b>Zero risk:</b> 7-day guarantee. Not for you? We refund everything.</p>'),
         ("<b>Preciso comprar isso para receber a minha coleção?</b>", "<b>Do I need to buy this to get my collection?</b>"),
-        ("<span>Não. A sua coleção já foi paga e enviada para o seu e-mail. O Acervo é um extra, só para quem quiser ter tudo.</span>",
-         "<span>No. Your collection is already paid for and sent to your email. The Archive is an extra, only for those who want it all.</span>"),
+        ("<span>Não. A sua coleção já foi paga e enviada para o seu e-mail. O Acesso VIP é um extra, só para quem quiser ter tudo.</span>",
+         "<span>No. Your collection is already paid for and sent to your email. VIP Access is an extra, only for those who want it all.</span>"),
         ("<b>Como dá pra ser tão barato?</b>", "<b>How can it be this cheap?</b>"),
-        ("<span>Você já é cliente. A gente não precisa pagar anúncio pra te achar de novo, e essa economia vira desconto pra você. Esse preço de cliente vale só nesta página: depois o Acervo volta ao preço normal e esta condição não volta mais.</span>",
-         "<span>You are already a customer. We do not need to pay for ads to find you again, and that saving becomes your discount. This customer price is only valid on this page: after that the Archive goes back to its regular price and this offer will not come back.</span>"),
+        ("<span>Você já é cliente. A gente não precisa pagar anúncio pra te achar de novo, e essa economia vira desconto pra você. Esse preço de cliente vale só nesta página: depois o Acesso VIP vai para R$ <span data-cr=\"total\">37,90</span> na área de membros, e esta condição não volta mais.</span>",
+         "<span>You are already a customer. We do not need to pay for ads to find you again, and that saving becomes your discount. This customer price is only valid on this page: after that, VIP Access goes up to $<span data-cr=\"total\">37.90</span> in the members area, and this offer will not come back.</span>"),
         ('<p class="garantia">7 dias de garantia. Se baixar e sentir que não era o que imaginava, é só pedir o reembolso.</p>',
          '<p class="garantia">7-day guarantee. If you download it and it is not what you expected, just ask for a refund.</p>'),
         ("<footer>VESPRO™ · todos os direitos reservados</footer>", "<footer>VESPRO™ · all rights reserved</footer>"),
@@ -313,7 +313,7 @@ def upsell():
         h = troca(h, a, b)
 
     h = re.sub(r"window\.UPSELL = \{.*?\n\};", "window.UPSELL = {\n"
-               '  preco: "34.90",                 // Complete Archive price when there is no version\n'
+               '  preco: "34.90",                 // VIP Access price when there is no version\n'
                '  precoAntes: "",                 // crossed-out price: leave empty\n'
                '  membros: "' + MEMBROS + '",   // where the buttons go if there is no KashPay link\n'
                '  metaPixelId: "' + PIXEL + '",\n'
@@ -321,7 +321,7 @@ def upsell():
     h = re.sub(r"/\* ===== VERSÕES COM DESCONTO.*?\*/\nwindow\.VERSOES = \{.*?\n\};",
                "/* ===== ONE VERSION PER KASHPAY FUNNEL (purchase becomes a discount) =====\n"
                "   Page: /complete-archive/<version>/ = \"URL da página externa\" of the Archive step of each funnel.\n"
-               "   pagou = what they paid; preco = what they pay now; total = pagou + preco;\n"
+               "   pagou = what they paid; preco = what they pay now; total = VIP Access price in the members area (acervo.preco in members/config.js);\n"
                "   kashpay = the step link (Upsells > funnel > Archive step > \"Código dos botões\"). */\n"
                "window.VERSOES = " + json.dumps(VERSOES_UP, indent=2, ensure_ascii=False) + ";", h, count=1, flags=re.S)
     h = troca(h, "var m = location.pathname.match(/\\/acesso-total\\/([a-z-]+)\\/?/)", "var m = location.pathname.match(/\\/complete-archive\\/([a-z-]+)\\/?/)")
