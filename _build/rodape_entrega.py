@@ -7,11 +7,13 @@ Pode rodar quantas vezes quiser: nunca duplica.
 - Cria /privacy/, /terms/ e /contact/ e liga os três links do rodapé das páginas dos EUA.
 - Põe o bloco com o vídeo da área de membros em dois lugares, cada um com o vídeo do que a pessoa compra ali:
   página principal (Essential e Complete) e páginas collections/ (downsell com as 200 exclusivas).
-- As páginas dos outros países nascem da página dos EUA: nelas o rodapé volta para "#" e o bloco sai,
-  porque lá essas páginas e o vídeo ainda não existem na língua do país.
-Vídeos com legenda enquanto não há voz. Com a voz pronta: trocar o arquivo em TIPOS e tirar o "muted" do bloco.
+- As páginas dos outros países nascem da página dos EUA: nelas o rodapé volta para "#" (lá essas páginas não existem)
+  e o bloco entra com o texto na língua do país (TEXTOS). O vídeo é o mesmo, em inglês, por decisão do dono (02/01/2027).
+- As páginas "-mp" (Mundpay) têm gerador próprio e ficam de fora.
+Vídeos sem legenda e sem som enquanto não há voz. Com a voz pronta: trocar o arquivo em TIPOS e tirar o "muted" do bloco.
 """
 import os, re
+from collections import Counter
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAISES = ('ae', 'de', 'es', 'fr', 'it', 'uk')
 EMAIL, MEMBROS, INSTA = 'support@vesprowallpapers.com', 'https://members.vesprowallpapers.com/', 'https://www.instagram.com/vesprowallpapers.co/'
@@ -147,7 +149,7 @@ BLOCO = '''{INI}
 {LI}
 </ol>
 </div>
-<p class="rn">Your collection stays in your members area, so you can come back and download it again.</p>
+<p class="rn">{FICA}</p>
 <script>
 (function(){
   var s=document.getElementById('como-recebe'),v=s.querySelector('video'),bs=[].slice.call(s.querySelectorAll('[data-t]'));
@@ -172,11 +174,67 @@ BLOCO = '''{INI}
 </section>
 ''' + FIM + '\n\n  '
 
-def bloco(sobe, tipo):
-    T = TIPOS[tipo]
-    li = '\n'.join(f'<li><button type="button" data-t="{t}"' + (' aria-current="step"' if i == 0 else '') + f'><i>{i+1}</i><span><b>{a}</b><small>{b}</small></span></button></li>' for i, (t, a, b) in enumerate(T['passos']))
+FICA = 'Your collection stays in your members area, so you can come back and download it again.'
+SANS = 'class="font-serif italic font-normal"'
+# texto de cada língua: título, frase, descrição do vídeo e os 4 passos (os tempos são os do vídeo)
+TEXTOS = {
+ 'de': dict(fica='Deine Kollektion bleibt in deinem Mitgliederbereich. Du kannst also zurückkommen und sie noch einmal herunterladen.',
+  principal=(f'Ein Blick in deinen <span {SANS}>Mitgliederbereich</span>', 'Er öffnet sich direkt nach der Zahlung. Das Video zeigt die Complete Collection.',
+   'Video vom Mitgliederbereich: anmelden, die Kollektion öffnen, ein Gemälde herunterladen und als Hintergrund einstellen',
+   [('Melde dich mit deiner E-Mail an', 'Geh auf members.vesprowallpapers.com und nutze die E-Mail aus deinem Kauf. Ohne Passwort.'),
+    ('Öffne deine Kollektion', 'Die Gemälde öffnen sich direkt dort, in deinem Mitgliederbereich.'),
+    ('Wähle deinen Bildschirm', 'Handy und Laptop in beiden Kollektionen. iPad und Ultrawide kommen mit der Complete.'),
+    ('Aussuchen und herunterladen', 'Sieh dir das Gemälde groß an, tippe auf Herunterladen und mach es zu deinem Wallpaper.')]),
+  exclusivas=('So bekommst du <span class="serif">die 200 Exklusiven</span>', 'Sie öffnen sich direkt nach der Zahlung in deinem Mitgliederbereich. Hier siehst du den ganzen Weg, von der Anmeldung bis zu deinem neuen Wallpaper.',
+   'Video vom Mitgliederbereich: anmelden, die exklusiven Gemälde öffnen, eins herunterladen und als Hintergrund einstellen',
+   [None, ('Öffne die Exclusive Expansion', 'Die 200+ Exklusiven öffnen sich direkt dort, in deinem Mitgliederbereich.'),
+    ('Wähle deinen Bildschirm', '99 Wallpaper fürs Handy, 153 für Laptop und Desktop, 50 fürs iPad und 50 für Ultrawide. Die Golden Collection ist auch dabei.'), None])),
+ 'fr': dict(fica='Votre collection reste dans votre espace membres, vous pouvez donc revenir et la télécharger à nouveau.',
+  principal=(f'L’intérieur de votre <span {SANS}>espace membres</span>', 'Il s’ouvre juste après le paiement. La vidéo montre la Complete Collection.',
+   'Vidéo de l’espace membres : se connecter, ouvrir la collection, télécharger une peinture et la mettre en fond d’écran',
+   [('Connectez-vous avec votre e-mail', 'Allez sur members.vesprowallpapers.com et utilisez l’e-mail de votre achat. Sans mot de passe.'),
+    ('Ouvrez votre collection', 'Les peintures s’ouvrent directement là, dans votre espace membres.'),
+    ('Choisissez votre écran', 'Smartphone et ordinateur portable dans les deux collections. iPad et ultrawide avec la Complete.'),
+    ('Choisissez et téléchargez', 'Voyez la peinture en grand, touchez Télécharger et faites-en votre fond d’écran.')]),
+  exclusivas=('Comment vous recevez <span class="serif">les 200 exclusivités</span>', 'Elles s’ouvrent dans votre espace membres juste après le paiement. Voici tout le chemin, de la connexion à votre nouveau fond d’écran.',
+   'Vidéo de l’espace membres : se connecter, ouvrir les peintures exclusives, en télécharger une et la mettre en fond d’écran',
+   [None, ('Ouvrez l’Exclusive Expansion', 'Les plus de 200 exclusivités s’ouvrent directement là, dans votre espace membres.'),
+    ('Choisissez votre écran', '99 fonds d’écran pour smartphone, 153 pour ordinateur, 50 pour iPad et 50 pour ultrawide. La Golden Collection est dedans aussi.'), None])),
+ 'it': dict(fica='La tua collezione resta nella tua area membri, così puoi tornare e scaricarla di nuovo.',
+  principal=(f'Dentro la tua <span {SANS}>area membri</span>', 'Si apre subito dopo il pagamento. Il video mostra la Complete Collection.',
+   'Video dell’area membri: accedere, aprire la collezione, scaricare un dipinto e impostarlo come sfondo',
+   [('Entra con la tua email', 'Vai su members.vesprowallpapers.com e usa l’email dell’acquisto. Senza password.'),
+    ('Apri la tua collezione', 'I dipinti si aprono proprio lì, dentro la tua area membri.'),
+    ('Scegli il tuo schermo', 'Smartphone e portatile in entrambe le collezioni. iPad e ultrawide sono nella Complete.'),
+    ('Scegli e scarica', 'Guarda il dipinto in grande, tocca Scarica e fanne il tuo sfondo.')]),
+  exclusivas=('Come ricevi <span class="serif">le 200 esclusive</span>', 'Si aprono nella tua area membri subito dopo il pagamento. Ecco tutto il percorso, dall’accesso al tuo nuovo sfondo.',
+   'Video dell’area membri: accedere, aprire i dipinti esclusivi, scaricarne uno e impostarlo come sfondo',
+   [None, ('Apri la Exclusive Expansion', 'Le oltre 200 esclusive si aprono proprio lì, dentro la tua area membri.'),
+    ('Scegli il tuo schermo', '99 sfondi per smartphone, 153 per computer, 50 per iPad e 50 per ultrawide. C’è anche la Golden Collection.'), None])),
+ 'es': dict(fica='Tu colección se queda en tu área de miembros, así que puedes volver y descargarla otra vez.',
+  principal=(f'Tu <span {SANS}>área de miembros</span> por dentro', 'Se abre justo después del pago. El vídeo muestra la Complete Collection.',
+   'Vídeo del área de miembros: entrar, abrir la colección, descargar una pintura y ponerla de fondo de pantalla',
+   [('Entra con tu correo', 'Ve a members.vesprowallpapers.com y usa el correo de tu compra. Sin contraseña.'),
+    ('Abre tu colección', 'Las pinturas se abren ahí mismo, dentro de tu área de miembros.'),
+    ('Elige tu pantalla', 'Móvil y portátil en las dos colecciones. iPad y ultrawide vienen con la Complete.'),
+    ('Elige una y descárgala', 'Mira la pintura en grande, toca Descargar y ponla de fondo de pantalla.')]),
+  exclusivas=('Cómo recibes <span class="serif">las 200 exclusivas</span>', 'Se abren en tu área de miembros justo después del pago. Aquí tienes todo el camino, desde que entras hasta tu nuevo fondo de pantalla.',
+   'Vídeo del área de miembros: entrar, abrir las pinturas exclusivas, descargar una y ponerla de fondo de pantalla',
+   [None, ('Abre la Exclusive Expansion', 'Las más de 200 exclusivas se abren ahí mismo, dentro de tu área de miembros.'),
+    ('Elige tu pantalla', '99 fondos de pantalla para móvil, 153 para ordenador, 50 para iPad y 50 para ultrawide. La Golden Collection también está dentro.'), None])),
+}
+
+# "e-mail" não quebra no hífen (em francês o título do passo 1 ficava "e-" numa linha e "mail" na outra)
+def junto(t): return re.sub(r'\be-mail\b', lambda m: '<span style="white-space:nowrap">' + m.group(0) + '</span>', t, flags=re.I)
+
+def bloco(sobe, tipo, lingua='en'):
+    T = dict(TIPOS[tipo]); fica = FICA
+    if lingua in TEXTOS:
+        L = TEXTOS[lingua]; fica = L['fica']; T['titulo'], T['sub'], T['rotulo'], ps = L[tipo]
+        T['passos'] = [(t, *(p or L['principal'][3][i])) for i, ((t, _, _), p) in enumerate(zip(TIPOS[tipo]['passos'], ps))]
+    li = '\n'.join(f'<li><button type="button" data-t="{t}"' + (' aria-current="step"' if i == 0 else '') + f'><i>{i+1}</i><span><b>{junto(a)}</b><small>{junto(b)}</small></span></button></li>' for i, (t, a, b) in enumerate(T['passos']))
     h = BLOCO
-    for k, v in dict(INI=T['ini'], CLASSE=T['classe'], CSS=T['css'], H2=T['h2'], TITULO=T['titulo'], SUB=T['sub'], POSTER=T['poster'], VIDEO=T['video'], ROTULO=T['rotulo'], A=sobe, LI=li).items(): h = h.replace('{' + k + '}', v)
+    for k, v in dict(INI=T['ini'], CLASSE=T['classe'], CSS=T['css'], H2=T['h2'], TITULO=T['titulo'], SUB=T['sub'], POSTER=T['poster'], VIDEO=T['video'], ROTULO=T['rotulo'], FICA=fica, A=sobe, LI=li).items(): h = h.replace('{' + k + '}', v)
     return h
 
 NOMES = {'Privacy': '/privacy/', 'Terms': '/terms/', 'Contact': '/contact/'}
@@ -200,10 +258,17 @@ if __name__ == '__main__':
         if rel == '.': dirs[:] = [d for d in dirs if d in PAISES + ('movies', 'collections', 'complete-archive')]
         if 'index.html' not in arqs: continue
         p = os.path.join(pasta, 'index.html'); a = h = le(p)
+        if rel.endswith('-mp'): continue
         h = re.sub(BLOCO_RE, '', h, flags=re.S)
         if topo in PAISES:
             for u in NOMES.values(): h = h.replace(f'href="{u}"', 'href="#"')
             h = re.sub(r'(<footer>VESPRO™ · [^<]*)<br><span style="display:inline-flex.*?</span></footer>', r'\1</footer>', h, flags=re.S)
+            # quantos "../" a página usa para achar assets/ (a página B da Itália usa "/assets/")
+            sobe = Counter(re.findall(r'(?:src|href)="((?:\.\./)*|/)assets/', h)).most_common(1)[0][0]
+            if CAMPO_PRINCIPAL in h and '/movies' not in rel: h = h.replace(CAMPO_PRINCIPAL, bloco(sobe, 'principal', topo).rstrip() + '\n' + CAMPO_PRINCIPAL, 1); blocos += 1
+            elif '/collections' in rel:
+                if h.count(CAMPO) != 1: raise SystemExit(f'{rel}: não achei o lugar do bloco')
+                h = h.replace(CAMPO, bloco(sobe, 'exclusivas', topo) + CAMPO); blocos += 1
             paises += grava(p, h, a); continue
         for n, u in NOMES.items(): h = re.sub(r'<a href="#"([^>]*)>' + n + '</a>', rf'<a href="{u}"\1>{n}</a>', h)
         h = h.replace(RODAPE_VELHO, RODAPE_NOVO)
@@ -215,4 +280,4 @@ if __name__ == '__main__':
             h = h.replace(CAMPO_PRINCIPAL, bloco('', 'principal').rstrip() + '\n' + CAMPO_PRINCIPAL); blocos += 1
         if not all(f'href="{u}"' in h for u in NOMES.values()): raise SystemExit(f'{rel}: rodapé sem os três links')
         us += grava(p, h, a)
-    print(f'páginas dos EUA mudadas: {us} | com o bloco do vídeo: {blocos} | páginas de países limpas: {paises}')
+    print(f'páginas dos EUA mudadas: {us} | com o bloco do vídeo: {blocos} | páginas de países mudadas: {paises}')
