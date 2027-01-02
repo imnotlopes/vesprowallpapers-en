@@ -61,6 +61,39 @@ def limpa(h, pasta):
     return h
 
 
+# Primeiro script da página, antes do pixel, do Clarity e do Trackify: no endereço só ficam os parâmetros de campanha.
+# A lista é a mesma que o link.js da Mundpay lê (conferida em 02/01/2027), mais "de", que escolhe a versão da página.
+# Se a Mundpay mudar o link.js, conferir a lista de novo.
+LIMPA_ENDERECO = """<script>
+/* Only campaign parameters stay in the address, before any analytics script reads it. */
+(function(){
+  try{
+    var u=new URL(location.href), tirou=false, ok=/^(utm_\\w+|gclid|gbraid|wbraid|fbclid|msclkid|ttclid|twclid|yclid|ref|referrer|campaign_id|adset_id|ad_id|source|src|clickid|mund_lang|currency|de)$/i;
+    Array.from(u.searchParams.keys()).forEach(function(k){ if(!ok.test(k)){ u.searchParams.delete(k); tirou=true; } });
+    if(!/^(#[\\w-]*)?$/.test(u.hash)){ u.hash=""; tirou=true; }
+    if(tirou) history.replaceState(history.state,"",u.pathname+u.search+u.hash);
+  }catch(e){}
+})();
+</script>
+"""
+
+
+def da_versao(pagina, pasta, v, d):
+    """O HTML já sai com os valores da versão: quem lê a página sem rodar o script (a análise da Mundpay, por exemplo) vê os preços certos."""
+    h = re.sub(r"(<span data-preco>)[\d.]+(</span>)", lambda m: m.group(1) + d["preco"] + m.group(2), pagina)
+    for campo in ("comprou", "pagou", "preco", "total"):
+        if campo in d:
+            h = re.sub(r'(data-cr="%s">)[^<]*(<)' % campo, lambda m: m.group(1) + d[campo] + m.group(2), h)
+    h, n = re.subn(r'(window\.UPSELL = \{\n\s*preco: ")[\d.]+(")', lambda m: m.group(1) + d["preco"] + m.group(2), h)
+    # fora da tabela de versões, nenhum preço de outra versão pode sobrar
+    fora = re.sub(r"window\.VERSOES = \{.*?\n\};", "", h, flags=re.S)
+    outros = {"34.90", "29.90", "25.90", "19.90", "16.90", "14.90"} - {d["preco"]}
+    sobra = [x for x in sorted(outros) if x in fora]
+    if n != 1 or sobra:
+        sys.exit("PAREI em %s/%s: preço de outra versão no HTML %s" % (pasta, v, sobra))
+    return h
+
+
 def gerar(pasta, dados, eventos):
     h = io.open(os.path.join(RAIZ, pasta, "index.html"), encoding="utf-8").read()
     h = limpa(h, pasta)
@@ -103,14 +136,17 @@ def gerar(pasta, dados, eventos):
     sobra = [s for s in ("kashpay", "acceptUpsell", "declineUpsell") if s in h.lower() or s in h]
     if sobra or 'id="quero" href' not in h or 'id="recusar" href' not in h:
         sys.exit("PAREI em %s: sobras %s" % (pasta, sobra))
+    h, n = re.subn(r"<!-- =+ CONFIGURA.*?-->\n", lambda m: LIMPA_ENDERECO, h, count=1, flags=re.S)
+    if n != 1 or h.index("<script") != h.index(LIMPA_ENDERECO):
+        sys.exit("PAREI em %s: a limpeza do endereço precisa ser o primeiro script" % pasta)
     pagina = re.sub(r"(?<![./\w])\.\./", "../../", h)
     sobra = [x for x in ("Movies", "films", "polo-nuvem", "relogio-9-5", "no-risk", "3-monitores", "cliente-gato", "neve.js", "49.60", "600 oil") if x in pagina]
     arq = [x for x in re.findall(r"\.\./\.\./(assets/[\w./-]+)", pagina) if not os.path.exists(os.path.join(RAIZ, x))]
     if sobra or arq:
         sys.exit("PAREI em %s: sobras %s, arquivos que não existem %s" % (pasta, sobra, arq))
-    for v in dados:
+    for v, d in dados.items():
         os.makedirs(os.path.join(RAIZ, pasta, v), exist_ok=True)
-        io.open(os.path.join(RAIZ, pasta, v, "index.html"), "w", encoding="utf-8", newline="\n").write(pagina)
+        io.open(os.path.join(RAIZ, pasta, v, "index.html"), "w", encoding="utf-8", newline="\n").write(da_versao(pagina, pasta, v, d))
     print(pasta, "ok:", ", ".join(dados))
 
 

@@ -11,8 +11,17 @@
 <link rel="preload" href="../../assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#060a10">
 
-<!-- ===================== CONFIGURAÇÃO =====================
-     Preço e links desta página. Só mexa aqui. -->
+<script>
+/* Only campaign parameters stay in the address, before any analytics script reads it. */
+(function(){
+  try{
+    var u=new URL(location.href), tirou=false, ok=/^(utm_\w+|gclid|gbraid|wbraid|fbclid|msclkid|ttclid|twclid|yclid|ref|referrer|campaign_id|adset_id|ad_id|source|src|clickid|mund_lang|currency|de)$/i;
+    Array.from(u.searchParams.keys()).forEach(function(k){ if(!ok.test(k)){ u.searchParams.delete(k); tirou=true; } });
+    if(!/^(#[\w-]*)?$/.test(u.hash)){ u.hash=""; tirou=true; }
+    if(tirou) history.replaceState(history.state,"",u.pathname+u.search+u.hash);
+  }catch(e){}
+})();
+</script>
 <script>
 window.UPSELL = {
   preco: "34.90",                 // VIP Access price when there is no version
@@ -292,7 +301,7 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
 </head>
 <body>
 
-<div class="topbar">✓ Payment approved. Your <span data-cr="comprou">collection</span> has already been sent to your email.<br><b>Don&#39;t close this page yet:</b> this customer price is a one-time offer. If you leave, VIP Access goes up to US$<span data-cr="total">37.90</span> and this offer will not come back. <span class="seta" aria-hidden="true">↓</span></div>
+<div class="topbar">✓ Payment approved. Your <span data-cr="comprou">Essential Collection</span> has already been sent to your email.<br><b>Don&#39;t close this page yet:</b> this customer price is a one-time offer. If you leave, VIP Access goes up to US$<span data-cr="total">37.90</span> and this offer will not come back. <span class="seta" aria-hidden="true">↓</span></div>
 
 <main class="wrap">
   <section class="hero topo">
@@ -310,8 +319,8 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
       <p class="lead so-credito">With VIP Access you get <b>every VESPRO™ collection</b>, the exclusives nobody else has and <b>every collection still to come</b>. Since you just bought, you get the customer price.</p>
       <div class="credito so-credito" aria-label="Customer price">
         <div class="cr-linha cr-cheio"><span>In the members area</span><span><s>US$<span data-cr="total">37.90</span></s></span></div>
-        <div class="cr-linha cr-total"><span>Only on this page</span><span>US$<span data-cr="preco">25.90</span></span></div>
-        <p class="cr-nota"><i aria-hidden="true">✓</i> One-time, separate payment. Your <b data-cr="comprou">Complete Collection</b> is already paid for and yours, whether you accept or not.</p>
+        <div class="cr-linha cr-total"><span>Only on this page</span><span>US$<span data-cr="preco">34.90</span></span></div>
+        <p class="cr-nota"><i aria-hidden="true">✓</i> One-time, separate payment. Your <b data-cr="comprou">Essential Collection</b> is already paid for and yours, whether you accept or not.</p>
       </div>
       <p class="lead so-normal">You got one collection. For <b>US$<span data-preco>34.90</span></b>, you get <b>all of them</b>: the ones already out, the next ones and the art that never even shows up on the site.</p>
       <div class="vip">
@@ -330,7 +339,7 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
         <p class="serif grita">Come on, you are not going to let this one slip away, are you?</p>
         <p>If you are a founder, or want to build good connections with ambitious young people and entrepreneurs, and even promote your own service with our approval, the Club is for you.</p>
       </div>
-      <a class="btn btn-topo so-credito" href="#oferta">YES, I WANT EVERY COLLECTION <span style="white-space:nowrap">FOR US$<span data-preco>25.90</span></span></a>
+      <a class="btn btn-topo so-credito" href="#oferta">YES, I WANT EVERY COLLECTION <span style="white-space:nowrap">FOR US$<span data-preco>34.90</span></span></a>
       <div class="mural" aria-label="Some artworks from VIP Access">
         <img src="../../assets/acervo/mp-exclusiva-1-400.webp?v=1" alt="" loading="lazy" width="400" height="225">
         <img src="../../assets/acervo/mp-exclusiva-2-400.webp?v=1" alt="" loading="lazy" width="400" height="225">

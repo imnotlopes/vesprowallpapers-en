@@ -11,11 +11,20 @@
 <link rel="preload" href="../../assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#060a10">
 
-<!-- ===================== CONFIGURAÇÃO =====================
-     Preço e links desta página. Só mexa aqui. -->
+<script>
+/* Only campaign parameters stay in the address, before any analytics script reads it. */
+(function(){
+  try{
+    var u=new URL(location.href), tirou=false, ok=/^(utm_\w+|gclid|gbraid|wbraid|fbclid|msclkid|ttclid|twclid|yclid|ref|referrer|campaign_id|adset_id|ad_id|source|src|clickid|mund_lang|currency|de)$/i;
+    Array.from(u.searchParams.keys()).forEach(function(k){ if(!ok.test(k)){ u.searchParams.delete(k); tirou=true; } });
+    if(!/^(#[\w-]*)?$/.test(u.hash)){ u.hash=""; tirou=true; }
+    if(tirou) history.replaceState(history.state,"",u.pathname+u.search+u.hash);
+  }catch(e){}
+})();
+</script>
 <script>
 window.UPSELL = {
-  preco: "34.90",                 // VIP Access price when there is no version
+  preco: "25.90",                 // VIP Access price when there is no version
   precoAntes: "",                 // crossed-out price: leave empty
   membros: "https://members.vesprowallpapers.com/",
   metaPixelId: "1665089428567245",
@@ -292,7 +301,7 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
 </head>
 <body>
 
-<div class="topbar">✓ Payment approved. Your <span data-cr="comprou">collection</span> has already been sent to your email.<br><b>Don&#39;t close this page yet:</b> this customer price is a one-time offer. If you leave, VIP Access goes up to US$<span data-cr="total">37.90</span> and this offer will not come back. <span class="seta" aria-hidden="true">↓</span></div>
+<div class="topbar">✓ Payment approved. Your <span data-cr="comprou">Complete Collection</span> has already been sent to your email.<br><b>Don&#39;t close this page yet:</b> this customer price is a one-time offer. If you leave, VIP Access goes up to US$<span data-cr="total">37.90</span> and this offer will not come back. <span class="seta" aria-hidden="true">↓</span></div>
 
 <main class="wrap">
   <section class="hero topo">
@@ -313,7 +322,7 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
         <div class="cr-linha cr-total"><span>Only on this page</span><span>US$<span data-cr="preco">25.90</span></span></div>
         <p class="cr-nota"><i aria-hidden="true">✓</i> One-time, separate payment. Your <b data-cr="comprou">Complete Collection</b> is already paid for and yours, whether you accept or not.</p>
       </div>
-      <p class="lead so-normal">You got one collection. For <b>US$<span data-preco>34.90</span></b>, you get <b>all of them</b>: the ones already out, the next ones and the art that never even shows up on the site.</p>
+      <p class="lead so-normal">You got one collection. For <b>US$<span data-preco>25.90</span></b>, you get <b>all of them</b>: the ones already out, the next ones and the art that never even shows up on the site.</p>
       <div class="vip">
         <p class="vip-selo">VIP Access</p>
         <ul class="vip-lista">
@@ -387,7 +396,7 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
     <p class="c-cred so-credito">In the members area <s>US$<span data-cr="total">37.90</span></s> <span class="menos">· for you, on this page:</span></p>
     <p class="c-label">One-time payment</p>
     <p class="de" data-de hidden>Was <s>US$<span data-precoantes></span></s></p>
-    <div class="preco"><small><span style="font-size:.6em;vertical-align:.5em;margin-right:.1em">US</span>$</small><span data-preco>34.90</span></div>
+    <div class="preco"><small><span style="font-size:.6em;vertical-align:.5em;margin-right:.1em">US</span>$</small><span data-preco>25.90</span></div>
     <p class="c-conta so-normal">Less than 18 cents per wallpaper.</p>
     <p class="c-conta so-credito">Less than a lunch, for everything VESPRO™ has made and will make.</p>
     <div class="wiapy"><a class="btn" id="quero" href="#" style="border:0;cursor:pointer;font:inherit;font-weight:800;text-align:center">YES, I WANT EVERY COLLECTION</a></div>
