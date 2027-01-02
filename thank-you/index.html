@@ -159,7 +159,7 @@ p{font-size:15px;line-height:1.6;color:#e7eaee;margin:0 0 10px}
     clarity('set','funil','en'); clarity('set','pagina','obrigado');
   }
   var $=function(id){return document.getElementById(id);};
-  var usd=function(c){return '$'+(c/100).toFixed(2);};
+  var usd=function(c){return 'US$'+(c/100).toFixed(2);};
   var sid=new URLSearchParams(location.search).get('session_id')||'';
   var uma=function(chave,fn){ try{ if(localStorage.getItem(chave)) return; localStorage.setItem(chave,'1'); }catch(e){} fn(); };
   var falhou=function(){ $('carregando').hidden=true; $('falhou').hidden=false; };

@@ -8,7 +8,7 @@
 # Tradução: _build/textos_fr.py (inglês da página dos EUA -> francês da França, "vous", ordinateur, smartphone, fond d'écran).
 # Se a página dos EUA ganhar um texto novo, o gerador para e lista o que falta traduzir. Não editar fr/ à mão.
 import io, os, re, sys
-
+from moeda_us import sem_us
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 SAIDA = os.path.join(RAIZ, 'fr')
@@ -184,7 +184,7 @@ SCRIPTS = [
 
 erros, faltas = [], {}
 for rel in PAGINAS:
-    html = io.open(os.path.join(RAIZ, rel), encoding='utf8').read()
+    html = sem_us(io.open(os.path.join(RAIZ, rel), encoding='utf8').read())
 
     def troca(de, para, regex=False, obrigatorio=True):
         global html

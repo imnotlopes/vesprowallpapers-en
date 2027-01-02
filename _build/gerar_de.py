@@ -9,7 +9,7 @@
 # Tradução: _build/textos_de.py (inglês da página dos EUA -> alemão). Se a página dos EUA ganhar um texto novo,
 # o gerador para e lista o que falta traduzir. Não editar de/ à mão.
 import io, os, re, sys
-
+from moeda_us import sem_us
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 SAIDA = os.path.join(RAIZ, 'de')
@@ -169,7 +169,7 @@ SCRIPTS = [
 
 erros, faltas = [], {}
 for rel in PAGINAS:
-    html = io.open(os.path.join(RAIZ, rel), encoding='utf8').read()
+    html = sem_us(io.open(os.path.join(RAIZ, rel), encoding='utf8').read())
 
     def troca(de, para, regex=False, obrigatorio=True):
         global html

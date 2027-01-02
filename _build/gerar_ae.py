@@ -11,7 +11,7 @@
 # _build/vercel_ae.sh, que junta ae/ + assets/ + favicon.ico na pasta _ae_public (é ela que vai ao ar).
 # Se algum trecho esperado não aparecer numa página, o gerador para e mostra qual foi.
 import io, os, re, sys
-
+from moeda_us import sem_us
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 SAIDA = os.path.join(RAIZ, 'ae')
@@ -65,7 +65,7 @@ def sem_script(html):
 
 erros = []
 for rel in PAGINAS:
-    html = io.open(os.path.join(RAIZ, rel), encoding='utf8').read()
+    html = sem_us(io.open(os.path.join(RAIZ, rel), encoding='utf8').read())
 
     def troca(de, para, regex=False, obrigatorio=True):
         global html

@@ -7,6 +7,7 @@ Mesma lógica do _funis/gerar.js do Brasil (/filmes/): mesma página, muda só t
 Se algum trecho do index.html mudar e o gerador não achar, ele para e mostra qual foi.
 """
 import io
+from moeda_us import sem_us
 import os
 import re
 import sys
@@ -28,7 +29,7 @@ C = "VESPRO Movies™"
 SIG = "VESPRO Signature Collection™"
 Q = "80+"
 
-html = io.open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
+html = sem_us(io.open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read())
 erros = []
 
 

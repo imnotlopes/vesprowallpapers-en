@@ -7,7 +7,7 @@
 # Os preços são os MESMOS números dos EUA, em libras (decisão do dono em 07/12/2026): só troca $ por £.
 # Se algum trecho esperado não aparecer numa página, o gerador para e mostra qual foi.
 import io, os, re, sys
-
+from moeda_us import sem_us
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 SAIDA = os.path.join(RAIZ, 'uk')
@@ -104,7 +104,7 @@ def britanico(txt):
 erros = []
 for rel in PAGINAS:
     origem = os.path.join(RAIZ, rel)
-    html = io.open(origem, encoding='utf8').read()
+    html = sem_us(io.open(origem, encoding='utf8').read())
     antes = html
 
     def troca(de, para, regex=False, obrigatorio=True):
